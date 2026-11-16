@@ -1,0 +1,176 @@
+---
+id: ai-review
+title: AI Review
+sidebar_label: AI Review
+image: /img/og-images/platform.png
+description: AI review scores your translations from 0 to 100, marks the good ones as reviewed, and leaves the rest for your team.
+---
+
+import { ScreenshotWrapper } from '../shared/_ScreenshotWrapper';
+
+AI review is a Tolgee feature that scores translations from 0 to 100 and lists the issues it finds. Project managers write rules that choose which translations the AI reviews and which score is good enough. Translations with a good score are marked as reviewed. The rest wait for your reviewers, who see the score and the issues next to each translation.
+
+:::info Feature availability
+AI review is available in advanced plans. [Upgrade your plan](https://tolgee.io/pricing) to use this feature.
+
+If you use the self-hosted version, you must [set up the license](/platform/self_hosting/licensing) to use this feature.
+:::
+
+The first sections are for the people who set up AI review. They need the `Edit` or `Manage` [permission](/platform/projects_and_organizations/members#permissions). If you review translations, go to [Reading the Results](#reading-the-results).
+
+## Turning On AI Review
+
+AI review is off until you turn it on for the project. To turn on AI review
+
+1. Select `AI Settings` in the project menu.
+2. Open the `AI review` tab.
+3. Turn on the switch next to the `AI review` heading.
+
+If the project has no rules yet, Tolgee creates a rule named `Default rule`. It scores new translations in all languages and changes nothing else.
+
+When you turn the switch off, waiting reviews are dropped and no new ones start. Tolgee keeps your rules and the finished results.
+
+## Creating a Rule
+
+A rule says which translations the AI reviews and what happens with the score. Start with texts you trust the AI to judge, for example all keys with one tag. To create a rule
+
+1. On the `AI review` tab, click `Add rule`.
+2. Enter the `Rule name`.
+3. In `Filter keys`, choose the tags and namespaces to include or exclude. Leave it empty to cover all keys.
+4. Choose the `Languages`. If the project uses [branching](/platform/branching/overview), you can also limit the rule to `Branches`, by name or by a pattern like `feature/*`.
+5. Choose the `Review mode`
+   - `AI score only` adds a score and changes nothing else.
+   - `Score and mark as reviewed` also marks translations as reviewed when the score is good enough.
+6. Set the `Threshold`. This is the lowest score that is good enough.
+7. Click `Save`.
+
+The dialog in the picture shows a rule for keys with the tag `web`. It marks translations with a score of 90 or more as reviewed.
+
+<ScreenshotWrapper
+  src="/img/docs/platform/ai-review/rule_dialog.webp"
+  alt="Rule dialog with the rule name, key filter, languages, review prompt, review mode, a threshold of 90, and a note that existing results stay as they are"
+/>
+
+The rule applies to every translation that is saved, machine translated or imported from now on. To review translations that already exist, see [Reviewing Existing Translations](#reviewing-existing-translations).
+
+### Which Rule Wins When Several Match?
+
+Only one rule reviews each translation, and the strictest one wins. A rule with `Never use AI review` beats all others. Otherwise, the rule with the highest `Threshold` wins. If the thresholds are equal, the `AI score only` rule wins.
+
+:::caution
+The `Default rule` covers all keys and can win over your new rule. It starts as an `AI score only` rule with a threshold of 85. If your new rule marks nothing as reviewed, open the menu of the `Default rule` and click `Disable`, or give your rule a higher threshold.
+:::
+
+### Keeping Texts Away from AI Review
+
+Some texts, like legal terms, always need a person. To keep the AI away from them, create a rule for these keys and check `Never use AI review`. The AI then skips these keys, even when another rule matches them.
+
+If you want to see the scores of these keys, but a person should always decide, create an `AI score only` rule with a `Threshold` of 100 instead. Other rules then cannot mark these keys as reviewed.
+
+## Testing a Rule Before It Marks Translations as Reviewed
+
+Use the `AI score only` mode to see which scores your translations get before the AI may mark anything as reviewed. To test a rule
+
+1. Create the rule with the `Review mode` set to `AI score only` and the `Threshold` you want to try.
+2. [Review a few existing translations](#reviewing-existing-translations).
+3. In the translations view, open the filter and choose `AI review` > `Score only`.
+4. Click the badge with the score. The card says if the translation would be marked as reviewed. Compare this with your own opinion.
+5. Edit the rule, change the `Review mode` to `Score and mark as reviewed`, and adjust the `Threshold` if needed.
+
+Saving the rule does not change the results you already have. They are not marked as reviewed, and their cards still show the old threshold. To apply the changed rule to them, review them again. This [reuses the stored scores](#how-much-does-ai-review-cost) and costs nothing.
+
+## Reviewing Existing Translations
+
+A new or changed rule does not touch translations that already exist. You choose which of them the AI reviews. To review existing translations
+
+1. In the translations view, [select the keys](/platform/translation_keys/batch_operations#select-keys-for-batch-operations).
+2. Choose the `AI review` batch operation and the languages, and confirm.
+3. Check the numbers in the `Review existing translations` dialog. It shows how many translations will be reviewed, how many reuse a stored score, and why the others are skipped.
+4. Click `Review now`.
+
+Translations that already have a result are skipped. To review them again, including those where a person changed the AI decision, check `Include already AI reviewed`. The AI then gives each of them a new score.
+
+On the `AI review` tab, the empty circle next to a rule shows how many translations the rule has not reviewed yet. If some reviews failed, for example because of an AI provider outage, click `Retry failed` on the rule.
+
+## How Much Does AI Review Cost?
+
+Each AI review uses [MT credits](/platform/projects_and_organizations/organization_settings), like AI translation does. Try a small selection first, because a rule often covers the whole project in every language.
+
+A review costs nothing when Tolgee can reuse a stored score. It does so when the source text, the translation, the review prompt and the AI model are the same as before. This helps in these cases
+
+- You switch a rule from `AI score only` to `Score and mark as reviewed`.
+- You lower the threshold of a rule.
+- The same key with the same texts already has a score on another [branch](/platform/branching/overview).
+
+Tolgee also reuses a score after you change the glossary, the project description, the key description or a screenshot. If such a change matters for the score, check `Include already AI reviewed` to get new scores.
+
+## Writing a Review Prompt
+
+The default review prompt works without any setup. Write your own prompt when the AI has to follow rules of your project, like a brand voice. To write a review prompt
+
+1. In the rule dialog, click `AI playground` next to `Review prompt`. The [AI playground](/platform/translation_process/ai-playground) opens in a new tab with `Review` selected.
+2. Click a translation to test the prompt on.
+3. On the `Basic` tab, choose what the AI knows about the translation, for example the key description or the glossary. To edit the whole text of the prompt, use the `Advanced` tab.
+4. Click `Preview` to see the score and the issues.
+5. Click `Save as...` and name the prompt.
+6. Go back to the rule dialog, choose your prompt in `Review prompt`, and save the rule.
+
+The picture shows the `Basic` tab and the score of the selected translation.
+
+<ScreenshotWrapper
+  src="/img/docs/platform/ai-review/playground_review.webp"
+  alt="AI playground with Review selected, the list of context options, and a result with the score 90 and one minor issue"
+/>
+
+:::caution
+When you change the text, the context or the model of a prompt, every rule that uses it switches to `AI score only`. The same happens when you delete the prompt, and the rule then uses the default review prompt. Check the new scores, then switch the rule back.
+:::
+
+## Reading the Results
+
+Every AI-reviewed translation has a badge in the translations view. The badge tells you what the AI decided
+
+| Badge | Meaning |
+|-------|---------|
+| Green with a score | The AI marked the translation as reviewed. |
+| Orange with a score | The score is below the threshold, so the translation needs a person. |
+| Outlined with a score | The AI only scored the translation. |
+| Gray with a cross | A person changed the AI decision. |
+| With a warning sign | The review failed. |
+| With three dots | A review is running. |
+
+Click the badge to see why the translation got its score. The card lists the issues, how serious they are, and how many points each one cost. It also names the rule. If the AI only scored the translation, the card says if the score would be good enough. In the picture, the translation has a score of 65 and needs 90 or more.
+
+<ScreenshotWrapper
+  src="/img/docs/platform/ai-review/badge_popover.webp"
+  alt="Card of an orange badge with the score 65, the text Stays translated (needs 90+), the rule name, and two issues with their points"
+/>
+
+To find the translations that need you, open the filter in the translations view and choose `AI review` > `Below threshold`.
+
+You can always change the decision of the AI. Change the [state of the translation](/platform/translation_process/translation_states) as usual, and the AI does not review this text again unless someone asks for it.
+
+### How Is the Score Calculated?
+
+Every translation starts with 100 points. Each issue takes points off, and more serious issues take off more. With the default prompt, a minor issue costs 5 to 15 points, a major one 25 to 50, and a critical one 75 to 100.
+
+## When Does an AI Review Result Change?
+
+A translation that the AI marked as reviewed stays reviewed when you edit, disable or delete a rule, change the tags or the namespace of a key, or rename a branch. A result changes only when
+
+- The translation or its source text changes.
+- A person changes the state of the translation.
+- Someone starts a new review.
+- The base language of the project changes.
+
+After you raise a threshold, you may want to check translations that passed the old one. Filter them by `AI review` > `Reviewed by AI` with a score lower than the new threshold. Then use the `Mark as translated` [batch operation](/platform/translation_keys/batch_operations#available-batch-operations).
+
+## What Happens When the Source Text Changes?
+
+By default, a machine translation that the AI marked as reviewed is translated again when someone edits its source text. Translations that a person edited or reviewed are kept and marked as outdated. AI review skips outdated translations.
+
+A translation is translated again only when [automatic translation](/platform/projects_and_organizations/machine-translation-settings) is on for its language. Otherwise it is kept and marked as outdated.
+
+To change this, you need the `Manage` permission. Go to `Project settings` > `Advanced` and find `When the source text changes`. Choose `Translate again` or `Keep, mark as outdated` for each kind of translation.
+
+If the project uses [translation protection](/platform/projects_and_organizations/project_settings#translation-protection), reviewed translations stay reviewed after a source change, so some of these options are locked.
