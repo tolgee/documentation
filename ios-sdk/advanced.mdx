@@ -5,11 +5,11 @@ description: Tips and tricks for debugging and using the SDK with advanced codeb
 image: /img/og-images/ios-sdk.png
 ---
 
-### Language Overwrite
+## Language Overwrite
 
 You can override the default system language to display translations in a specific language. This is useful when implementing custom language switchers or when you want to force a specific language regardless of the device settings.
 
-#### Setting Language During Initialization
+### Setting Language During Initialization
 
 You can set a custom language when initializing Tolgee:
 
@@ -28,7 +28,7 @@ Tolgee.shared.initialize(
 )
 ```
 
-#### Changing Language at Runtime
+### Changing Language at Runtime
 
 Use `setCustomLocale(_:language:)` to change the language dynamically:
 
@@ -46,7 +46,7 @@ try Tolgee.shared.setCustomLocale(
 await Tolgee.shared.remoteFetch()
 ```
 
-#### Resetting to System Language
+### Resetting to System Language
 
 To return to the device's system language:
 
@@ -55,7 +55,7 @@ try Tolgee.shared.setCustomLocale(.current)
 await Tolgee.shared.remoteFetch()
 ```
 
-#### Pre-fetching all available languages from the CDN
+### Pre-fetching all available languages from the CDN
 
 You can pre-fetch all languages supported by your app:
 
@@ -69,8 +69,10 @@ await withTaskGroup(of: Void.self) { group in
 }
 ```
 
-### Custom tables/namespaces
-Tolgee iOS SDK supports loading of local translations from multiple local tables by providing the `table` parameter. When using `.xcstrings` files, the names of the tables match the names of your files without the extension. You do not need to provide the table name when loading strings stored in the default `Localizable.xcstrings` file.
+## Custom tables/namespaces
+Tolgee iOS SDK supports loading of local translations from multiple local tables. When using `.xcstrings` files, the names of the tables match the names of your files without the extension.
+
+[Typed keys](./typed_keys.mdx) from tables other than the default `Localizable.xcstrings` are nested under the name of the table. With string keys, provide the `table` parameter. You do not need to provide the table name when loading strings stored in the default `Localizable.xcstrings` file.
 
 To have the OTA updates working properly, make sure that you have enabled namespaces for your Tolgee project and that you have created namespaces matching the names of your local tables.
 
@@ -81,24 +83,40 @@ Tolgee.shared.initialize(
     namespaces: ["common", "auth", "profile", "settings"]
 )
 
-// Use translations from specific namespaces
-let commonGreeting = Tolgee.shared.translate("hello", table: "common")
+// Typed keys from common.xcstrings are nested under the table name
+let commonGreeting = Tolgee.shared.translate(.Common.hello)
 // or for SwiftUI
-TolgeeText("hello", table: "common")
+TolgeeText(.Common.hello)
+
+// With string keys, pass the table explicitly
+let greeting = Tolgee.shared.translate("hello", table: "common")
+TolgeeText("hello", tableName: "common")
 ```
 
 ## Custom bundles
 
 You may have your strings resources stored in a dedicated XCFramework or a Swift Package.
 
+[Typed keys](./typed_keys.mdx) remember the bundle of their String Catalog, so keys generated in a package or a framework need no extra setup. Add the `TolgeeKeysPlugin` to the target that contains the String Catalog and use the keys inside that target.
+
+```swift
+// Use the SDK directly
+let greeting = Tolgee.shared.translate(.hello)
+// or for SwiftUI
+TolgeeText(.hello)
+```
+
+With string keys, pass the bundle explicitly:
+
 ```swift
 let bundle: Bundle = ... // access the bundle
 
-// Use the SDK directly
-let commonGreeting = Tolgee.shared.translate("hello", bundle: bundle)
-// or for SwiftUI
+let greeting = Tolgee.shared.translate("hello", bundle: bundle)
 TolgeeText("hello", bundle: bundle)
 ```
+
+> **NOTE:**
+> A custom locale, whether set on the SDK or passed to the `translate` method, is matched against the localizations of the bundle the string is read from. Each bundle resolves on its own, so a package may carry a different set of localizations than the app, or name one differently (`pt` next to the app's `pt-BR`). The language fetched from the CDN is still chosen from the localizations of the app.
 
 ## Listening for updates
 
