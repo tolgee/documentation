@@ -930,7 +930,14 @@ LLM Providers configuration
 
 - ##### `reasoning-effort` \{#tolgee-llm-providers-_-reasoning-effort}
 
-  ChatGPT reasoning effort
+  Reasoning effort. `reasoning_effort` option for OpenAI API.
+        `output_config.effort` for Anthropic API.
+
+- ##### `thinking` \{#tolgee-llm-providers-_-thinking}
+
+  Thinking type for Anthropic API (`thinking.type`),
+        e.g. `disabled`, `between_tools` or `adaptive`. Which types a model accepts differs per model.
+        Defaults to `disabled`. Set it to an empty value to send no `thinking`, so the model uses its default. (default: `disabled`)
 
 - ##### `type` \{#tolgee-llm-providers-_-type}
 
@@ -1666,6 +1673,7 @@ tolgee:
       name: default
       priority:
       reasoning-effort:
+      thinking: disabled
       type: OPENAI
   machine-translation:
     free-credits-amount: -1
@@ -2700,7 +2708,14 @@ LLM Providers configuration
 
 - ##### `REASONING_EFFORT` \{#tolgee-llm-providers-_-reasoning-effort}
 
-  ChatGPT reasoning effort
+  Reasoning effort. `reasoning_effort` option for OpenAI API.
+        `output_config.effort` for Anthropic API.
+
+- ##### `THINKING` \{#tolgee-llm-providers-_-thinking}
+
+  Thinking type for Anthropic API (`thinking.type`),
+        e.g. `disabled`, `between_tools` or `adaptive`. Which types a model accepts differs per model.
+        Defaults to `disabled`. Set it to an empty value to send no `thinking`, so the model uses its default. (default: `disabled`)
 
 - ##### `TYPE` \{#tolgee-llm-providers-_-type}
 
@@ -3404,6 +3419,7 @@ TOLGEE_LLM_PROVIDERS_0_MODEL=
 TOLGEE_LLM_PROVIDERS_0_NAME=default
 TOLGEE_LLM_PROVIDERS_0_PRIORITY=
 TOLGEE_LLM_PROVIDERS_0_REASONING_EFFORT=
+TOLGEE_LLM_PROVIDERS_0_THINKING=disabled
 TOLGEE_LLM_PROVIDERS_0_TYPE=OPENAI
 TOLGEE_MACHINE_TRANSLATION_FREE_CREDITS_AMOUNT=-1
 TOLGEE_MACHINE_TRANSLATION_AWS_ACCESS_KEY=
@@ -4421,7 +4437,14 @@ LLM Providers configuration
 
 - ##### `reasoning-effort` \{#tolgee-llm-providers-_-reasoning-effort}
 
-  ChatGPT reasoning effort
+  Reasoning effort. `reasoning_effort` option for OpenAI API.
+        `output_config.effort` for Anthropic API.
+
+- ##### `thinking` \{#tolgee-llm-providers-_-thinking}
+
+  Thinking type for Anthropic API (`thinking.type`),
+        e.g. `disabled`, `between_tools` or `adaptive`. Which types a model accepts differs per model.
+        Defaults to `disabled`. Set it to an empty value to send no `thinking`, so the model uses its default. (default: `disabled`)
 
 - ##### `type` \{#tolgee-llm-providers-_-type}
 
@@ -5125,6 +5148,7 @@ tolgee.llm.providers[0].model =
 tolgee.llm.providers[0].name = default
 tolgee.llm.providers[0].priority =
 tolgee.llm.providers[0].reasoning-effort =
+tolgee.llm.providers[0].thinking = disabled
 tolgee.llm.providers[0].type = OPENAI
 tolgee.machine-translation.free-credits-amount = -1
 tolgee.machine-translation.aws.access-key =
