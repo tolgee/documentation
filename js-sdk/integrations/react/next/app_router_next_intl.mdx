@@ -105,6 +105,10 @@ export function TolgeeBase() {
     .updateDefaults({
       apiKey,
       apiUrl,
+      staticData: {
+        en: () => import('../../messages/en.json'),
+        cs: () => import('../../messages/cs.json'),
+      },
     });
 }
 
@@ -188,6 +192,7 @@ The next step is to wrap the children with the `TolgeeNextProvider`. Update the 
 ```tsx title="src/app/[locale]/layout.tsx"
 import React, { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
 import { TolgeeNextProvider } from '@/tolgee/client';
 import { ALL_LANGUAGES } from '@/tolgee/shared';
 import { getTolgee } from '@/tolgee/server';
@@ -197,11 +202,18 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
+export function generateStaticParams() {
+  return ALL_LANGUAGES.map((locale) => ({ locale }));
+}
+
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!ALL_LANGUAGES.includes(locale)) {
     notFound();
   }
+  // required for static rendering
+  setRequestLocale(locale);
+
   const tolgee = await getTolgee();
   const records = await tolgee.loadRequired();
 
@@ -279,17 +291,50 @@ The `i18n/request.ts` is required by `next-intl` package, we don't actually need
 
 ```ts title="src/i18n/request.ts"
 import { getRequestConfig } from 'next-intl/server';
+import { DEFAULT_LANGUAGE } from '@/tolgee/shared';
 
 export default getRequestConfig(async ({ requestLocale }) => {
-  const locale = await requestLocale;
+  const locale = (await requestLocale) ?? DEFAULT_LANGUAGE;
   return {
-    // do this to make next-intl not emmit any warnings
-    messages: { locale: locale! },
+    // translations are handled by Tolgee, next-intl only needs the locale
+    locale,
+    messages: {},
   };
 });
 ```
 
 <AppRouterTranslating />
+
+## Rendering Pages Statically
+
+To prerender your localized pages as static HTML at build time, export `generateStaticParams` from `src/app/[locale]/layout.tsx` and call [`setRequestLocale`](https://next-intl.dev/docs/routing/setup#static-rendering) in every layout and page under `[locale]`. The layout in [Use the `TolgeeNextProvider`](#use-the-tolgeenextprovider) already does both.
+
+Without `setRequestLocale`, next-intl reads the locale from the request headers, and that makes the route dynamic. `getTranslate`, `getTolgee` and the server `T` component all read the locale this way, so call `setRequestLocale` before you use any of them. Layouts and pages render independently, so the call in the layout does not cover the pages.
+
+Update `src/app/[locale]/page.tsx`, the page from [Localizing Server components](#localizing-server-components), as follows.
+
+```tsx title="src/app/[locale]/page.tsx"
+import { setRequestLocale } from 'next-intl/server';
+import { getTranslate } from '@/tolgee/server';
+
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function IndexPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const t = await getTranslate();
+  return (
+    <main>
+      <h1>{t('hello_world')}</h1>
+    </main>
+  );
+}
+```
+
+A statically rendered page contains the translations that were available when it was built. If you load translations from [Tolgee Content Delivery](#usage-of-tolgee-content-delivery), set `revalidate` as shown there, so that Next.js rebuilds the pages with new translations.
 
 ## Switching Languages
 

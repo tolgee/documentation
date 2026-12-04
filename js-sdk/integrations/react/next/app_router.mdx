@@ -244,7 +244,7 @@ export default async function LocaleLayout({ children }: Props) {
 The above code loads relevant locale available on the server and pass it to the client component through props.
 
 :::info
-Make sure you are not using `export const dynamic = 'force-static'` on your pages, as that makes it impossible to use cookies ([more info](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config)).
+Make sure you are not using `export const dynamic = 'force-static'` on your pages, as that makes it impossible to use cookies ([more info](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config)). To render localized pages statically, keep the language in the URL instead: follow the [App router with next-intl](./app_router_next_intl.mdx) guide, which covers this in [Rendering Pages Statically](./app_router_next_intl.mdx#rendering-pages-statically).
 :::
 
 <AppRouterTranslating />
