@@ -215,6 +215,7 @@ module.exports = {
         'self_hosting/configuration',
         'self_hosting/oauth_sign_in',
         'self_hosting/slack_integration_self_hosted',
+        'self_hosting/running_on_weeny_cloud',
       ],
     },
     'faq',
