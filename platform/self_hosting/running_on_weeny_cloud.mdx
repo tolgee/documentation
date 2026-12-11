@@ -1,0 +1,22 @@
+---
+id: running_on_weeny_cloud
+title: Running on Weeny Cloud
+sidebar_label: Running on Weeny Cloud
+slug: /self_hosting/running_on_weeny_cloud
+image: /img/og-images/self-hosting.png
+---
+
+The [Tolgee template on Weeny Cloud](https://weeny.cloud/deploy/tolgee) runs Tolgee and PostgreSQL in separate Docker containers on a VM you administer. Tolgee is available over private HTTPS.
+
+## Basic setup of Tolgee on Weeny Cloud
+
+1. Open the [Tolgee template](https://weeny.cloud/deploy/tolgee) and deploy it to a server with at least 4 GB of RAM.
+2. Connect to the VM and retrieve the initial password for the `admin` account:
+
+   ```bash
+   sudo cat /data/tolgee/initial-login
+   ```
+
+3. Open the private HTTPS address shown in the deployment, sign in as `admin`, and change the password.
+
+For data locations and backup guidance, see the [Tolgee recipe](https://weeny.cloud/recipes/tolgee).
