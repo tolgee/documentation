@@ -138,7 +138,7 @@ Use a Project API key for day-to-day work on one project, and a Personal Access 
 - A Project API key belongs to one project, so you do not have to name the project in your prompts.
 - A Personal Access Token has your permissions in every project you can open. It is the only way to use `create_project`.
 
-Some tools accept only one of the two. With the wrong one, the Tolgee MCP server answers `PAK_ACCESS_NOT_ALLOWED` or `PAT_ACCESS_NOT_ALLOWED`. Switch to the other kind of key and retry.
+Some tools accept only one of the two. With the wrong one, the Tolgee MCP server answers `pak_access_not_allowed` or `pat_access_not_allowed`. Switch to the other kind of key and retry.
 
 ## Connecting a Translation Agent
 
@@ -177,12 +177,12 @@ To find the cause of a problem with the Tolgee MCP server, first ask your AI ass
 | The assistant cannot find `create_project` | You signed in with your account. This tool needs a Personal Access Token. | [Connect with a Personal Access Token](#connecting-with-an-api-key). |
 | The assistant cannot find a tool such as `create_keys` | The client is connected to `/mcp/linguist`, which has no tools that change keys. | Connect to `/mcp/developer`. |
 | `user_has_no_project_access` after a sign-in | You signed in for a single project and the tool was called with another one. | Sign in again and choose `All projects`, or that project. |
-| `403 Permission denied` after a sign-in | The permission was not ticked on the consent screen, or your own project permission does not include it. | Sign in again with the permission ticked, or ask the project team for the permission. |
+| `operation_not_permitted` after a sign-in | The permission was not ticked on the consent screen, or your own project permission does not include it. | Sign in again with the permission ticked, or ask the project team for the permission. |
 | A tool call fails with a code such as `namespace_cannot_be_used_when_feature_is_disabled` | Tolgee refused a value the assistant sent. The message is the Tolgee error code. | Read the code. It names the problem: here, the project does not use namespaces. Ask the assistant to retry without that value. |
-| `PAK_ACCESS_NOT_ALLOWED` | The tool accepts only a Personal Access Token, and the client sent a Project API key. | Use a Personal Access Token for this tool. |
-| `PAT_ACCESS_NOT_ALLOWED` | The tool accepts only a Project API key, and the client sent a Personal Access Token. | Use a Project API key for this tool. |
-| `403 Permission denied` on a scope | The Project API key lacks the required scope. | Create a new Project API key with the missing scope, for example `translations.edit`. |
-| `Project not selected` | A project tool was called without a project. This happens with a Personal Access Token, or a sign-in for `All projects`. | Name the project in the prompt, switch to a Project API key, or sign in again for a single project. |
+| `pak_access_not_allowed` | The tool accepts only a Personal Access Token, and the client sent a Project API key. | Use a Personal Access Token for this tool. |
+| `pat_access_not_allowed` | The tool accepts only a Project API key, and the client sent a Personal Access Token. | Use a Project API key for this tool. |
+| `operation_not_permitted` with a scope | The Project API key lacks the scope named in the error. | Create a new Project API key with the missing scope, for example `translations.edit`. |
+| `project_not_selected` | A project tool was called without a project. This happens with a Personal Access Token, or a sign-in for `All projects`. | Name the project in the prompt, switch to a Project API key, or sign in again for a single project. |
 | AI never calls Tolgee tools | The MCP server is not connected in the client. | Check the connection in the MCP settings of your client. Restart the client after you edit its config. |
 
 ## Can I Use the Tolgee MCP Server with Self-Hosted Tolgee?
