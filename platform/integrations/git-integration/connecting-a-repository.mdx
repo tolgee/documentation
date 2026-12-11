@@ -105,10 +105,15 @@ The Git branch cannot be changed after connecting. To push to another branch, di
 
 Tolgee loses access to a GitHub repository when the GitHub App is uninstalled or the repository is taken out of the app's selection. Pushes then stop, and Tolgee sends no notification. The branch of the repository shows `Can't push to` with the name of the repository, and the `Reconnect` button.
 
+The access has to be given back from Tolgee, by a person who can push to the repository on GitHub. Installing the app again directly on GitHub does not bring the connection back.
+
 To give the access back
 
 1. On the `Git` tab, click `Reconnect` on the branch that fails. Tolgee opens the page of the app on GitHub.
 2. Install the app again, or add the repository back to the repositories the app can reach.
+3. GitHub sends you back to Tolgee.
+
+With an automatic rhythm, Tolgee then tries the failing branches again right away. With `Only manually`, click `Push now` on the branch. The branch shows `Can't push to` until a push succeeds.
 
 ## Changing a GitLab Access Token
 
@@ -119,6 +124,8 @@ To change the token
 1. On the `Git` tab, click `Change token` on the branch that fails. When no branch fails, click `Edit` on the repository and then `Change token` under the `Repository` field.
 2. Enter the new token in `Access token`.
 3. Click `Save`.
+
+With an automatic rhythm, Tolgee then tries the failing branches again right away. With `Only manually`, click `Push now` on the branch. The branch shows `Can't push to` until a push succeeds.
 
 ## Disconnecting a Repository
 

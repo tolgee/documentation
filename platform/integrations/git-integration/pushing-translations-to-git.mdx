@@ -87,6 +87,18 @@ The states mean the following
 
 On GitLab the states say `MR` in place of `PR`.
 
+## Why Did the Pushes Stop?
+
+Tolgee sends no notification when pushes to a repository stop. The branch shows the reason on the `Git` tab of the project.
+
+The reasons are the following
+
+- The pull request is approved, or someone committed to its branch. See [What Happens to an Open Pull Request?](#what-happens-to-an-open-pull-request).
+- The branch shows `Can't push to` and the `Reconnect` button. Tolgee lost access on GitHub. See [Reconnecting a GitHub Repository](/platform/integrations/git-integration/connecting-a-repository#reconnecting-a-github-repository).
+- The branch shows `Can't push to` and the `Change token` button. The GitLab access token expired or was revoked. See [Changing a GitLab Access Token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
+- The Git branch is protected and refuses commits. See [Pushing to a Protected Branch](#pushing-to-a-protected-branch).
+- The Git branch was deleted. See [Connecting More Branches](#connecting-more-branches).
+
 ## Pushing to a Protected Branch
 
 A protected branch can refuse commits. The `Pull request` method works with a protected branch, because the pull request is merged by a person. The `Commit` method needs the right to push to the branch.
