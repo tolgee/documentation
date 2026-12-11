@@ -1,0 +1,115 @@
+---
+id: pushing-translations-to-git
+title: Pushing Translations to Git
+sidebar_label: Pushing Translations to Git
+description: Choose how and when Tolgee pushes translations to a connected Git repository, preview a push, and handle pull requests and protected branches.
+image: /img/og-images/platform.png
+---
+
+Pushing translations to Git is how Git Integration brings the translations of a Tolgee project into a connected GitHub or GitLab repository. You choose whether a push opens a pull request or commits to the branch, and whether Tolgee pushes by itself or waits for you. Each branch of a connected repository shows its state on the `Git` tab of the project, where you can also preview a push and start one.
+
+:::info Feature availability
+
+Git Integration is available in advanced plans. [Upgrade your plan](https://tolgee.io/pricing) to use this feature.
+
+If you use the self-hosted version, you need to [set up the license](/platform/self_hosting/licensing) and [set up the Git Integration](/platform/self_hosting/setting-up-git-integration) on your instance.
+
+:::
+
+A repository has to be connected first. See [Connecting a Git Repository](/platform/integrations/git-integration/connecting-a-repository).
+
+Most settings on this page are in the `Edit repository` dialog. To open it, go to `Developer settings` in the project, open the `Git` tab and click `Edit` on the repository. Changing the settings needs the `Manage` role, or the `Manage repositories` permission from the [`Git` group of the granular permissions](/platform/projects_and_organizations/members#granular-permissions-git). Previewing and pushing needs the `Push` permission from that group.
+
+## Choosing the Push Method
+
+The push method decides how the changes reach the Git branch. Each branch of the repository has its own. For the default branch, you set it in `Push method` in the `Edit repository` dialog. For a branch you added, you set it in the [`Configure branch` dialog](#connecting-more-branches).
+
+The field has two options
+
+- `Pull request` opens a pull request for review. On GitLab the option is `Merge request`. Later pushes update the same pull request until it is merged or closed.
+- `Commit` commits to the Git branch, without a pull request.
+
+With `Commit`, the first push does not happen by itself. The branch shows `Waiting for the first push.` until someone clicks `Push now`. The same applies after you switch a branch from `Pull request` to `Commit`. Switching closes the open pull request of that branch, after a confirmation.
+
+## Choosing When Changes Are Pushed
+
+Tolgee can push by itself after translations change. You set the rhythm in `Push changes` in the `Edit repository` dialog, for the whole repository.
+
+The field has four options
+
+- `15 minutes after the last change` pushes when nobody changed a translation for about 15 minutes. When changes keep coming, it pushes one hour after the first of them.
+- `At most once an hour` pushes waiting changes once an hour.
+- `At most once a day` pushes waiting changes once a day.
+- `Only manually` pushes only when someone clicks `Push now`.
+
+A branch whose changes are not pushed yet shows `Changes waiting`. When its pull request is open, it shows the number of waiting changes next to `PR open`. With an automatic rhythm, the branch also shows the time of the next push.
+
+## Choosing Which Keys Are Pushed
+
+By default a push writes all keys of the project. Two settings in the `Edit repository` dialog change that.
+
+The `Keys` field has two options
+
+- `Push all keys` adds keys that are new in Tolgee to the files.
+- `Only update existing keys` skips a key that is not in the base language file of the repository. Use it when developers add keys in the code and Tolgee should only bring the translations.
+
+`Advanced settings` in the `Edit repository` dialog has more filters
+
+- `Languages` limits the push to some languages of the project.
+- `States` chooses the translation states that are pushed. `Translated` and `Reviewed` are selected by default.
+- `Filter keys` limits the push to keys with a tag, or leaves out keys with a tag.
+
+`Advanced settings` also has the `Commit message/PR title` field, `Commit message/MR title` on GitLab. It sets the message of the commits Tolgee makes, which is also the title of the pull request. The default is `i18n: update translations`. Change it when your repository checks commit messages or pull request titles.
+
+## Previewing and Pushing by Hand
+
+A preview shows what the next push would change, file by file, before anything is sent to the repository.
+
+To preview and push the changes of a branch
+
+1. Go to `Developer settings` in the project and open the `Git` tab.
+2. Click `Preview` on the branch. The button shows when changes wait to be pushed. The `Preview changes` dialog lists the files and the changed lines.
+3. Click `Push now` in the dialog, or on the branch.
+
+When a pull request is open for the branch, the button is `Update PR`, or `Update MR` on GitLab.
+
+## What Happens to an Open Pull Request?
+
+Tolgee checks the pull request of each branch about every five minutes and shows its state on the branch. Some states stop automatic pushes until you decide.
+
+The states mean the following
+
+- `PR open`. The next push updates the pull request.
+- `PR approved`. Someone approved the pull request. Tolgee does not update it by itself, because a new commit can dismiss the approval and runs the checks of the repository again. Click `Update PR` and confirm to push anyway.
+- `Updates paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Click `Resume updates` and confirm to replace the commits of other people with the current translations.
+- `PR closed without merging`. Tolgee opens a new pull request when translations change again.
+- `Up to date`. The pull request was merged, or nothing waits to be pushed. The next change opens a new pull request.
+
+On GitLab the states say `MR` in place of `PR`.
+
+## Pushing to a Protected Branch
+
+A protected branch can refuse commits. The `Pull request` method works with a protected branch, because the pull request is merged by a person. The `Commit` method needs the right to push to the branch.
+
+When you select `Commit` for a protected branch, the dialog shows a warning. A push that the provider refuses fails, and the branch shows the reason. What to change depends on the provider
+
+- On GitHub, allow the GitHub App to bypass the branch protection.
+- On GitLab, use an access token whose role is allowed to push to the branch, then [change the token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
+
+You can also switch the branch back to `Pull request`.
+
+## Connecting More Branches
+
+A project that uses [branching](/platform/branching/overview) can push each Tolgee branch to a Git branch of its own. The default Tolgee branch goes to the Git branch you chose when you connected the repository.
+
+To connect another branch
+
+1. On the `Git` tab, click `Add branch` on the repository.
+2. Select the Tolgee branch and the Git branch that gets its translations. The Git branch has to exist in the repository. Tolgee does not create it.
+3. Choose the `Push method` and click `Add`.
+
+With the `Pull request` method and an automatic rhythm, the first pull request of the new branch opens within a minute.
+
+To change the Git branch or the push method of a branch you added, open the menu with the three dots on the branch and click `Configure`. To stop pushing that branch, click `Disconnect` in the same menu. The default branch has no such menu. Its push method is in the `Edit repository` dialog, and its Git branch cannot be changed.
+
+When a Tolgee branch is deleted, its connection to the Git branch is removed. When the Git branch is deleted, for example after a feature branch is merged, pushes of that branch fail with `The Git branch does not exist`. Disconnect the branch, or select another Git branch in `Configure`.

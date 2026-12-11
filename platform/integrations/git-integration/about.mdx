@@ -1,0 +1,65 @@
+---
+id: about
+title: Git Integration
+sidebar_label: Git Integration
+description: Git Integration pushes the translations of a Tolgee project to a GitHub or GitLab repository as a pull request or a commit.
+image: /img/og-images/platform.png
+---
+
+Git Integration is a Tolgee feature that pushes the translations of a project to a Git repository on GitHub or GitLab. It is for teams that keep their translation files in the code repository. You connect a repository once. After that, Tolgee opens a pull request with the changed translations, or commits them to a branch. Nobody has to export the files by hand.
+
+:::info Feature availability
+
+Git Integration is available in advanced plans. [Upgrade your plan](https://tolgee.io/pricing) to use this feature.
+
+If you use the self-hosted version, you need to [set up the license](/platform/self_hosting/licensing) and [set up the Git Integration](/platform/self_hosting/setting-up-git-integration) on your instance.
+
+:::
+
+## What Does Git Integration Do?
+
+Git Integration keeps the translation files of a repository up to date with a Tolgee project. It works in one direction, from Tolgee to the repository. A change made to a translation file in the repository is not read back into Tolgee. To bring keys and translations from your code to Tolgee, use the [Tolgee CLI](/tolgee-cli/push-pull-strings).
+
+With Git Integration you can do the following
+
+- [Connect a repository](/platform/integrations/git-integration/connecting-a-repository) on GitHub.com, GitLab.com or a self-managed GitLab.
+- Get the changes as a pull request, or as a commit to a branch. See [Choosing the Push Method](/platform/integrations/git-integration/pushing-translations-to-git#choosing-the-push-method).
+- Let Tolgee push by itself after translations change, or push only when you click a button. See [Choosing When Changes Are Pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-when-changes-are-pushed).
+- [See what a push would change](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand) before it happens.
+- Push each Tolgee branch to its own Git branch. See [Connecting More Branches](/platform/integrations/git-integration/pushing-translations-to-git#connecting-more-branches).
+
+On GitLab a pull request is called a merge request. Tolgee uses the name of the provider of each repository.
+
+## Which Translations Are Pushed?
+
+A push writes the translations in the `Translated` and `Reviewed` states, for all languages and all keys of the project. You can narrow this down in the settings of the repository. See [Choosing Which Keys Are Pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-which-keys-are-pushed).
+
+A push compares the translations in Tolgee with the file in the repository and changes only what differs. The following rules apply to a file that is already in the repository
+
+- A translation that differs gets the text from Tolgee. This also replaces a text that someone edited in the repository file.
+- A key that is new in Tolgee is added to the file.
+- A key that is only in the repository file stays there. This also means that a key deleted in Tolgee is not removed from the file.
+
+## Which File Formats Does Git Integration Support?
+
+Git Integration can push the formats in the following table. The names are the ones the `Format` field shows.
+
+| Format | Files |
+|--------|-------|
+| `Flat JSON` | `.json` |
+| `Structured JSON` | `.json` |
+| `Flat i18next .json` | `.json` |
+| `Structured i18next .json` | `.json` |
+| `Flutter .arb` | `.arb` |
+| `Android .xml` | `.xml` in `values` folders |
+| `Compose Multiplatform .xml` | `.xml` in `values` folders |
+| `Apple .strings & .stringsdict` | `.strings` and `.stringsdict` in `.lproj` folders |
+| `Apple .xcstrings` | `.xcstrings` |
+
+For the Android, Compose Multiplatform and Apple `.strings` formats, the first push can rewrite much of a file that is already in the repository, because Tolgee writes the whole file. Entries that are only in the repository are kept at the end of the file.
+
+## Where Do the Pushed Changes Go?
+
+With the pull request method, Tolgee commits to a branch of its own and opens a pull request from it to the Git branch you chose. The branch is named `tolgee/<project id>/<Git branch>`, for example `tolgee/42/main`. When a project connects the same repository more than once, the later connections add a number, as in `tolgee/42-1/main`. Do not use branches that start with `tolgee/` for your own work.
+
+With the commit method, Tolgee commits to the Git branch you chose and opens no pull request.

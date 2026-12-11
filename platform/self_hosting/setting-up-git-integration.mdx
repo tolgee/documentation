@@ -1,0 +1,78 @@
+---
+id: setting-up-git-integration
+title: Setting Up the Git Integration on a Self-Hosted Instance
+sidebar_label: Setting Up the Git Integration on a Self-Hosted Instance
+description: Set up the Git Integration on a self-hosted Tolgee, with your own GitHub App for GitHub and a setting for a GitLab in a private network.
+image: /img/og-images/self-hosting.png
+---
+
+Setting up the Git Integration on a self-hosted Tolgee instance makes GitHub and GitLab available to your projects. GitLab needs no setup on the server, because each project brings its own access token. GitHub needs a GitHub App that you create and give to Tolgee in the configuration. This page is for the administrator of the instance.
+
+:::info Feature availability
+
+Git Integration is available in advanced plans. On a self-hosted instance you need to [set up the license](/platform/self_hosting/licensing) to use this feature.
+
+:::
+
+## Creating the GitHub App
+
+Tolgee pushes to GitHub as a GitHub App. On a self-hosted instance you create the app yourself, in the GitHub account or organization that owns it. The Git Integration works with GitHub.com. GitHub Enterprise Server is not supported.
+
+To create the app
+
+1. On GitHub, open `Settings` of your account or organization, then `Developer settings`, then `GitHub Apps`, and click `New GitHub App`.
+2. Enter a name and a homepage URL.
+3. In `Callback URL`, enter the address of your Tolgee followed by `/git-integration/github/callback`, for example `https://tolgee.example.com/git-integration/github/callback`.
+4. Select `Request user authorization (OAuth) during installation`.
+5. Select `Redirect on update`.
+6. Under `Webhook`, clear `Active`. Tolgee does not use webhooks from GitHub.
+7. Under `Repository permissions`, set `Contents` to `Read and write` and `Pull requests` to `Read and write`.
+8. Under `Where can this GitHub App be installed?`, select `Any account` when your repositories are in another account or organization than the app.
+9. Click `Create GitHub App`.
+10. On the page of the app, generate a client secret and a private key. GitHub downloads the private key as a `.pem` file.
+
+## Configuring Tolgee for the GitHub App
+
+Tolgee offers GitHub in the Git Integration only when all five properties of the app are set. Without them, the `Connect repository` dialog shows GitHub as `Not set up`.
+
+Set the following properties in the [configuration](/platform/self_hosting/configuration) of Tolgee
+
+```yaml
+tolgee:
+  git:
+    github:
+      app-id: "<your-app-id>"
+      app-slug: "<your-app-slug>"
+      client-id: "<your-client-id>"
+      client-secret: "<your-client-secret>"
+      private-key: "-----BEGIN RSA PRIVATE KEY-----\n<your-private-key>\n-----END RSA PRIVATE KEY-----"
+```
+
+The values come from the page of the app on GitHub
+
+- `app-id` is the `App ID`.
+- `app-slug` is the last part of the public link of the app, `https://github.com/apps/<your-app-slug>`.
+- `client-id` is the `Client ID`.
+- `client-secret` is the client secret you generated.
+- `private-key` is the content of the `.pem` file. Line breaks can be written as `\n`.
+
+As environment variables, the properties are `TOLGEE_GIT_GITHUB_APP_ID`, `TOLGEE_GIT_GITHUB_APP_SLUG`, `TOLGEE_GIT_GITHUB_CLIENT_ID`, `TOLGEE_GIT_GITHUB_CLIENT_SECRET` and `TOLGEE_GIT_GITHUB_PRIVATE_KEY`.
+
+Restart Tolgee after you change them. Then [connect a GitHub repository](/platform/integrations/git-integration/connecting-a-repository#connecting-a-github-repository) in a project.
+
+## Allowing a GitLab in a Private Network
+
+By default Tolgee refuses the address of a self-managed GitLab that leads to a local or private network address. This protects internal services from requests that a user of Tolgee could send through it. When your GitLab runs in the same private network as Tolgee, allow such addresses.
+
+Set the following property
+
+```yaml
+tolgee:
+  git:
+    gitlab:
+      allow-local-addresses: true
+```
+
+As an environment variable, the property is `TOLGEE_GIT_GITLAB_ALLOW_LOCAL_ADDRESSES`.
+
+Keep the property off on a public server and on a server that more organizations share. The address of the GitLab must use `https`, and its certificate must be trusted by the Java runtime that runs Tolgee.

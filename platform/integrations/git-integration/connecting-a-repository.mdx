@@ -1,0 +1,121 @@
+---
+id: connecting-a-repository
+title: Connecting a Git Repository
+sidebar_label: Connecting a Git Repository
+description: Connect a GitHub or GitLab repository to a Tolgee project, so that Tolgee pushes its translations to the translation files in the repository.
+image: /img/og-images/platform.png
+---
+
+Connecting a repository tells Tolgee where the translation files of a project are in Git. You choose the repository on GitHub or GitLab, the Git branch and the path of the files. Tolgee then pushes the translations of the project there with Git Integration.
+
+:::info Feature availability
+
+Git Integration is available in advanced plans. [Upgrade your plan](https://tolgee.io/pricing) to use this feature.
+
+If you use the self-hosted version, you need to [set up the license](/platform/self_hosting/licensing) and [set up the Git Integration](/platform/self_hosting/setting-up-git-integration) on your instance.
+
+:::
+
+## Prerequisites
+
+Before you connect a repository, make sure you have the following
+
+- The `Manage` role in the Tolgee project, or the `Manage repositories` permission from the [`Git` group of the granular permissions](/platform/projects_and_organizations/members#granular-permissions-git).
+- For GitHub, an account that can push to the repository. You do not need one when the repository is already offered in your Tolgee organization.
+- For GitLab, an access token for the repository. See [Creating a GitLab Access Token](#creating-a-gitlab-access-token).
+
+## Connecting a GitHub Repository
+
+Tolgee reaches GitHub.com through a GitHub App. A person who can push to the repository on GitHub signs in once. After that, the repository is offered in every project of the same Tolgee organization. Every member with the `Manage repositories` permission in one of those projects can then connect it, also a member who has no access to the repository on GitHub.
+
+To connect a GitHub repository
+
+1. Open the project and go to `Developer settings`.
+2. Open the `Git` tab.
+3. Click the `Repository` button. When the project already has a repository, the button is `Connect another repository`.
+4. Select `GitHub`.
+5. Sign in on GitHub and authorize the app. GitHub then sends you back to Tolgee.
+6. Select the repository in the `Repository` field.
+7. Continue with [Choosing the Branch and the Translation Files](#choosing-the-branch-and-the-translation-files).
+
+When GitHub already shows `Installed` in step 4, your Tolgee organization has repositories from GitHub and Tolgee skips step 5.
+
+When a project moves to another Tolgee organization, its GitHub repositories are disconnected, because the list of repositories belongs to the organization.
+
+### Installing the App on GitHub
+
+When Tolgee offers no repository after you sign in, the app is not installed on GitHub yet.
+
+To install the app
+
+1. Click `Install the app on GitHub` in the `Connect repository` dialog.
+2. On GitHub, select your account or organization.
+3. Select the repositories the app can reach and confirm.
+
+When the `Repository` field offers repositories but not the one you need, click `Change access on GitHub` under the field and add the repository there.
+
+When you are not an owner of the GitHub organization, GitHub asks an owner to approve the app. After the owner approves it, click `Check again` in the `Connect repository` dialog to see the repository.
+
+## Creating a GitLab Access Token
+
+Tolgee reaches GitLab with an access token that you create in GitLab. A project access token is the best choice. It reaches only that project, and merge requests come from its bot user and not from a person. A group access token reaches every project of the group. A personal access token works too, but it reaches everything its owner can reach on that GitLab.
+
+The token needs the following
+
+- The `api` scope.
+- The `Developer` role, or a higher one. To [commit to a protected branch](/platform/integrations/git-integration/pushing-translations-to-git#pushing-to-a-protected-branch), the role must be allowed to push to that branch.
+
+To create the token, follow [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) in the GitLab documentation.
+
+## Connecting a GitLab Repository
+
+A GitLab repository is connected with an access token, on GitLab.com or on a self-managed GitLab. Tolgee keeps the token for the project, so you enter it only for the first repository.
+
+To connect a GitLab repository
+
+1. Open the project and go to `Developer settings`.
+2. Open the `Git` tab.
+3. Click the `Repository` button. When the project already has a repository, the button is `Connect another repository`.
+4. Select `GitLab`.
+5. Under `GitLab instance`, select `GitLab.com` or `Self-managed`. For a self-managed GitLab, enter its address in `GitLab URL`. The address must start with `https://`.
+6. Enter the token in `Access token` and click `Continue`.
+7. Select the repository in the `Repository` field. The field offers the repositories the token can push to.
+8. Continue with [Choosing the Branch and the Translation Files](#choosing-the-branch-and-the-translation-files).
+
+When GitLab already shows `Connected` in step 4, the project has a token and Tolgee skips steps 5 and 6. To connect a repository that the kept token does not reach, click `Add another access token` under the `Repository` field.
+
+## Choosing the Branch and the Translation Files
+
+After you select a repository, the `Connect repository` dialog shows the rest of the settings. The steps are the same for GitHub and GitLab.
+
+To finish connecting the repository
+
+1. Select the branch that gets the translations in `Git branch`. In a project that uses branching, the field is `Default branch`.
+2. Under `Translation files`, choose where the files are. When Tolgee found translation files in the repository, select the place in `Location`. When your files are somewhere else, select `Enter a different path` there.
+3. When the repository has no translation files yet, or you selected `Enter a different path`, enter the file of one language in `Path`, for example `i18n/en.json`, or a folder for new files. Then select the `Format`. The line under the `Path` field tells how many files Tolgee found and how many the first push creates.
+4. Choose the [push method](/platform/integrations/git-integration/pushing-translations-to-git#choosing-the-push-method) in `Push method`.
+5. Choose [when changes are pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-when-changes-are-pushed) in `Push changes`.
+6. Click `Connect`.
+
+The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. To [look at the preview](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand) before anything reaches the repository, select `Only manually` in `Push changes` in step 5.
+
+The Git branch cannot be changed after connecting. To push to another branch, disconnect the repository and connect it again.
+
+## Changing a GitLab Access Token
+
+A GitLab access token expires, and it can be revoked. Pushes then stop, and Tolgee sends no notification. The branch of the repository shows `Can't push to` with the name of the repository, and the `Change token` button. The `Edit repository` dialog shows the expiry date of the token under the `Repository` field, so you can replace the token in time. The new token replaces the old one for every repository connected with it.
+
+To change the token
+
+1. On the `Git` tab, click `Change token` on the branch that fails. When no branch fails, click `Edit` on the repository and then `Change token` under the `Repository` field.
+2. Enter the new token in `Access token`.
+3. Click `Save`.
+
+## Disconnecting a Repository
+
+Disconnecting stops the pushes to a repository. Open pull requests stay as they are, and nothing is removed from the repository. The access at the provider stays too. The GitHub App remains installed, and a GitLab access token remains valid until you revoke it in GitLab.
+
+To disconnect a repository
+
+1. On the `Git` tab, click `Edit` on the repository.
+2. Click `Disconnect` and confirm.
