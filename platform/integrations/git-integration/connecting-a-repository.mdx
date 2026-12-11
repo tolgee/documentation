@@ -26,7 +26,7 @@ Before you connect a repository, make sure you have the following
 
 ## Connecting a GitHub Repository
 
-Tolgee reaches GitHub.com through a GitHub App. A person who can push to the repository on GitHub signs in once. After that, the repository is offered in every project of the same Tolgee organization. Every member with the `Manage repositories` permission in one of those projects can then connect it, also a member who has no access to the repository on GitHub.
+Tolgee reaches GitHub.com through a GitHub App. A person who can push to the repository on GitHub signs in once. After that, the repository is offered in every project of the same Tolgee organization. Every member with the `Manage repositories` permission in one of those projects can then connect it. This includes members who have no access to the repository on GitHub.
 
 To connect a GitHub repository
 
@@ -39,8 +39,6 @@ To connect a GitHub repository
 7. Continue with [Choosing the Branch and the Translation Files](#choosing-the-branch-and-the-translation-files).
 
 When GitHub already shows `Installed` in step 4, your Tolgee organization has repositories from GitHub and Tolgee skips step 5.
-
-When a project moves to another Tolgee organization, its GitHub repositories are disconnected, because the list of repositories belongs to the organization.
 
 ### Installing the App on GitHub
 
@@ -59,6 +57,8 @@ When you are not an owner of the GitHub organization, GitHub asks an owner to ap
 ## Creating a GitLab Access Token
 
 Tolgee reaches GitLab with an access token that you create in GitLab. A project access token is the best choice. It reaches only that project, and merge requests come from its bot user and not from a person. A group access token reaches every project of the group. A personal access token works too, but it reaches everything its owner can reach on that GitLab.
+
+On GitLab.com, project and group access tokens need a paid GitLab plan. When you can only use a personal access token, create it for a separate GitLab user that is a member of only the projects Tolgee should reach.
 
 The token needs the following
 
@@ -97,9 +97,18 @@ To finish connecting the repository
 5. Choose [when changes are pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-when-changes-are-pushed) in `Push changes`.
 6. Click `Connect`.
 
-The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. To [look at the preview](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand) before anything reaches the repository, select `Only manually` in `Push changes` in step 5.
+The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes` in step 5. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
 
 The Git branch cannot be changed after connecting. To push to another branch, disconnect the repository and connect it again.
+
+## Reconnecting a GitHub Repository
+
+Tolgee loses access to a GitHub repository when the GitHub App is uninstalled or the repository is taken out of the app's selection. Pushes then stop, and Tolgee sends no notification. The branch of the repository shows `Can't push to` with the name of the repository, and the `Reconnect` button.
+
+To give the access back
+
+1. On the `Git` tab, click `Reconnect` on the branch that fails. Tolgee opens the page of the app on GitHub.
+2. Install the app again, or add the repository back to the repositories the app can reach.
 
 ## Changing a GitLab Access Token
 

@@ -42,7 +42,7 @@ The field has four options
 - `At most once a day` pushes waiting changes once a day.
 - `Only manually` pushes only when someone clicks `Push now`.
 
-A branch whose changes are not pushed yet shows `Changes waiting`. When its pull request is open, it shows the number of waiting changes next to `PR open`. With an automatic rhythm, the branch also shows the time of the next push.
+A branch that was never pushed shows `Waiting for the first push.`. After the first push, a branch whose changes are not pushed yet shows `Changes waiting`. When its pull request is open, the branch keeps showing `PR open`, and the line under it says `changes waiting`. With an automatic rhythm, that line shows the time of the next push.
 
 ## Choosing Which Keys Are Pushed
 
@@ -79,7 +79,7 @@ Tolgee checks the pull request of each branch about every five minutes and shows
 
 The states mean the following
 
-- `PR open`. The next push updates the pull request.
+- `PR open`, with the number of strings the pull request changes. The next push updates the pull request.
 - `PR approved`. Someone approved the pull request. Tolgee does not update it by itself, because a new commit can dismiss the approval and runs the checks of the repository again. Click `Update PR` and confirm to push anyway.
 - `Updates paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Click `Resume updates` and confirm to replace the commits of other people with the current translations.
 - `PR closed without merging`. Tolgee opens a new pull request when translations change again.
@@ -112,4 +112,4 @@ With the `Pull request` method and an automatic rhythm, the first pull request o
 
 To change the Git branch or the push method of a branch you added, open the menu with the three dots on the branch and click `Configure`. To stop pushing that branch, click `Disconnect` in the same menu. The default branch has no such menu. Its push method is in the `Edit repository` dialog, and its Git branch cannot be changed.
 
-When a Tolgee branch is deleted, its connection to the Git branch is removed. When the Git branch is deleted, for example after a feature branch is merged, pushes of that branch fail with `The Git branch does not exist`. Disconnect the branch, or select another Git branch in `Configure`.
+When a Tolgee branch is deleted, its connection to the Git branch is removed. When the Git branch is deleted, for example after a feature branch is merged, pushes of that branch fail with `The Git branch does not exist`. For a branch you added, disconnect it or select another Git branch in `Configure`. For the default branch, create the Git branch again, or [disconnect the repository](/platform/integrations/git-integration/connecting-a-repository#disconnecting-a-repository) and connect it with another branch.
