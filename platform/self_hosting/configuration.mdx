@@ -1072,6 +1072,20 @@ See [Google Cloud Translation](https://cloud.google.com/translate) page for more
 
   Whether to use Google Cloud Translation as a primary translation engine. (default: `true`)
 
+### MCP \{#tolgee-_-mcp}
+
+Prefix: `tolgee.mcp`
+
+Configuration of Tolgee MCP server.
+
+- ##### `image-upload-url-expiration-ms` \{#tolgee-mcp-_-image-upload-url-expiration-ms}
+
+  Lifetime of MCP image-upload URLs, in milliseconds. (default: `300000` = 5 minutes)
+
+- ##### `image-upload-url-max-uploads` \{#tolgee-mcp-_-image-upload-url-max-uploads}
+
+  How many images one user can upload through MCP image-upload URLs within one URL lifetime (`image-upload-url-expiration-ms`). Not applied when endpoint rate limits are disabled. (default: `20`)
+
 ### OAuth2 authorization server \{#tolgee-_-oauth2}
 
 Prefix: `tolgee.oauth2`
@@ -1704,6 +1718,9 @@ tolgee:
       api-key:
       default-enabled: true
       default-primary: true
+  mcp:
+    image-upload-url-expiration-ms: 300000
+    image-upload-url-max-uploads: 20
   oauth2:
     access-token-validity-minutes: 30
     authorization-code-validity-seconds: 300
@@ -2850,6 +2867,20 @@ See [Google Cloud Translation](https://cloud.google.com/translate) page for more
 
   Whether to use Google Cloud Translation as a primary translation engine. (default: `true`)
 
+### MCP \{#tolgee-_-mcp}
+
+Prefix: `TOLGEE_MCP`
+
+Configuration of Tolgee MCP server.
+
+- ##### `IMAGE_UPLOAD_URL_EXPIRATION_MS` \{#tolgee-mcp-_-image-upload-url-expiration-ms}
+
+  Lifetime of MCP image-upload URLs, in milliseconds. (default: `300000` = 5 minutes)
+
+- ##### `IMAGE_UPLOAD_URL_MAX_UPLOADS` \{#tolgee-mcp-_-image-upload-url-max-uploads}
+
+  How many images one user can upload through MCP image-upload URLs within one URL lifetime (`image-upload-url-expiration-ms`). Not applied when endpoint rate limits are disabled. (default: `20`)
+
 ### OAuth2 authorization server \{#tolgee-_-oauth2}
 
 Prefix: `TOLGEE_OAUTH2`
@@ -3444,6 +3475,8 @@ TOLGEE_MACHINE_TRANSLATION_DEEPL_OPTIONAL_PARAMETERS=
 TOLGEE_MACHINE_TRANSLATION_GOOGLE_API_KEY=
 TOLGEE_MACHINE_TRANSLATION_GOOGLE_DEFAULT_ENABLED=true
 TOLGEE_MACHINE_TRANSLATION_GOOGLE_DEFAULT_PRIMARY=true
+TOLGEE_MCP_IMAGE_UPLOAD_URL_EXPIRATION_MS=300000
+TOLGEE_MCP_IMAGE_UPLOAD_URL_MAX_UPLOADS=20
 TOLGEE_OAUTH2_ACCESS_TOKEN_VALIDITY_MINUTES=30
 TOLGEE_OAUTH2_AUTHORIZATION_CODE_VALIDITY_SECONDS=300
 TOLGEE_OAUTH2_BROWSER_EXTENSION_ENABLED=false
@@ -4579,6 +4612,20 @@ See [Google Cloud Translation](https://cloud.google.com/translate) page for more
 
   Whether to use Google Cloud Translation as a primary translation engine. (default: `true`)
 
+### MCP \{#tolgee-_-mcp}
+
+Prefix: `tolgee.mcp`
+
+Configuration of Tolgee MCP server.
+
+- ##### `image-upload-url-expiration-ms` \{#tolgee-mcp-_-image-upload-url-expiration-ms}
+
+  Lifetime of MCP image-upload URLs, in milliseconds. (default: `300000` = 5 minutes)
+
+- ##### `image-upload-url-max-uploads` \{#tolgee-mcp-_-image-upload-url-max-uploads}
+
+  How many images one user can upload through MCP image-upload URLs within one URL lifetime (`image-upload-url-expiration-ms`). Not applied when endpoint rate limits are disabled. (default: `20`)
+
 ### OAuth2 authorization server \{#tolgee-_-oauth2}
 
 Prefix: `tolgee.oauth2`
@@ -5173,6 +5220,8 @@ tolgee.machine-translation.deepl.optional-parameters =
 tolgee.machine-translation.google.api-key =
 tolgee.machine-translation.google.default-enabled = true
 tolgee.machine-translation.google.default-primary = true
+tolgee.mcp.image-upload-url-expiration-ms = 300000
+tolgee.mcp.image-upload-url-max-uploads = 20
 tolgee.oauth2.access-token-validity-minutes = 30
 tolgee.oauth2.authorization-code-validity-seconds = 300
 tolgee.oauth2.browser-extension-enabled = false
