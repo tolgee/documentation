@@ -29,7 +29,9 @@ The field has two options
 - `Pull request` opens a pull request for review. On GitLab the option is `Merge request`. Later pushes update the same pull request until it is merged or closed.
 - `Commit` commits to the Git branch, without a pull request.
 
-With `Commit`, the first push does not happen by itself. The branch shows `Waiting for the first push.` until someone clicks `Push now`. The same applies after you switch a branch from `Pull request` to `Commit`. Switching closes the open pull request of that branch, after a confirmation.
+With `Commit`, nobody reviews a push before it reaches the Git branch. So the first commit does not go out right away, the way the first pull request does. With an automatic rhythm, it goes out about 15 minutes after you connect the repository, add the branch or switch the branch to `Commit`. The line under the branch shows when. Until then you can [preview the changes](#previewing-and-pushing-by-hand), correct the settings, or click `Push now`.
+
+Switching a branch from `Pull request` to `Commit` closes the open pull request of that branch, after a confirmation.
 
 ## Choosing When Changes Are Pushed
 
@@ -94,7 +96,6 @@ Pushes stop when a branch waits for your decision, when Tolgee lost access to th
 The most common reasons are the following
 
 - The pull request is approved, or someone committed to its branch. See [What Happens to an Open Pull Request?](#what-happens-to-an-open-pull-request).
-- The branch shows `Waiting for the first push.`. It uses the `Commit` method and waits for someone to click `Push now`. See [Choosing the Push Method](#choosing-the-push-method).
 - The branch shows `Can't push to` and the `Reconnect` button. Tolgee lost access on GitHub. See [Reconnecting a GitHub Repository](/platform/integrations/git-integration/connecting-a-repository#reconnecting-a-github-repository).
 - The branch shows `Can't push to` and the `Change token` button. The GitLab access token expired or was revoked. See [Changing a GitLab Access Token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
 - The Git branch is protected and refuses commits. See [Pushing to a Protected Branch](#pushing-to-a-protected-branch).
