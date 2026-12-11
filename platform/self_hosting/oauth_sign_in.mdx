@@ -20,7 +20,7 @@ The authorization server is live as soon as Tolgee knows its own address. That i
 share one origin. With one of them set, the following works without any new setting:
 
 - **`tolgee login` in the Tolgee CLI** opens the browser and signs the user in against your instance.
-- **MCP clients** such as Claude Code or VS Code can sign in when they connect to `/mcp/developer`. An MCP client
+- **MCP clients** such as Claude Code or VS Code can sign in when they connect to `/mcp/developer` or `/mcp/linguist`. An MCP client
   identifies itself with a small JSON document at an HTTPS URL (a Client ID Metadata Document). Your Tolgee reads
   that document and shows the client on the consent screen as an unverified app.
 - **The Tolgee Tools browser extension** needs one setting first. See below.
