@@ -89,15 +89,17 @@ On GitLab the states say `MR` in place of `PR`.
 
 ## Why Did the Pushes Stop?
 
-Tolgee sends no notification when pushes to a repository stop. The branch shows the reason on the `Git` tab of the project.
+Pushes stop when a branch waits for your decision, when Tolgee lost access to the repository, or when the repository refuses the push. Tolgee sends no notification. The branch shows the reason on the `Git` tab of the project.
 
-The reasons are the following
+The most common reasons are the following
 
 - The pull request is approved, or someone committed to its branch. See [What Happens to an Open Pull Request?](#what-happens-to-an-open-pull-request).
+- The branch shows `Waiting for the first push.`. It uses the `Commit` method and waits for someone to click `Push now`. See [Choosing the Push Method](#choosing-the-push-method).
 - The branch shows `Can't push to` and the `Reconnect` button. Tolgee lost access on GitHub. See [Reconnecting a GitHub Repository](/platform/integrations/git-integration/connecting-a-repository#reconnecting-a-github-repository).
 - The branch shows `Can't push to` and the `Change token` button. The GitLab access token expired or was revoked. See [Changing a GitLab Access Token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
 - The Git branch is protected and refuses commits. See [Pushing to a Protected Branch](#pushing-to-a-protected-branch).
 - The Git branch was deleted. See [Connecting More Branches](#connecting-more-branches).
+- The branch shows `The file in the repository is not valid JSON` or `The file in the repository has a different structure`. Correct the translation file in the repository.
 
 ## Pushing to a Protected Branch
 
