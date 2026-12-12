@@ -2,52 +2,66 @@
 id: about
 title: Tolgee MCP Server
 sidebar_label: About
-description: 'Connect AI assistants like Claude, Cursor, or ChatGPT to Tolgee using the Model Context Protocol (MCP) server.'
+image: /img/og-images/platform.png
+description: 'The Tolgee MCP server lets AI assistants such as Claude Code, Cursor or ChatGPT manage keys, translations and screenshots in a Tolgee project.'
 ---
-The Tolgee MCP Server brings the full power of Tolgee into your AI coding assistant, letting you manage translations without ever leaving your editor. Connect Claude Code, Cursor, or any MCP-compatible AI assistant to your Tolgee project and start managing localization tasks conversationally.
 
-## What is the Tolgee MCP server?
+The Tolgee MCP server is the Model Context Protocol (MCP) endpoint built into the Tolgee platform. It lets an AI assistant, such as Claude Code, Cursor or ChatGPT, work with your localization project. The assistant creates keys with context, edits and reviews translations, and manages screenshots when you ask it in plain language. You add the server address to the assistant and sign in with your Tolgee account.
 
-The Tolgee MCP server is the [Model Context Protocol](https://modelcontextprotocol.io/) endpoint built into the Tolgee platform. It lets AI assistants (Claude Desktop, Claude Code, Cursor, Windsurf, ChatGPT, and any other MCP-compatible client) manage your Tolgee localization projects through natural language. 
+## What Is the Tolgee MCP Server?
 
-It is hosted at `https://app.tolgee.io/mcp/developer` for Tolgee Cloud and is available on every self-hosted Tolgee instance. No proxy, no separate process. Your AI client talks to Tolgee directly over HTTP.
+The Tolgee MCP server follows the [Model Context Protocol](https://modelcontextprotocol.io/), a standard that AI clients such as Claude Desktop, Claude Code, Cursor, Windsurf and ChatGPT use to call outside tools.
 
-The server is maintained by the Tolgee team and listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.tolgee/tolgee`.
+On Tolgee Cloud, the server is at `https://app.tolgee.io/mcp/developer`. Every self-hosted Tolgee instance has it too. Your AI client talks to Tolgee directly over HTTP, with no proxy and no separate process.
 
-## Which MCP clients are supported?
+The Tolgee team maintains the server and lists it in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.tolgee/tolgee`.
 
-The Tolgee MCP server uses the standard **streamable-HTTP** MCP transport, so it works with any MCP-compatible client that supports remote HTTP servers. You authenticate in one of two ways: sign in with your Tolgee account in the browser (OAuth, supported by clients such as Claude Code and VS Code), or pass a Project API Key or Personal Access Token in the `X-API-Key` header. The [setup guide](/platform/integrations/mcp_server/setup) covers both.
+## Which MCP Clients Are Supported?
 
-## Available Roles
+The Tolgee MCP server works with any MCP client that supports remote HTTP servers, because it uses the standard streamable HTTP transport of MCP. You authenticate in one of two ways. The [setup guide](/platform/integrations/mcp_server/setup) covers both.
 
-The MCP server currently exposes a single role-based endpoint:
+- Sign in with your Tolgee account in the browser (OAuth). Clients such as Claude Code and VS Code support it.
+- Pass a Project API key or a Personal Access Token in the `X-API-Key` header.
 
-| Role | Endpoint | Description |
-|------|----------|-------------|
-| **Developer** | `/mcp/developer` | Full access to keys, translations, languages, tags, namespaces, branches, and batch operations. |
+## Which Endpoint Should I Use?
 
-More roles (e.g. translator, project manager) are planned for future releases.
+The Tolgee MCP server has two endpoints. Use `/mcp/developer` unless you connect an agent that only translates and reviews.
 
-## How to Get Started
+| Endpoint | For | Tools |
+|----------|-----|-------|
+| `/mcp/developer` | A coding assistant that works on your app | Every tool: keys, translations, review, screenshots, languages, tags, namespaces, branches and batch operations. |
+| `/mcp/linguist` | An agent that only translates and reviews | Reading keys and screenshots, editing and reviewing translations, comments, suggestions and machine translation. No tool that creates, changes or deletes keys. |
+
+One connection to `/mcp/developer` is enough for a coding assistant, because it includes all tools of `/mcp/linguist`.
+
+The endpoint decides which tools an agent is offered. It is not a permission. What an agent is allowed to do comes from the permissions of its sign-in or API key. [How Do I Connect a Translation Agent?](/platform/integrations/mcp_server/setup#how-do-i-connect-a-translation-agent) explains how to limit them. The [usage guide](/platform/integrations/mcp_server/usage#what-can-i-do-with-the-tolgee-mcp-server) lists the tools of each endpoint.
+
+## Getting Started
+
+To start using the Tolgee MCP server
 
 1. Follow the [setup guide](/platform/integrations/mcp_server/setup) to connect your AI client to Tolgee.
-2. Check the [usage guide](/platform/integrations/mcp_server/usage) for example workflows and best practices.
+2. Read the [usage guide](/platform/integrations/mcp_server/usage) for the tools and example prompts.
 
-## How does the Tolgee MCP server compare to the Tolgee CLI and REST API?
+## How Does the Tolgee MCP Server Compare to the Tolgee CLI and REST API?
 
-All three talk to the same underlying Tolgee API but target different workflows. The Tolgee **MCP server** is for natural-language use from inside an AI assistant. The Tolgee [CLI](/tolgee-cli) is for scripted, repeatable operations such as `push` and `pull` in CI pipelines. The Tolgee [REST API](/api) is for building your own integrations, dashboards, or in-product features. They are complementary, not alternatives, most teams end up using two or three.
+The Tolgee MCP server, the Tolgee CLI and the Tolgee REST API talk to the same Tolgee API, and each fits a different way of working.
+
+- The Tolgee MCP server is for work in plain language from inside an AI assistant.
+- The Tolgee [CLI](/tolgee-cli) is for scripted, repeatable operations such as `push` and `pull` in CI pipelines.
+- The Tolgee [REST API](/api) is for building your own integrations, dashboards, or in-product features.
 
 | | Tolgee MCP server | Tolgee CLI | Tolgee REST API |
 |---|---|---|---|
-| **Best for** | Conversational use from AI assistants | Scripts, CI sync/push/pull | Building your own apps & integrations |
-| **Where you use it** | Claude, Cursor, ChatGPT, Windsurf… | Terminal | Your code (any language) |
+| **Best for** | Conversational use from AI assistants | Scripts, CI sync/push/pull | Building your own apps and integrations |
+| **Where you use it** | Claude, Cursor, ChatGPT, Windsurf | Terminal | Your code (any language) |
 | **Auth** | Sign in with your Tolgee account, or PAK/PAT via `X-API-Key` | Sign in with your Tolgee account, or PAK/PAT | PAK or PAT |
-| **Discoverability** | High (AI lists tools and prompts for missing params) | Medium (use `tolgee --help`) | Low (read the OpenAPI spec) |
-| **Determinism** | Lower — natural language can be ambiguous | High | High |
+| **Discoverability** | High (the AI lists tools and asks for missing parameters) | Medium (use `tolgee --help`) | Low (read the OpenAPI spec) |
+| **Determinism** | Lower, because natural language can be ambiguous | High | High |
 | **Bulk / batch ops** | ✔ | ✔ | ✔ |
 
-A common end-state of our users:
+Most teams combine two or three of them
 
-- **MCP server** — day-to-day exploratory work and one-off fixes from inside Claude or Cursor.
-- **CLI** — committed sync between repo and Tolgee in CI (e.g. `tolgee push` on merge to `main`).
-- **REST API** — in-app translation lookup, custom dashboards, or webhooks.
+- **MCP server** for day-to-day work and one-off fixes from inside an AI assistant
+- **CLI** for the sync between your repository and Tolgee in CI, for example `tolgee push` on merge to `main`
+- **REST API** for translation lookups in your app and for custom dashboards
