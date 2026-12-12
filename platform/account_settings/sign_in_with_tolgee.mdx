@@ -55,6 +55,16 @@ you can reach, now and in the future. If the app already asked for a project, it
 Click **Modify** to untick the ones you do not want to give. An app may stop working if you take away a permission it
 needs. It then tells you to sign in again.
 
+Some apps also ask for permissions in your organization, in a separate `Organization permissions` group:
+`Manage glossaries`, `Manage glossary terms` and `Create projects`. None of them is ticked. Tick one only when you
+want the app to do that work. The Tolgee MCP server uses them for its
+[glossary and project creation tools](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions).
+
+The organization permissions apply to the organization of the project you picked, or to all your organizations when
+you picked **All projects**. `Create projects` works only with **All projects**. To create, change or delete anything
+with them, you need to be an owner or a maintainer of the organization. Reading glossaries needs only one of the two
+glossary permissions, whatever your role in the organization.
+
 :::info The app never gets more than you have
 A permission on the screen only applies where you have it yourself. If you can only read translations in a project,
 the app can only read them there too. If you lose access to a project, the app loses it at the same moment.

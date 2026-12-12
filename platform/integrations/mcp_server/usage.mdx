@@ -10,7 +10,7 @@ Using the Tolgee MCP server means asking your AI assistant, in plain language, t
 
 ## What Can I Do with the Tolgee MCP Server?
 
-With the Tolgee MCP server, an AI assistant can do most of what you do in the Tolgee web app: manage keys, translations, screenshots, languages, tags, namespaces and branches. The table lists the tools by category. The `/mcp/linguist` endpoint has only the tools in the middle column. [Which Endpoint Should I Use?](/platform/integrations/mcp_server/about#which-endpoint-should-i-use) explains the difference.
+With the Tolgee MCP server, an AI assistant can do most of what you do in the Tolgee web app: manage keys, translations, screenshots, languages, tags, namespaces, branches and glossaries. The table lists the tools by category. The `/mcp/linguist` endpoint has only the tools in the middle column. [Which Endpoint Should I Use?](/platform/integrations/mcp_server/about#which-endpoint-should-i-use) explains the difference.
 
 | Category | On both endpoints | On `/mcp/developer` only |
 |---|---|---|
@@ -26,6 +26,10 @@ With the Tolgee MCP server, an AI assistant can do most of what you do in the To
 | Branches | `list_branches` | `create_branch`, `delete_branch` |
 | Batch and machine translation | `machine_translate`, `get_batch_job_status` | |
 | Context for machine translation | | `store_big_meta` |
+| Descriptions for the AI translator | `get_project_description`, `set_project_description`, `list_language_descriptions`, `set_language_description` | |
+| Glossaries | `list_glossaries`, `get_glossary`, `create_glossary`, `update_glossary`, `delete_glossary` | |
+| Glossary terms | `list_glossary_terms`, `create_glossary_term`, `update_glossary_term`, `delete_glossary_terms`, `set_glossary_term_translation` | |
+| Glossary activity | `list_glossary_activity`, `list_glossary_activity_modified_entities` | |
 
 ## How Do I Create Keys with Context?
 
@@ -105,6 +109,78 @@ For example
 
 > **You:** Check the German translations tagged `checkout`. Mark the good ones as reviewed and leave a comment on the others.
 
+## How Do I Describe My Project and Languages for the AI Translator?
+
+An AI assistant can write the project description and the language descriptions that the [Tolgee AI translator](/platform/translation_process/ai_translator) reads with every translation. A coding assistant knows what your app does and who uses it, so it can write them from your code. The tools are on both endpoints.
+
+- The project description says what the app is and who it is for. See [Providing project description](/platform/projects_and_organizations/ai-settings#providing-project-description).
+- A language description holds the rules for one language, such as formal or informal address. See [Providing language notes](/platform/projects_and_organizations/ai-settings#providing-language-notes). The base language has none.
+
+Each description has at most 2000 characters. Setting a description replaces the current one, so ask the assistant to read it first when you only want to add to it.
+
+For example
+
+> **You:** Read the README and write a Tolgee project description from it. For German and French, add a language description that asks for informal address.
+
+To change the project description, you need the `Edit project` permission in the project. To read or change language descriptions, you need `Edit project` and `Edit languages`.
+
+Set the descriptions before the first machine translation. Tolgee does not translate a text again when a description changes later.
+
+## How Do I Manage Glossaries with the Tolgee MCP Server?
+
+An AI assistant can create and maintain the [glossaries](/platform/glossaries/managing_glossaries) of your organization: the list of terms with their preferred translations that translators and [machine translation](/platform/glossaries/using_glossaries_in_translations_view#machine-translation-and-glossaries) follow. The glossary tools are on both endpoints.
+
+:::info Feature availability
+Glossaries are available in advanced plans. On a self-hosted instance, they need a [license](/platform/self_hosting/licensing).
+:::
+
+A glossary belongs to an organization, not to a project. This changes how you connect
+
+- With a sign-in, tick the glossary permissions on the consent screen. [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions) explains them.
+- With an API key, use a Personal Access Token. A Project API key cannot use the glossary tools.
+
+The assistant can
+
+- list the glossaries of an organization and read one with the projects it is assigned to
+- create a glossary, rename it, change its base language and assign it to projects
+- list and search the terms of a glossary with their translations
+- add a term with its description and flags (non-translatable, case-sensitive, abbreviation, forbidden term), and change it later
+- set or remove the translation of a term in one language
+- delete terms and empty glossaries
+
+For example
+
+> **You:** Create a glossary "Product terms" with English as the base language and assign it to the web app project. Add the feature names from our pricing page as terms, mark the brand names as non-translatable, and add the German translations we already use in the app.
+
+A term and each of its translations have at most 50 characters, and a term description at most 500.
+
+Anyone who can open the organization can read its glossaries. To create, change or delete glossaries and terms, you need to be an owner or a maintainer of the organization.
+
+Before you let the assistant delete, keep in mind
+
+- `delete_glossary_terms` deletes at most 100 terms in one call.
+- `delete_glossary` deletes only a glossary without terms. The assistant has to delete the terms first. Otherwise Tolgee answers `glossary_not_empty`.
+- Marking a term as non-translatable deletes its translations in all languages except the base language.
+
+### Can I Recover a Deleted Glossary Term?
+
+Yes, when the assistant may read the glossary activity: you need to be an owner or a maintainer of the organization, and with a sign-in the `Manage glossaries` permission must be ticked. The assistant then reads deleted glossaries, terms and translations from the glossary activity and creates them again as new terms. The glossary activity lists every change made to the glossaries of an organization, newest first, with the old and the new value of each changed property.
+
+For example
+
+> **You:** Someone deleted terms from the "Product terms" glossary yesterday. Find them in the glossary activity and add them back with their translations.
+
+## Can an AI Assistant Create a Tolgee Project?
+
+Yes, an AI assistant connected to `/mcp/developer` can create a Tolgee project with its languages. You need to be an owner or a maintainer of the organization the project is created in.
+
+- With a sign-in, choose `All projects` and tick `Create projects` on the consent screen. See [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions)
+- With an API key, use a Personal Access Token.
+
+For example
+
+> **You:** Create a Tolgee project "Mobile app" in my organization with English as the base language, plus German and Czech. Then write a project description from the README.
+
 ## Example Workflow
 
 Once the Tolgee MCP server is connected, you talk to Tolgee through your assistant. For example
@@ -126,6 +202,7 @@ These habits keep work through the Tolgee MCP server safe and accurate.
 
 - **Start with read-only commands.** Use `get_project`, `list_keys` or `get_translations` first to check that your connection works before making changes. `get_project` also tells the assistant the languages of the project, whether it uses namespaces, branches and suggestions, and what the connection is allowed to do.
 - **Bind the connection to one project when you work on one.** Sign in and pick `A single project`, or use a Project API key. You then do not have to name the project in every request, and a mistake cannot reach another project.
-- **Be careful with destructive operations.** `delete_branch`, `delete_screenshots` and `remove_key_screenshots` cannot be undone. Tolgee marks these three tools as destructive, and most AI clients ask you before they run one, but always double-check. `set_key_disabled_languages` clears the translations of a key in the languages it disables; the cleared text stays in the translation history. Keys deleted with `delete_keys` go to the [trash](/platform/translation_keys/trash) for 7 days, and `restore_key` brings them back in that time.
+- **Be careful with destructive operations.** `delete_branch`, `delete_screenshots` and `remove_key_screenshots` cannot be undone. Tolgee marks these three tools as destructive, together with `delete_glossary` and `delete_glossary_terms`, and most AI clients ask you before they run one, but always double-check. Deleted glossary terms [can be created again from the glossary activity](#can-i-recover-a-deleted-glossary-term) when the connection can read it. `set_key_disabled_languages` clears the translations of a key in the languages it disables; the cleared text stays in the translation history. Keys deleted with `delete_keys` go to the [trash](/platform/translation_keys/trash) for 7 days, and `restore_key` brings them back in that time.
 - **Prefer signing in over pasting keys.** A [sign-in with your Tolgee account](/platform/account_settings/sign_in_with_tolgee) leaves no key in a config file, and it ends by itself after 30 days without use. If you do use API keys, store them in environment variables or a secrets manager. Do not commit them to version control. Use the minimum required scopes and rotate tokens regularly.
 - **Give keys context.** [How Do I Create Keys with Context?](#how-do-i-create-keys-with-context) describes what the assistant can send with a key. For keys that exist, `store_big_meta` tells Tolgee which keys appear together, so machine translation uses the translations of related keys as context.
+- **Describe the project and its languages.** [How Do I Describe My Project and Languages for the AI Translator?](#how-do-i-describe-my-project-and-languages-for-the-ai-translator) shows how the assistant writes the descriptions the AI translator reads.
