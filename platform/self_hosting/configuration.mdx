@@ -1174,6 +1174,10 @@ Settings for Tolgee acting as an OAuth 2.1 authorization server (CLI and browser
 
   How long an issued OAuth refresh token stays valid, in days. Each refresh issues a new one and restarts this window, so it bounds how long a grant may sit unused — not how long it may live. (default: `30`)
 
+- ##### `verified-client-ids` \{#tolgee-oauth2-_-verified-client-ids}
+
+  Exact `client_id` URLs of Client ID Metadata Document clients this instance vouches for. The consent screen shows such a client like a pre-registered one, without the warning that Tolgee has not verified the app. The whole URL has to match, character for character: a host alone is not enough, because the same host may serve documents of other apps. The document is still fetched from that URL and validated like any other. Common AI agents are always verified: Claude Code, Claude, Visual Studio Code (stable and Insiders), Codex, Zed and Kilo. List further clients here; they are added to the built-in ones. (default: `[]`)
+
 ### Postgres autostart \{#tolgee-_-postgres-autostart}
 
 Prefix: `tolgee.postgres-autostart`
@@ -1741,6 +1745,7 @@ tolgee:
     refresh-token-history-generations: 50
     refresh-token-history-min-days: 7
     refresh-token-validity-days: 30
+    verified-client-ids: []
   postgres-autostart:
     container-name: tolgee_postgres
     database-name: postgres
@@ -2969,6 +2974,10 @@ Settings for Tolgee acting as an OAuth 2.1 authorization server (CLI and browser
 
   How long an issued OAuth refresh token stays valid, in days. Each refresh issues a new one and restarts this window, so it bounds how long a grant may sit unused — not how long it may live. (default: `30`)
 
+- ##### `VERIFIED_CLIENT_IDS` \{#tolgee-oauth2-_-verified-client-ids}
+
+  Exact `client_id` URLs of Client ID Metadata Document clients this instance vouches for. The consent screen shows such a client like a pre-registered one, without the warning that Tolgee has not verified the app. The whole URL has to match, character for character: a host alone is not enough, because the same host may serve documents of other apps. The document is still fetched from that URL and validated like any other. Common AI agents are always verified: Claude Code, Claude, Visual Studio Code (stable and Insiders), Codex, Zed and Kilo. List further clients here; they are added to the built-in ones. (default: `[]`)
+
 ### Postgres autostart \{#tolgee-_-postgres-autostart}
 
 Prefix: `TOLGEE_POSTGRES_AUTOSTART`
@@ -3496,6 +3505,7 @@ TOLGEE_OAUTH2_REFRESH_TOKEN_GRACE_SECONDS=60
 TOLGEE_OAUTH2_REFRESH_TOKEN_HISTORY_GENERATIONS=50
 TOLGEE_OAUTH2_REFRESH_TOKEN_HISTORY_MIN_DAYS=7
 TOLGEE_OAUTH2_REFRESH_TOKEN_VALIDITY_DAYS=30
+TOLGEE_OAUTH2_VERIFIED_CLIENT_IDS=[]
 TOLGEE_POSTGRES_AUTOSTART_CONTAINER_NAME=tolgee_postgres
 TOLGEE_POSTGRES_AUTOSTART_DATABASE_NAME=postgres
 TOLGEE_POSTGRES_AUTOSTART_ENABLED=true
@@ -4714,6 +4724,10 @@ Settings for Tolgee acting as an OAuth 2.1 authorization server (CLI and browser
 
   How long an issued OAuth refresh token stays valid, in days. Each refresh issues a new one and restarts this window, so it bounds how long a grant may sit unused — not how long it may live. (default: `30`)
 
+- ##### `verified-client-ids` \{#tolgee-oauth2-_-verified-client-ids}
+
+  Exact `client_id` URLs of Client ID Metadata Document clients this instance vouches for. The consent screen shows such a client like a pre-registered one, without the warning that Tolgee has not verified the app. The whole URL has to match, character for character: a host alone is not enough, because the same host may serve documents of other apps. The document is still fetched from that URL and validated like any other. Common AI agents are always verified: Claude Code, Claude, Visual Studio Code (stable and Insiders), Codex, Zed and Kilo. List further clients here; they are added to the built-in ones. (default: `[]`)
+
 ### Postgres autostart \{#tolgee-_-postgres-autostart}
 
 Prefix: `tolgee.postgres-autostart`
@@ -5241,6 +5255,7 @@ tolgee.oauth2.refresh-token-grace-seconds = 60
 tolgee.oauth2.refresh-token-history-generations = 50
 tolgee.oauth2.refresh-token-history-min-days = 7
 tolgee.oauth2.refresh-token-validity-days = 30
+tolgee.oauth2.verified-client-ids = []
 tolgee.postgres-autostart.container-name = tolgee_postgres
 tolgee.postgres-autostart.database-name = postgres
 tolgee.postgres-autostart.enabled = true
