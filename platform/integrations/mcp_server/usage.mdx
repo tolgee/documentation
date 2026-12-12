@@ -1,6 +1,7 @@
 ---
 id: usage
 title: Using the Tolgee MCP Server
+sidebar_label: Usage
 image: /img/og-images/platform.png
 description: 'What an AI assistant can do through the Tolgee MCP server: create keys with context, manage screenshots, review translations. With example prompts.'
 ---
@@ -26,7 +27,7 @@ With the Tolgee MCP server, an AI assistant can do most of what you do in the To
 | Batch and machine translation | `machine_translate`, `get_batch_job_status` | |
 | Context for machine translation | | `store_big_meta` |
 
-## Creating Keys with Context
+## How Do I Create Keys with Context?
 
 A coding assistant knows where a new text appears in your app. The [Tolgee AI translator](/platform/translation_process/ai_translator) and human translators cannot read your code. Ask the assistant to send that knowledge together with the key.
 
@@ -35,7 +36,7 @@ With `create_keys`, the assistant can send the following for each key
 - the translations and [tags](/platform/translation_keys/tags)
 - a description of the key, which translators see under the key name
 - where the key is used: up to 10 components of your app that show the text, each with a note on what the text is for there. The AI translator reads this list. Translators do not see it while they translate. The web app shows it as [`Used in`](/platform/translation_keys/keys#describing-where-a-key-is-used) in the `Edit key` dialog.
-- [screenshots](#managing-screenshots), which translators and the AI translator both see
+- [screenshots](#how-do-i-manage-screenshots-with-the-tolgee-mcp-server), which translators and the AI translator both see
 - the keys that appear next to it on the same screen, in the order they appear
 - [custom values](/platform/translation_keys/custom_values)
 
@@ -55,7 +56,7 @@ shows the text and what the text is for there) and a description. Attach a
 screenshot of the screen, with a description of what the screenshot shows.
 ```
 
-## Managing Screenshots
+## How Do I Manage Screenshots with the Tolgee MCP Server?
 
 An AI assistant can attach [screenshots](/platform/translation_keys/screenshots) to keys, list them, open them and replace them after a redesign. The tools that list screenshots are on both endpoints. The tools that upload, attach, remove or delete them are on `/mcp/developer` only.
 
@@ -89,7 +90,7 @@ The assistant finds the outdated screenshots of the project by their description
 - The screenshots need a description. A screenshot uploaded in the web app has none, so name its keys in your prompt.
 - A screenshot is deleted from all its keys at once. The assistant asks Tolgee for every key of the old screenshot with `list_keys` before it deletes it, so the new image reaches all of them.
 
-## Reviewing Translations
+## Can an AI Assistant Review Translations in Tolgee?
 
 An AI assistant can review translations the way a reviewer does in the web app. The review tools are on both endpoints, so a translation agent connected to `/mcp/linguist` has them too.
 
@@ -127,4 +128,4 @@ These habits keep work through the Tolgee MCP server safe and accurate.
 - **Bind the connection to one project when you work on one.** Sign in and pick `A single project`, or use a Project API key. You then do not have to name the project in every request, and a mistake cannot reach another project.
 - **Be careful with destructive operations.** `delete_branch`, `delete_screenshots` and `remove_key_screenshots` cannot be undone. Tolgee marks these three tools as destructive, and most AI clients ask you before they run one, but always double-check. `set_key_disabled_languages` clears the translations of a key in the languages it disables; the cleared text stays in the translation history. Keys deleted with `delete_keys` go to the [trash](/platform/translation_keys/trash) for 7 days, and `restore_key` brings them back in that time.
 - **Prefer signing in over pasting keys.** A [sign-in with your Tolgee account](/platform/account_settings/sign_in_with_tolgee) leaves no key in a config file, and it ends by itself after 30 days without use. If you do use API keys, store them in environment variables or a secrets manager. Do not commit them to version control. Use the minimum required scopes and rotate tokens regularly.
-- **Give keys context.** [Creating Keys with Context](#creating-keys-with-context) describes what the assistant can send with a key. For keys that exist, `store_big_meta` tells Tolgee which keys appear together, so machine translation uses the translations of related keys as context.
+- **Give keys context.** [How Do I Create Keys with Context?](#how-do-i-create-keys-with-context) describes what the assistant can send with a key. For keys that exist, `store_big_meta` tells Tolgee which keys appear together, so machine translation uses the translations of related keys as context.
