@@ -71,9 +71,21 @@ Any client that supports MCP authorization with Client ID Metadata Documents wor
 without a header and sign in when asked. If your client only supports dynamic client registration, or asks you for a
 client ID and secret, use an API key. Tolgee does not offer dynamic client registration.
 
+### Which Tools Need Organization Permissions?
+
+The glossary tools and `create_project` of the Tolgee MCP server work on an organization, not on one project. When you sign in with your Tolgee account, they work only after you tick the matching permission in the `Organization permissions` group of the consent screen.
+
+| Permission | What the assistant can do |
+|---|---|
+| `Manage glossaries` | Create, change and delete glossaries, and read the glossary activity |
+| `Manage glossary terms` | Create, change and delete glossary terms and their translations |
+| `Create projects` | Create a project. Works only when you also chose `All projects`. |
+
+To list and read glossaries and their terms, the sign-in needs one of the two glossary permissions. [Sign in with Tolgee (OAuth)](/platform/account_settings/sign_in_with_tolgee#which-permissions) explains which organizations the permissions cover and which role you need.
+
 ### Tools That Need a Personal Access Token
 
-The `create_project` tool needs a Personal Access Token. A signed-in client is not offered this tool, even if you chose `All projects`. To create projects, [connect with a Personal Access Token](#how-do-i-connect-with-an-api-key). Every other tool works with a sign-in.
+Among API keys, `create_project` and the glossary tools need a Personal Access Token. They refuse a Project API key, because they work on an organization, not on one project. Every tool works with a sign-in, once you ticked the [organization permissions](#which-tools-need-organization-permissions) it needs.
 
 ## How Do I Connect with an API Key?
 
@@ -139,7 +151,7 @@ To connect Cursor
 Use a Project API key for day-to-day work on one project, and a Personal Access Token when you switch between projects. [API keys and PAT tokens](/platform/account_settings/api_keys_and_pat_tokens) explains how to create each of them.
 
 - A Project API key belongs to one project, so you do not have to name the project in your prompts.
-- A Personal Access Token has your permissions in every project you can open. It is the only way to use `create_project`.
+- A Personal Access Token has your permissions in every project you can open. It is the only API key that can use `create_project` and the glossary tools.
 
 Some tools accept only one of the two. With the wrong one, the Tolgee MCP server answers `pak_access_not_allowed` or `pat_access_not_allowed`. Switch to the other kind of key and retry.
 
@@ -179,7 +191,8 @@ To find the cause of a problem with the Tolgee MCP server, first ask your AI ass
 |---|---|---|
 | `401 Unauthorized` | `X-API-Key` header missing, token invalid, or token revoked. With a sign-in: the access ended (sign-out, password change, 30 days unused). | Check the header in your MCP client config again. Create a new token in Tolgee if needed. With a sign-in, remove and re-add the server, or run your client's login command again. |
 | Client says the server does not support dynamic client registration | The client is too old for Client ID Metadata Documents. | Update the client (Claude Code 2.1.81 or newer), or connect with an API key. |
-| The assistant cannot find `create_project` | You signed in with your account. This tool needs a Personal Access Token. | [Connect with a Personal Access Token](#how-do-i-connect-with-an-api-key). |
+| The assistant cannot find `create_project` | The client is connected to `/mcp/linguist`, or to an older Tolgee server, where `create_project` works only with a Personal Access Token. | Connect to `/mcp/developer`. On an older server, [connect with a Personal Access Token](#how-do-i-connect-with-an-api-key). |
+| `oauth_access_not_allowed` after a sign-in | A glossary tool or `create_project` was called, and the sign-in lacks the organization permission, does not cover that organization, or covers a single project when a project is created. | Sign in again and tick the [organization permission](#which-tools-need-organization-permissions). To create projects, choose `All projects`. |
 | The assistant cannot find a tool such as `create_keys` | The client is connected to `/mcp/linguist`, which has no tools that change keys. | Connect to `/mcp/developer`. |
 | `user_has_no_project_access` after a sign-in | You signed in for a single project and the tool was called with another one. | Sign in again and choose `All projects`, or that project. |
 | `operation_not_permitted` after a sign-in | The permission was not ticked on the consent screen, or your own project permission does not include it. | Sign in again with the permission ticked, or ask the project team for the permission. |
