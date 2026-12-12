@@ -1,6 +1,7 @@
 ---
 id: about
 title: Tolgee MCP Server
+sidebar_label: About
 image: /img/og-images/platform.png
 description: 'The Tolgee MCP server lets AI assistants such as Claude Code, Cursor or ChatGPT manage keys, translations and screenshots in a Tolgee project.'
 ---
@@ -33,7 +34,7 @@ The Tolgee MCP server has two endpoints. Use `/mcp/developer` unless you connect
 
 One connection to `/mcp/developer` is enough for a coding assistant, because it includes all tools of `/mcp/linguist`.
 
-The endpoint decides which tools an agent is offered. It is not a permission. What an agent is allowed to do comes from the permissions of its sign-in or API key. [Connecting a Translation Agent](/platform/integrations/mcp_server/setup#connecting-a-translation-agent) explains how to limit them. The [usage guide](/platform/integrations/mcp_server/usage#what-can-i-do-with-the-tolgee-mcp-server) lists the tools of each endpoint.
+The endpoint decides which tools an agent is offered. It is not a permission. What an agent is allowed to do comes from the permissions of its sign-in or API key. [How Do I Connect a Translation Agent?](/platform/integrations/mcp_server/setup#how-do-i-connect-a-translation-agent) explains how to limit them. The [usage guide](/platform/integrations/mcp_server/usage#what-can-i-do-with-the-tolgee-mcp-server) lists the tools of each endpoint.
 
 ## Getting Started
 
@@ -50,8 +51,6 @@ The Tolgee MCP server, the Tolgee CLI and the Tolgee REST API talk to the same T
 - The Tolgee [CLI](/tolgee-cli) is for scripted, repeatable operations such as `push` and `pull` in CI pipelines.
 - The Tolgee [REST API](/api) is for building your own integrations, dashboards, or in-product features.
 
-The table compares the three.
-
 | | Tolgee MCP server | Tolgee CLI | Tolgee REST API |
 |---|---|---|---|
 | **Best for** | Conversational use from AI assistants | Scripts, CI sync/push/pull | Building your own apps and integrations |
@@ -60,3 +59,9 @@ The table compares the three.
 | **Discoverability** | High (the AI lists tools and asks for missing parameters) | Medium (use `tolgee --help`) | Low (read the OpenAPI spec) |
 | **Determinism** | Lower, because natural language can be ambiguous | High | High |
 | **Bulk / batch ops** | ✔ | ✔ | ✔ |
+
+Most teams combine two or three of them
+
+- **MCP server** for day-to-day work and one-off fixes from inside an AI assistant
+- **CLI** for the sync between your repository and Tolgee in CI, for example `tolgee push` on merge to `main`
+- **REST API** for translation lookups in your app and for custom dashboards
