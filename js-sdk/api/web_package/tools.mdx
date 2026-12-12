@@ -36,6 +36,26 @@ type InContextOptions = {
 
 Can be applied even when `Tolgee` is already running.
 
+### Window API
+
+While the in-context tools run (with `InContextTools`, or with [`DevTools`](./plugins#devtools) in a development build), the page exposes `window.__tolgee`. A browser automation tool, such as Playwright, or the browser console can call it to find the translated texts on the page. Available since `@tolgee/web` 6.3.0.
+
+```ts
+window.__tolgee.getVisibleKeys(): KeyPosition[]
+window.__tolgee.highlight(keyName?: string, ns?: string): Highlighter
+window.__tolgee.isRunning(): boolean
+```
+
+`getVisibleKeys` returns every key shown in the visible part of the page, with the position of the element that shows it, in CSS pixels relative to the viewport. For all keys on the page, including those scrolled out of view, use [`tolgee.findPositions`](../core_package/tolgee#findpositions).
+
+```ts
+type KeyPosition = {
+  keyName: string;
+  keyNamespace: string;
+  position: { x: number; y: number; width: number; height: number };
+};
+```
+
 ## `ContextUi`
 
 Tolgee in-context modal, which allows you to edit translation in-context.

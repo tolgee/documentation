@@ -69,6 +69,8 @@ Tolgee does not take the screenshot. Your assistant needs the following on its s
 - a way to capture your running app, for example a browser tool such as a Playwright MCP server
 - a way to send a file over HTTP, which a coding assistant with a terminal has. An assistant without one sends the image through the AI model, which is slower and limited to about 10 MB.
 
+If your app runs the [Tolgee JS SDK](/js-sdk) with in-context editing, as it does in development mode, the assistant can also ask the page which keys a screenshot shows and where. [`window.__tolgee.getVisibleKeys()`](/js-sdk/api/web_package/tools#window-api) returns every key visible on the screen with its coordinates, so the assistant attaches the screenshot to the right keys and can pass where each one is as its position. The coordinates are in CSS pixels: for a screenshot taken at a higher pixel density, the assistant multiplies them by `window.devicePixelRatio`.
+
 For example
 
 > **You:** Take a screenshot of the checkout page and attach it to all keys on that page.
