@@ -24,14 +24,29 @@ Most settings on this page are in the `Edit repository` dialog. To open it, go t
 
 The push method decides how the changes reach the Git branch. Each branch of the repository has its own. For the default branch, you set it in `Push method` in the `Edit repository` dialog. For a branch you added, you set it in the [`Configure branch` dialog](#connecting-more-branches).
 
-The field has two options
+The field has three options
 
 - `Pull request` opens a pull request for review. On GitLab the option is `Merge request`. Later pushes update the same pull request until it is merged or closed.
+- `Pull request with auto-merge` opens the same pull request, and Tolgee merges it once it can be merged. On GitLab the option is `Merge request with auto-merge`.
 - `Commit` commits to the Git branch, without a pull request.
+
+With `Pull request with auto-merge`, Tolgee merges the pull request when it has no conflict, all its checks passed and the approvals the repository requires are given. Tolgee looks at the pull request about every five minutes and whenever someone opens the `Git` tab, so the merge can come a few minutes after the checks pass. It never merges in the first two minutes after a push, so that the checks have time to start. The repository needs no setting for it.
+
+Until then the pull request stays open, and the line under the branch says what it waits for
+
+- `merges by itself when checks pass`. Checks still run, or nothing has been looked at yet.
+- `checks failed, not merged`. A check failed. This also holds for a check the repository does not require.
+- `waits for an approval`. The repository requires an approval that is not given yet.
+- `not merged: conflict with` and the name of the Git branch. The next push rebuilds the pull request.
+- `not merged: behind` and the name of the Git branch. The repository requires an up-to-date branch. Click `Update PR` to bring the pull request up to date.
+- `not merged: the branch holds other changes`. Someone updated the branch of the pull request and it now holds changes that Tolgee did not push. Click `Update PR` to rebuild the pull request from the current translations.
+- `not merged: blocked on GitHub` or `not merged: blocked on GitLab`. Another rule of the repository blocks the merge, or the provider refused it. Open the pull request to see why.
+
+Tolgee never merges a pull request that someone else committed to. Such a pull request shows [`Updates paused`](#what-happens-to-an-open-pull-request).
 
 With `Commit`, nobody reviews a push before it reaches the Git branch. So the first commit does not go out right away, the way the first pull request does. With an automatic rhythm, it goes out about 15 minutes after you connect the repository, add the branch or switch the branch to `Commit`. The line under the branch shows when. Until then you can [preview the changes](#previewing-and-pushing-by-hand), correct the settings, or click `Push now`.
 
-Switching a branch from `Pull request` to `Commit` closes the open pull request of that branch, after a confirmation.
+Switching a branch from `Pull request` to `Commit` closes the open pull request of that branch, after a confirmation. Switching between `Pull request` and `Pull request with auto-merge` keeps the open pull request.
 
 ## Choosing When Changes Are Pushed
 
@@ -104,14 +119,14 @@ The most common reasons are the following
 
 ## Pushing to a Protected Branch
 
-A protected branch can refuse commits. The `Pull request` method works with a protected branch, because the pull request is merged by a person. The `Commit` method needs the right to push to the branch.
+A protected branch can refuse commits. The `Pull request` method works with a protected branch, because the pull request is merged by a person. `Pull request with auto-merge` works too: Tolgee merges the pull request once the rules of the branch are met. The `Commit` method needs the right to push to the branch.
 
 When you select `Commit` for a protected branch, the dialog shows a warning. A push that the provider refuses fails, and the branch shows the reason. What to change depends on the provider
 
 - On GitHub, allow the GitHub App to bypass the branch protection.
 - On GitLab, use an access token whose role is allowed to push to the branch, then [change the token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
 
-You can also switch the branch back to `Pull request`.
+You can also switch the branch to `Pull request` or to `Pull request with auto-merge`.
 
 ## Connecting More Branches
 
