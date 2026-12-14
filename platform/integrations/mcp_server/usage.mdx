@@ -27,7 +27,7 @@ With the Tolgee MCP server, an AI assistant can do most of what you do in the To
 | Batch and machine translation | `machine_translate`, `get_batch_job_status` | |
 | Context for machine translation | | `store_big_meta` |
 | Descriptions for the AI translator | `get_project_description`, `set_project_description`, `list_language_descriptions`, `set_language_description` | |
-| Glossaries | `list_glossaries`, `get_glossary`, `create_glossary`, `update_glossary`, `delete_glossary` | |
+| Glossaries | `list_glossaries`, `get_glossary`, `create_glossary`, `update_glossary`, `delete_glossary`, `list_project_glossaries`, `get_glossary_highlights` | |
 | Glossary terms | `list_glossary_terms`, `create_glossary_term`, `update_glossary_term`, `delete_glossary_terms`, `set_glossary_term_translation` | |
 | Glossary activity | `list_glossary_activity`, `list_glossary_activity_modified_entities` | |
 
@@ -138,8 +138,8 @@ Glossaries are available in advanced plans. On a self-hosted instance, they need
 
 A glossary belongs to an organization, not to a project. This changes how you connect
 
-- With a sign-in, tick the glossary permissions on the consent screen. [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions) explains them.
-- With an API key, use a Personal Access Token. A Project API key cannot use the glossary tools.
+- With a sign-in, choose all projects and keep the glossary permissions ticked on the consent screen. [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions) explains them.
+- With an API key, use a Personal Access Token. A Project API key cannot use the glossary tools of an organization.
 
 The assistant can
 
@@ -149,6 +149,7 @@ The assistant can
 - add a term with its description and flags (non-translatable, case-sensitive, abbreviation, forbidden term), and change it later
 - set or remove the translation of a term in one language
 - delete terms and empty glossaries
+- list the glossaries assigned to a project, and find the glossary terms that occur in a text, with `list_project_glossaries` and `get_glossary_highlights`. These two work on one project, also with a sign-in for a single project or a Project API key.
 
 For example
 
@@ -166,7 +167,7 @@ Before you let the assistant delete, keep in mind
 
 ### Can I Recover a Deleted Glossary Term?
 
-Yes, when the assistant may read the glossary activity: you need to be an owner or a maintainer of the organization, and with a sign-in the `Manage glossaries` permission must be ticked. The assistant then reads deleted glossaries, terms and translations from the glossary activity and creates them again as new terms. The glossary activity lists every change made to the glossaries of an organization, newest first, with the old and the new value of each changed property.
+Yes, when the assistant may read the glossary activity: you need to be an owner or a maintainer of the organization, and with a sign-in the `Manage` permission under `Glossaries` must be ticked. The assistant then reads deleted glossaries, terms and translations from the glossary activity and creates them again as new terms. The glossary activity lists every change made to the glossaries of an organization, newest first, with the old and the new value of each changed property.
 
 For example
 
@@ -176,8 +177,10 @@ For example
 
 Yes, an AI assistant connected to `/mcp/developer` can create a Tolgee project with its languages. You need to be an owner or a maintainer of the organization the project is created in.
 
-- With a sign-in, choose `All projects` and tick `Create projects` on the consent screen. See [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions)
+- With a sign-in, choose that organization or `All organizations`, choose all projects, and keep `Create` under `Projects` ticked on the consent screen. See [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions)
 - With an API key, use a Personal Access Token.
+
+The assistant can create at most 10 projects a minute for one user.
 
 For example
 
