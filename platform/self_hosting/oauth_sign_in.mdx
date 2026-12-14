@@ -22,7 +22,9 @@ share one origin. With one of them set, the following works without any new sett
 - **`tolgee login` in the Tolgee CLI** opens the browser and signs the user in against your instance.
 - **MCP clients** such as Claude Code or VS Code can sign in when they connect to `/mcp/developer` or `/mcp/linguist`. An MCP client
   identifies itself with a small JSON document at an HTTPS URL (a Client ID Metadata Document). Your Tolgee reads
-  that document and shows the client on the consent screen as an unverified app.
+  that document and shows the client on the consent screen as an unverified app, unless it is one of the common AI
+  assistants Tolgee knows (Claude Code, Claude, VS Code, Codex, Zed and Kilo) or you listed it in
+  `tolgee.oauth2.verified-client-ids`.
 - **The Tolgee Tools browser extension** needs one setting first. See below.
 
 Nothing here gives an app more than the user already has. Every token is checked against the user's live
@@ -66,6 +68,7 @@ Keep the trailing slash. A list you set replaces the published addresses. An emp
 | `tolgee.oauth2.browser-extension-enabled` | `false` | Set to `true` to let the Tolgee Tools browser extension sign users in. |
 | `tolgee.oauth2.cimd-enabled` | `true` | Set to `false` to refuse every app your instance does not know. MCP clients then cannot sign in. Only the CLI and the browser extension can. |
 | `tolgee.oauth2.cimd-allowed-hosts` | empty | A list of hosts whose documents you accept, for example `claude.ai`. Empty means any public host. |
+| `tolgee.oauth2.verified-client-ids` | empty | A list of exact `client_id` URLs of further apps you vouch for. The consent screen shows them without the warning that Tolgee has not verified the app. A host alone does not match. |
 
 Why `cimd-enabled` has a switch: it is the one place where a visitor who is not logged in makes your server fetch a
 URL of their choosing. Tolgee limits that fetch in several ways. It allows only HTTPS, follows no redirects, caps the
