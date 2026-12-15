@@ -181,6 +181,10 @@ Configuration of Tolgee's authentication.
   When enabled, creates Demo project and quick start guide for inital user
    (default: `true`)
 
+- ##### `email-aliases-allowed-domains` \{#tolgee-authentication-_-email-aliases-allowed-domains}
+
+  Email domains for which `blockEmailAliases` does not apply, so e.g. `foo+test@example.com` can register even when `foo@example.com` already exists. Matched case-insensitively against the domain part of the email. (default: `[]`)
+
 - ##### `enabled` \{#tolgee-authentication-_-enabled}
 
   Whether authentication is enabled. When authentication is disabled, there are no login screen and no permission control. Users get automatically logged in as the administrator account of the Tolgee instance. This is very useful, when you want to use Tolgee on your local machine, or you just want to test it.  (default: `true` when running with Java directly, `false` when running via Docker.)
@@ -1546,6 +1550,7 @@ tolgee:
     block-email-aliases: true
     blocked-email-domains: []
     create-demo-for-initial-user: true
+    email-aliases-allowed-domains: []
     enabled: true
     initial-password:
     initial-username: admin
@@ -1980,6 +1985,10 @@ Configuration of Tolgee's authentication.
 
   When enabled, creates Demo project and quick start guide for inital user
    (default: `true`)
+
+- ##### `EMAIL_ALIASES_ALLOWED_DOMAINS` \{#tolgee-authentication-_-email-aliases-allowed-domains}
+
+  Email domains for which `blockEmailAliases` does not apply, so e.g. `foo+test@example.com` can register even when `foo@example.com` already exists. Matched case-insensitively against the domain part of the email. (default: `[]`)
 
 - ##### `ENABLED` \{#tolgee-authentication-_-enabled}
 
@@ -3338,6 +3347,7 @@ TOLGEE_AUTHENTICATION_BLOCK_DISPOSABLE_EMAILS=true
 TOLGEE_AUTHENTICATION_BLOCK_EMAIL_ALIASES=true
 TOLGEE_AUTHENTICATION_BLOCKED_EMAIL_DOMAINS=[]
 TOLGEE_AUTHENTICATION_CREATE_DEMO_FOR_INITIAL_USER=true
+TOLGEE_AUTHENTICATION_EMAIL_ALIASES_ALLOWED_DOMAINS=[]
 TOLGEE_AUTHENTICATION_ENABLED=true
 TOLGEE_AUTHENTICATION_INITIAL_PASSWORD=
 TOLGEE_AUTHENTICATION_INITIAL_USERNAME=admin
@@ -3730,6 +3740,10 @@ Configuration of Tolgee's authentication.
 
   When enabled, creates Demo project and quick start guide for inital user
    (default: `true`)
+
+- ##### `email-aliases-allowed-domains` \{#tolgee-authentication-_-email-aliases-allowed-domains}
+
+  Email domains for which `blockEmailAliases` does not apply, so e.g. `foo+test@example.com` can register even when `foo@example.com` already exists. Matched case-insensitively against the domain part of the email. (default: `[]`)
 
 - ##### `enabled` \{#tolgee-authentication-_-enabled}
 
@@ -5088,6 +5102,7 @@ tolgee.authentication.block-disposable-emails = true
 tolgee.authentication.block-email-aliases = true
 tolgee.authentication.blocked-email-domains = []
 tolgee.authentication.create-demo-for-initial-user = true
+tolgee.authentication.email-aliases-allowed-domains = []
 tolgee.authentication.enabled = true
 tolgee.authentication.initial-password =
 tolgee.authentication.initial-username = admin
