@@ -64,9 +64,9 @@ On GitLab.com, project and group access tokens need a paid GitLab plan. When you
 The token needs the following
 
 - The `api` scope.
-- The `Developer` role, or a higher one. To [commit to a protected branch](/platform/integrations/git-integration/pushing-translations-to-git#pushing-to-a-protected-branch), the role must be allowed to push to that branch.
+- The `Developer` role, or a higher one. For a project or group access token, you select the role when you create it. A personal access token has no role of its own, so its owner needs the role in the GitLab project. To [commit to a protected branch](/platform/integrations/git-integration/pushing-translations-to-git#pushing-to-a-protected-branch), the role must be allowed to push to that branch.
 
-To create the token, follow [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) in the GitLab documentation.
+To create the token, follow [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) or [Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/) in the GitLab documentation. For a personal access token, select `Legacy token`. Tolgee does not support fine-grained tokens.
 
 ## Connecting a GitLab Repository
 
