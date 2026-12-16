@@ -34,7 +34,7 @@ With `Pull request with auto-merge`, Tolgee merges the pull request when it has 
 
 Until then the pull request stays open, and the line under the branch says what it waits for
 
-- `merges by itself when checks pass`. Checks still run, or nothing has been looked at yet.
+- `merges by itself once checks and approvals pass`. Checks still run, or nothing has been looked at yet.
 - `not merged: checks failed`. A check failed. This also holds for a check the repository does not require.
 - `waits for an approval`. The repository requires an approval that is not given yet.
 - `not merged: conflict with` and the name of the Git branch. The next push rebuilds the pull request.
