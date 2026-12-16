@@ -42,7 +42,7 @@ Until then the pull request stays open, and the line under the branch says what 
 - `not merged: its branch has other changes`. Someone updated the branch of the pull request and it now holds changes that Tolgee did not push. Click `Update PR` and confirm to rebuild the pull request from the current translations.
 - `not merged: blocked on GitHub` or `not merged: blocked on GitLab`. Another rule of the repository blocks the merge, or the provider refused it. Open the pull request to see why.
 
-Tolgee never merges a pull request that someone else committed to. Such a pull request shows [`Updates paused`](#what-happens-to-an-open-pull-request).
+Tolgee never merges a pull request that someone else committed to. Such a pull request shows [`Pushes paused`](#what-happens-to-an-open-pull-request).
 
 With `Commit`, nobody reviews a push before it reaches the Git branch. So the first commit does not go out right away, the way the first pull request does. With an automatic rhythm, it goes out about 15 minutes after you connect the repository, add the branch or switch the branch to `Commit`. The line under the branch shows when. Until then you can [preview the changes](#previewing-and-pushing-by-hand), correct the settings, or click `Push now`.
 
@@ -98,11 +98,11 @@ The [Tolgee MCP server](/platform/integrations/mcp_server/usage) has tools for t
 
 ## What Happens When Someone Edits the Files in Git?
 
-Tolgee does not replace what a person changed in the translation files in Git without asking. Before every push it compares the files on the Git branch with what it pushed last. When someone changed or deleted an entry that Tolgee pushes, nothing is pushed and the branch shows `Updates paused` with the line `Someone changed the translation files in Git.`
+Tolgee does not replace what a person changed in the translation files in Git without asking. Before every push it compares the files on the Git branch with what it pushed last. When someone changed or deleted an entry that Tolgee pushes, nothing is pushed and the branch shows `Pushes paused` with the line `Someone changed the translation files in Git.`
 
 Keys that were only added in Git do not pause the branch. A push leaves them as they are. Commits that do not touch the translation files do not matter either.
 
-To continue, click `Preview` to see what a push would replace, then click `Resume updates` and confirm. The push writes the translations from Tolgee over the changes made in Git. To keep a change from Git, make the same change in Tolgee first.
+To continue, click `Preview` to see what a push would replace, then click `Resume pushes` and confirm. The push writes the translations from Tolgee over the changes made in Git. To keep a change from Git, make the same change in Tolgee first.
 
 ## What Happens to an Open Pull Request?
 
@@ -112,7 +112,7 @@ The states mean the following
 
 - `PR open`, with the number of changes the pull request holds. The next push updates the pull request.
 - `PR approved`. Someone approved the pull request. Tolgee does not update it by itself, because a new commit can dismiss the approval and runs the checks of the repository again. Click `Update PR` and confirm to push anyway.
-- `Updates paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Tolgee also adds a comment to the pull request, so the person who committed learns why the updates stopped. Click `Resume updates` and confirm to replace the commits of other people with the current translations.
+- `Pushes paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Tolgee also adds a comment to the pull request, so the person who committed learns why the pushes stopped. Click `Resume pushes` and confirm to replace the commits of other people with the current translations.
 - `PR closed without merging`. Tolgee opens a new pull request when translations change again.
 - `Up to date`. The pull request was merged, or nothing waits to be pushed. The next change opens a new pull request.
 
