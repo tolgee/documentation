@@ -103,7 +103,7 @@ The Git branch cannot be changed after connecting. To push to another branch, di
 
 ## Reconnecting a GitHub Repository
 
-Tolgee loses access to a GitHub repository when the GitHub App is uninstalled or the repository is taken out of the app's selection. Pushes then stop, and Tolgee sends no notification. The branch of the repository shows `Can't push to` with the name of the repository, and the `Reconnect` button.
+Tolgee loses access to a GitHub repository when the GitHub App is uninstalled or the repository is taken out of the app's selection. Pushes then stop, and everyone who can manage Git in the project [gets a notification](/platform/integrations/git-integration/pushing-translations-to-git#why-did-the-pushes-stop). The branch of the repository shows `Can't push to` with the name of the repository, and the `Reconnect` button.
 
 When the app was uninstalled, a person who can push to the repository on GitHub has to give the access back from Tolgee. Installing the app again directly on GitHub does not bring the connection back. When the repository was only taken out of the app's selection, you can also add it back directly on GitHub, and Tolgee pushes again at its next try.
 
@@ -117,7 +117,7 @@ With an automatic rhythm, Tolgee then tries the failing branches again right awa
 
 ## Changing a GitLab Access Token
 
-A GitLab access token expires, and it can be revoked. Pushes then stop, and Tolgee sends no notification. The branch of the repository shows `Can't push to` with the name of the repository, and the `Change token` button. The `Edit repository` dialog shows the expiry date of the token under the `Repository` field, so you can replace the token in time. The new token replaces the old one for every repository connected with it.
+A GitLab access token expires, and it can be revoked. Pushes then stop, and everyone who can manage Git in the project [gets a notification](/platform/integrations/git-integration/pushing-translations-to-git#why-did-the-pushes-stop). The branch of the repository shows `Can't push to` with the name of the repository, and the `Change token` button. The `Edit repository` dialog shows the expiry date of the token under the `Repository` field, so you can replace the token in time. The new token replaces the old one for every repository connected with it.
 
 To change the token
 
