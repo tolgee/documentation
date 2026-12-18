@@ -28,7 +28,7 @@ tools.setFinalFormatter(formatter: FormatterMiddleware): void;
 tools.addFormatter(formatter: FormatterMiddleware): void;
 ```
 
-#### Inteface
+#### Interface
 
 ```ts
 interface FormatterMiddleware {
@@ -104,7 +104,7 @@ interface BackendMiddleware {
 `Backend` can be skipped if `getRecord` returns `undefined`, in that case next backend is used.
 
 `DevBackend` is used when in dev mode and only difference in interface is that `getRecord` will also
-recieve `apiUrl`, `apiKey` and `projectId`. It's used to connect to Tolgee platform.
+receive `apiUrl`, `apiKey` and `projectId`. It's used to connect to Tolgee platform.
 
 ### Language detector
 
@@ -138,7 +138,7 @@ tools.setLanguageStorage(
 
 ```ts
 interface LanguageStorageMiddleware {
-  getLanguage(): strin | Promise<string>;
+  getLanguage(): string | Promise<string>;
   setLanguage(language: string): void | Promise<void>;
 }
 ```

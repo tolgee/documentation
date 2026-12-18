@@ -64,7 +64,7 @@ const tolgee = TolgeeCore()
 
 ## TolgeeInstance
 
-Represents initialized tolgee instance. Allows you to read translations and manipulate lanugage or cache.
+Represents initialized tolgee instance. Allows you to read translations and manipulate language or cache.
 
 ### run
 
@@ -97,7 +97,7 @@ tolgee.on(event: TolgeeEvent, handler: ListenerHandler): Listener
 Returned object has `tolgee.unsubscribe`, call it to stop listening.
 
 ```ts
-const listner = tolgee.on(...)
+const listener = tolgee.on(...)
 listener.unsubscribe()
 ```
 
@@ -237,7 +237,7 @@ tolgee.isFetching(ns?: FallbackNsTranslation): boolean
 ### isLoading
 
 Returns `true` if tolgee is loading initial data or when new namespace is added. When you are changing language
-this won't get triggered. Basically indicates, that Tolgee doesn't have all the neccessary data available.
+this won't get triggered. Basically indicates, that Tolgee doesn't have all the necessary data available.
 
 ```ts
 tolgee.isLoading(ns?: FallbackNsTranslation): boolean
@@ -441,7 +441,7 @@ Returns object with `revert` method.
 
 ### overrideCredentials
 
-Override creadentials passed on initialization. When called in running state, tolgee stops and runs again.
+Override credentials passed on initialization. When called in running state, tolgee stops and runs again.
 
 ```ts
 tolgee.overrideCredentials(credentials: DevCredentials)
