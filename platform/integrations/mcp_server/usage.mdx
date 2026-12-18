@@ -1,40 +1,201 @@
 ---
 id: usage
-title: Usage Tolgee MCP Server
+title: Using the Tolgee MCP Server
 sidebar_label: Usage
-description: 'Examples and best practices for using Tolgee MCP Server with AI assistants.'
+image: /img/og-images/platform.png
+description: 'What an AI assistant can do through the Tolgee MCP server: create keys with context, manage screenshots, review translations. With example prompts.'
 ---
-Once the Tolgee MCP server is connected, you manage your localization project by asking your AI assistant in natural language: list and search translation keys, get and set translations, trigger batch machine translation, and manage languages, tags, namespaces and branches. This page shows example prompts plus best practices for keeping your AI-driven localization workflow safe, fast, and accurate.
 
-## What can I do with the Tolgee MCP server?
+Using the Tolgee MCP server means asking your AI assistant, in plain language, to work on your Tolgee project. The assistant creates keys with context for the AI translator, attaches and replaces screenshots, edits and reviews translations, and runs machine translation. It calls a Tolgee tool for each step. This page lists the tools and shows how to get good results from them.
 
-The Tolgee MCP server exposes tools covering the full localization workflow: list, search, create, update and delete translation keys; get and set translations; manage languages, tags, namespaces and branches; run batch machine-translation jobs; store context for better MT quality; and query project statistics. In short, anything you'd normally do in the Tolgee UI can be done from your AI assistant in natural language.
+## What Can I Do with the Tolgee MCP Server?
 
-**Tools by category:**
+With the Tolgee MCP server, an AI assistant can do most of what you do in the Tolgee web app: manage keys, translations, screenshots, languages, tags, namespaces, branches and glossaries. The table lists the tools by category. The `/mcp/linguist` endpoint has only the tools in the middle column. [Which Endpoint Should I Use?](/platform/integrations/mcp_server/about#which-endpoint-should-i-use) explains the difference.
 
-| Category | Tools |
-|---|---|
-| Projects | `list_projects`, `create_project`, `get_project_language_statistics` |
-| Keys | `list_keys`, `search_keys`, `get_key`, `create_keys`, `update_key`, `delete_keys` |
-| Translations | `get_translations`, `set_translation` |
-| Suggestions | `list_keys_with_suggestions`, `list_suggestions`, `accept_suggestion`, `decline_suggestion` |
-| Languages | `list_languages`, `create_language` |
-| Tags | `list_tags`, `tag_keys` |
-| Namespaces | `list_namespaces` |
-| Branches | `list_branches`, `create_branch`, `delete_branch` |
-| Batch / Machine translation | `machine_translate`, `get_batch_job_status` |
-| Context for MT | `store_big_meta` |
+| Category | On both endpoints | On `/mcp/developer` only |
+|---|---|---|
+| Projects | `list_projects`, `get_project`, `get_project_language_statistics` | `create_project` |
+| Keys | `list_keys`, `search_keys`, `get_key` | `create_keys`, `update_key`, `delete_keys`, `restore_key`, `set_key_disabled_languages` |
+| Translations | `get_translations`, `set_translation`, `set_translation_state`, `set_translation_outdated` | |
+| Translation comments | `add_translation_comment`, `list_translation_comments`, `set_translation_comment_resolved` | |
+| Suggestions | `list_keys_with_suggestions`, `list_suggestions`, `create_suggestion`, `accept_suggestion`, `decline_suggestion` | |
+| Screenshots | `get_key_screenshots`, `list_screenshots` | `get_image_upload_url`, `upload_image`, `add_key_screenshots`, `remove_key_screenshots`, `delete_screenshots` |
+| Languages | `list_languages` | `create_language` |
+| Tags | `list_tags` | `tag_keys`, `untag_keys` |
+| Namespaces | `list_namespaces` | |
+| Branches | `list_branches` | `create_branch`, `delete_branch` |
+| Batch and machine translation | `machine_translate`, `get_batch_job_status` | |
+| Context for machine translation | | `store_big_meta` |
+| Descriptions for the AI translator | `get_project_description`, `set_project_description`, `list_language_descriptions`, `set_language_description` | |
+| Glossaries | `list_glossaries`, `get_glossary`, `create_glossary`, `update_glossary`, `delete_glossary`, `list_project_glossaries`, `get_glossary_highlights` | |
+| Glossary terms | `list_glossary_terms`, `create_glossary_term`, `update_glossary_term`, `delete_glossary_terms`, `set_glossary_term_translation` | |
+| Glossary activity | `list_glossary_activity`, `list_glossary_activity_modified_entities` | |
+
+## How Do I Create Keys with Context?
+
+A coding assistant knows where a new text appears in your app. The [Tolgee AI translator](/platform/translation_process/ai_translator) and human translators cannot read your code. Ask the assistant to send that knowledge together with the key.
+
+With `create_keys`, the assistant can send the following for each key
+
+- the translations and [tags](/platform/translation_keys/tags)
+- a description of the key, which translators see under the key name
+- where the key is used: up to 10 components of your app that show the text, each with a note on what the text is for there. The AI translator reads this list. Translators do not see it while they translate. The web app shows it as [`Used in`](/platform/translation_keys/keys#describing-where-a-key-is-used) in the `Edit key` dialog.
+- [screenshots](#how-do-i-manage-screenshots-with-the-tolgee-mcp-server), which translators and the AI translator both see
+- the keys that appear next to it on the same screen, in the order they appear
+- [custom values](/platform/translation_keys/custom_values)
+
+Ask for the context in the same request that creates the keys. When [auto translation](/platform/projects_and_organizations/machine-translation-settings#automatic-translation) is on, Tolgee translates a new key right after it is created, and it does not translate it again when context arrives later.
+
+For example
+
+> **You:** Add the texts of the new checkout summary to Tolgee. For each key, say which component uses it and what the text is for, and attach a screenshot of the page.
+
+A key that already exists is not changed: its translations, tags, description and `Used in` list stay as they are. Only new screenshots are attached to it. To change an existing key, ask the assistant to update it.
+
+To make the assistant send context every time, put the instruction into its rules file, such as `CLAUDE.md` or `.cursor/rules`. For example
+
+```text
+When you create keys in Tolgee, always pass usageContext (the component that
+shows the text and what the text is for there) and a description. Attach a
+screenshot of the screen, with a description of what the screenshot shows.
+```
+
+## How Do I Manage Screenshots with the Tolgee MCP Server?
+
+An AI assistant can attach [screenshots](/platform/translation_keys/screenshots) to keys, list them, open them and replace them after a redesign. The tools that list screenshots are on both endpoints. The tools that upload, attach, remove or delete them are on `/mcp/developer` only.
+
+### Attaching Screenshots
+
+To attach a screenshot, the assistant uploads the image file to Tolgee and then links it to one or more keys. It can do so while it creates the keys, or later for keys that exist.
+
+Tolgee does not take the screenshot. Your assistant needs the following on its side
+
+- a way to capture your running app, for example a browser tool such as a Playwright MCP server
+- a way to send a file over HTTP, which a coding assistant with a terminal has. An assistant without one sends the image through the AI model, which is slower and limited to about 10 MB.
+
+If your app runs the [Tolgee JS SDK](/js-sdk) with in-context editing, as it does in development mode, the assistant can also ask the page which keys a screenshot shows and where. [`window.__tolgee.getVisibleKeys()`](/js-sdk/api/web_package/tools#window-api) returns every key visible on the screen with its coordinates, so the assistant attaches the screenshot to the right keys and can pass where each one is as its position. The coordinates are in CSS pixels: for a screenshot taken at a higher pixel density, the assistant multiplies them by `window.devicePixelRatio`.
+
+For example
+
+> **You:** Take a screenshot of the checkout page and attach it to all keys on that page.
+
+With each screenshot, the assistant can store a description of what the screenshot shows, for example `Checkout page, order summary, desktop, collapsed`. The Tolgee web app does not show the description. The assistant reads it later to tell screenshots apart without opening the images.
+
+When the assistant lists screenshots, Tolgee sends a link to each image and to a small preview of it. An assistant that can read images opens the link to see the screenshot. On a server that [secures access to images](/platform/self_hosting/configuration#tolgee-authentication-_-secured-image-retrieval), a link stops working after a while, and the assistant lists the screenshots again for a new one.
+
+Tolgee limits how many images one user uploads in a short time, 20 in 5 minutes by default. When the assistant reports the limit, ask it to continue after a few minutes.
+
+### Replacing Screenshots
+
+When a screen of your app changes, ask the assistant to replace its screenshots
+
+> **You:** The checkout page was redesigned. Replace its screenshots in Tolgee with new ones.
+
+The assistant finds the outdated screenshots of the project by their description, deletes them from all their keys, and attaches the new images. Two things help it do this right
+
+- The screenshots need a description. A screenshot uploaded in the web app has none, so name its keys in your prompt.
+- A screenshot is deleted from all its keys at once. The assistant asks Tolgee for every key of the old screenshot with `list_keys` before it deletes it, so the new image reaches all of them.
+
+## Can an AI Assistant Review Translations in Tolgee?
+
+An AI assistant can review translations the way a reviewer does in the web app. The review tools are on both endpoints, so a translation agent connected to `/mcp/linguist` has them too.
+
+The assistant can
+
+- mark a translation as reviewed, or move it back to translated. See [translation states](/platform/translation_process/translation_states).
+- set or clear the outdated flag of a translation
+- add a [comment](/platform/translation_process/comments) to a translation, list the comments and resolve them
+- [suggest a translation](/platform/projects_and_organizations/suggestions) without changing the current one, and accept or decline suggestions
+
+For example
+
+> **You:** Check the German translations tagged `checkout`. Mark the good ones as reviewed and leave a comment on the others.
+
+## How Do I Describe My Project and Languages for the AI Translator?
+
+An AI assistant can write the project description and the language descriptions that the [Tolgee AI translator](/platform/translation_process/ai_translator) reads with every translation. A coding assistant knows what your app does and who uses it, so it can write them from your code. The tools are on both endpoints.
+
+- The project description says what the app is and who it is for. See [Providing project description](/platform/projects_and_organizations/ai-settings#providing-project-description).
+- A language description holds the rules for one language, such as formal or informal address. See [Providing language notes](/platform/projects_and_organizations/ai-settings#providing-language-notes). The base language has none.
+
+Each description has at most 2000 characters. Setting a description replaces the current one, so ask the assistant to read it first when you only want to add to it.
+
+For example
+
+> **You:** Read the README and write a Tolgee project description from it. For German and French, add a language description that asks for informal address.
+
+To change the project description, you need the `Edit project` permission in the project. To read or change language descriptions, you need `Edit project` and `Edit languages`.
+
+Set the descriptions before the first machine translation. Tolgee does not translate a text again when a description changes later.
+
+## How Do I Manage Glossaries with the Tolgee MCP Server?
+
+An AI assistant can create and maintain the [glossaries](/platform/glossaries/managing_glossaries) of your organization: the list of terms with their preferred translations that translators and [machine translation](/platform/glossaries/using_glossaries_in_translations_view#machine-translation-and-glossaries) follow. The glossary tools are on both endpoints.
+
+:::info Feature availability
+Glossaries are available in advanced plans. On a self-hosted instance, they need a [license](/platform/self_hosting/licensing).
+:::
+
+A glossary belongs to an organization, not to a project. This changes how you connect
+
+- With a sign-in, choose all projects and keep the glossary permissions ticked on the consent screen. [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions) explains them.
+- With an API key, use a Personal Access Token. A Project API key cannot use the glossary tools of an organization.
+
+The assistant can
+
+- list the glossaries of an organization and read one with the projects it is assigned to
+- create a glossary, rename it, change its base language and assign it to projects
+- list and search the terms of a glossary with their translations
+- add a term with its description and flags (non-translatable, case-sensitive, abbreviation, forbidden term), and change it later
+- set or remove the translation of a term in one language
+- delete terms and empty glossaries
+- list the glossaries assigned to a project, and find the glossary terms that occur in a text, with `list_project_glossaries` and `get_glossary_highlights`. These two work on one project, also with a sign-in for a single project or a Project API key.
+
+For example
+
+> **You:** Create a glossary "Product terms" with English as the base language and assign it to the web app project. Add the feature names from our pricing page as terms, mark the brand names as non-translatable, and add the German translations we already use in the app.
+
+A term and each of its translations have at most 50 characters, and a term description at most 500.
+
+Anyone who can open the organization can read its glossaries. To create, change or delete glossaries and terms, you need to be an owner or a maintainer of the organization.
+
+Before you let the assistant delete, keep in mind
+
+- `delete_glossary_terms` deletes at most 100 terms in one call.
+- `delete_glossary` deletes only a glossary without terms. The assistant has to delete the terms first. Otherwise Tolgee answers `glossary_not_empty`.
+- Marking a term as non-translatable deletes its translations in all languages except the base language.
+
+### Can I Recover a Deleted Glossary Term?
+
+Yes, when the assistant may read the glossary activity: you need to be an owner or a maintainer of the organization, and with a sign-in the `Manage` permission under `Glossaries` must be ticked. The assistant then reads deleted glossaries, terms and translations from the glossary activity and creates them again as new terms. The glossary activity lists every change made to the glossaries of an organization, newest first, with the old and the new value of each changed property.
+
+For example
+
+> **You:** Someone deleted terms from the "Product terms" glossary yesterday. Find them in the glossary activity and add them back with their translations.
+
+## Can an AI Assistant Create a Tolgee Project?
+
+Yes, an AI assistant connected to `/mcp/developer` can create a Tolgee project with its languages. You need to be an owner or a maintainer of the organization the project is created in.
+
+- With a sign-in, choose that organization or `All organizations`, choose all projects, and keep `Create` under `Projects` ticked on the consent screen. See [Which Tools Need Organization Permissions?](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions)
+- With an API key, use a Personal Access Token.
+
+The assistant can create at most 10 projects a minute for one user.
+
+For example
+
+> **You:** Create a Tolgee project "Mobile app" in my organization with English as the base language, plus German and Czech. Then write a project description from the README.
 
 ## Example Workflow
 
-Once connected, you can interact with Tolgee in natural language. For example:
+Once the Tolgee MCP server is connected, you talk to Tolgee through your assistant. For example
 
 > **You:** List all keys in the "homepage" namespace that contain "welcome"
 >
 > **AI:** Found 3 keys in namespace "homepage":
-> - `homepage.welcome_title` — "Welcome to our platform."
-> - `homepage.welcome_subtitle` — "Get started in minutes."
-> - `homepage.welcome_cta` — "Sign up free."
+> - `homepage.welcome_title`: "Welcome to our platform."
+> - `homepage.welcome_subtitle`: "Get started in minutes."
+> - `homepage.welcome_cta`: "Sign up free."
 
 > **You:** Translate these keys to German and French using machine translation
 >
@@ -42,8 +203,11 @@ Once connected, you can interact with Tolgee in natural language. For example:
 
 ## Best Practices
 
-- **Start with read-only commands.** Use `list_keys`, `get_translations`, or `list_projects` first to verify that your connection works before making changes.
-- **Bind the connection to one project when you work on one.** Sign in and pick **A single project**, or use a Project API key. This avoids having to specify `projectId` with every request and limits the blast radius of accidental changes.
-- **Be careful with destructive operations.** Tools like `delete_keys` and `delete_branch` are irreversible. AI assistants are instructed to confirm with you before executing them, but always double-check.
-- **Prefer signing in over pasting keys.** A [sign-in with your Tolgee account](/platform/account_settings/sign_in_with_tolgee) leaves no key in a config file, and it ends by itself after 30 days without use. If you do use API keys, store them in environment variables or a secrets manager. Don't commit them to version control. Use the minimum required scopes and rotate tokens regularly.
-- **Leverage Big Meta for better MT quality.** If you're using machine translation, store key relationships with `store_big_meta` so Tolgee can use translations of related keys as context.
+These habits keep work through the Tolgee MCP server safe and accurate.
+
+- **Start with read-only commands.** Use `get_project`, `list_keys` or `get_translations` first to check that your connection works before making changes. `get_project` also tells the assistant the languages of the project, whether it uses namespaces, branches and suggestions, and what the connection is allowed to do.
+- **Bind the connection to one project when you work on one.** Sign in and pick `A single project`, or use a Project API key. You then do not have to name the project in every request, and a mistake cannot reach another project.
+- **Be careful with destructive operations.** `delete_branch`, `delete_screenshots` and `remove_key_screenshots` cannot be undone. Tolgee marks these three tools as destructive, together with `delete_glossary` and `delete_glossary_terms`, and most AI clients ask you before they run one, but always double-check. Deleted glossary terms [can be created again from the glossary activity](#can-i-recover-a-deleted-glossary-term) when the connection can read it. `set_key_disabled_languages` clears the translations of a key in the languages it disables; the cleared text stays in the translation history. Keys deleted with `delete_keys` go to the [trash](/platform/translation_keys/trash) for 7 days, and `restore_key` brings them back in that time.
+- **Prefer signing in over pasting keys.** A [sign-in with your Tolgee account](/platform/account_settings/sign_in_with_tolgee) leaves no key in a config file, and it ends by itself after 30 days without use. If you do use API keys, store them in environment variables or a secrets manager. Do not commit them to version control. Use the minimum required scopes and rotate tokens regularly.
+- **Give keys context.** [How Do I Create Keys with Context?](#how-do-i-create-keys-with-context) describes what the assistant can send with a key. For keys that exist, `store_big_meta` tells Tolgee which keys appear together, so machine translation uses the translations of related keys as context.
+- **Describe the project and its languages.** [How Do I Describe My Project and Languages for the AI Translator?](#how-do-i-describe-my-project-and-languages-for-the-ai-translator) shows how the assistant writes the descriptions the AI translator reads.

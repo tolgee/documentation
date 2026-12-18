@@ -32,28 +32,49 @@ Every sign-in shows the same screen. Tolgee never skips it, even for an app you 
   style={{ maxWidth: 420 }}
 />
 
-The screen names the app. An app that runs on your own computer, like the CLI, gets the blue note from the
-screenshot. Tolgee cannot check which program is waiting for the access. Only you know whether you asked for this
-sign-in.
+The screen names the app and says where the access goes. An app that runs on your own computer, like the CLI, gets
+the blue note from the screenshot. An app on a website gets a blue note with the site's address. Tolgee cannot check
+which program is waiting for the access. Only you know whether you asked for this sign-in.
 
-For an app Tolgee does not know, the screen shows the app's own name, the web address it came from, and this
-warning:
+Tolgee knows the CLI, the browser extension and common AI assistants: Claude Code, Claude, VS Code, Codex, Zed and
+Kilo. A self-hosted Tolgee can [add more](/platform/self_hosting/oauth_sign_in#narrow-it-or-turn-parts-off). For any
+other app, the screen shows the app's own name and the web address it came from, under a yellow warning that starts
+like this:
 
-> Tolgee hasn't verified this app. Only continue if you opened this request from an app you trust.
+> Tolgee hasn't verified this app.
 
 If you did not just start that app yourself, click **Deny**.
 
-Otherwise you decide two things.
+Otherwise you decide two things, or three when the app asks for organization permissions.
+
+### Which organization
+
+An app that asks for [organization permissions](#which-permissions) first asks you to pick `A single organization`
+or `All organizations`. The app then reaches only the projects and glossaries of the organization you picked.
+`All organizations` is pre-selected, unless the app asked for a project: then that project's organization is. If you
+belong to one organization only, the screen shows its name and there is nothing to pick.
 
 ### Which project
 
 Pick **A single project** and choose it from the list, or pick **All projects** to let the app work in every project
-you can reach, now and in the future. If the app already asked for a project, it is pre-selected.
+you can reach, now and in the future. If the app already asked for a project, it is pre-selected. When you picked an
+organization, the list shows only its projects. With `All organizations`, only **All projects** is possible.
 
 ### Which permissions
 
 Click **Modify** to untick the ones you do not want to give. An app may stop working if you take away a permission it
 needs. It then tells you to sign in again.
+
+Some apps also ask for permissions in your organization, in a separate `Organization permissions` group: `Create`
+under `Projects`, and `Manage` and `Manage terms` under `Glossaries`. They are ticked like the project permissions.
+Click **Modify** next to the group to untick the ones you do not want to give. The Tolgee MCP server uses them for its
+[glossary and project creation tools](/platform/integrations/mcp_server/setup#which-tools-need-organization-permissions).
+
+The organization permissions need access to all projects of the organization. If you pick **A single project**, the
+app gets none of them. With a single organization, the screen offers only the permissions your role there includes:
+an owner or a maintainer gets all three, a member none. To create, change or delete anything with them, you need to
+be an owner or a maintainer of the organization. Reading glossaries needs only one of the two glossary permissions.
+As a member, you get them with `All organizations`.
 
 :::info The app never gets more than you have
 A permission on the screen only applies where you have it yourself. If you can only read translations in a project,
