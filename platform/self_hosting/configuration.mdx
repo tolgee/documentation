@@ -94,6 +94,16 @@ Configuration specific to Tolgee.
 
   Maximum amount of languages that can be selected in the Translations view. Set to -1 for no limit. (default: `-1`)
 
+- ##### `trusted-proxies` \{#tolgee-_-trusted-proxies}
+
+  IP addresses or CIDR ranges of the reverse proxies in front of Tolgee. Currently used only by `tolgee.authentication.admin-access.allowed-ips`, which ignores the `X-Forwarded-For` header unless the request comes from one of these proxies. The address of the user is the last one in the header which is not a trusted proxy.
+  
+  :::warning
+  List only addresses of your proxies. Anyone who can connect to Tolgee from a trusted address can pretend to have any IP address.
+  :::
+  
+   (default: `[]`)
+
 ### Asynchronous execution \{#tolgee-_-async}
 
 Prefix: `tolgee.async`
@@ -278,6 +288,30 @@ Configuration of Tolgee's authentication.
 
   Whether regular users are allowed to create projects. When disabled, only administrators can create projects (default: `true`)
 
+#### Admin access restriction \{#tolgee-authentication-_-admin-access}
+
+Prefix: `tolgee.authentication.admin-access`
+
+Restricts the privileges of server administrators and supporters to selected networks, for example your company VPN.
+
+From any other address, the server administration is not available, accounts cannot be impersonated, and administrators and supporters can only access what a regular user with the same memberships could. The restriction applies to the UI as well as the API, including personal access tokens. Slack commands never use these privileges when the restriction is on.
+
+Refused requests to the server administration and refused impersonation are logged as warnings starting with `Admin access blocked`.
+
+- ##### `allowed-ips` \{#tolgee-authentication-admin-access-_-allowed-ips}
+
+  IP addresses or CIDR ranges (IPv4 or IPv6) from which server administrators and supporters can use their privileges, e.g. `203.0.113.7` or `10.8.0.0/16`. When empty, access is not restricted.
+  
+  :::warning
+  When Tolgee runs behind a reverse proxy, also set `tolgee.trusted-proxies`. Otherwise, Tolgee sees the address of the proxy instead of the address of the user.
+  :::
+  
+   (default: `[]`)
+
+- ##### `blocked-message` \{#tolgee-authentication-admin-access-_-blocked-message}
+
+  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN.
+
 #### GitHub \{#tolgee-authentication-_-github}
 
 Prefix: `tolgee.authentication.github`
@@ -362,6 +396,46 @@ This enables the integration of a wide range of authorization providers into tol
 - ##### `user-url` \{#tolgee-authentication-oauth2-_-user-url}
 
   URL to OAuth2 userinfo API endpoint.
+
+#### Session audit \{#tolgee-authentication-_-session-audit}
+
+Configuration of session tracking and the authentication audit log.
+
+- ##### `audit-event-retention-days` \{#tolgee-authentication-session-audit-_-audit-event-retention-days}
+
+  How long authentication audit events (logins, failed logins, token operations) are kept before being purged. They contain IP addresses, so tune this to your compliance requirements. (default: `730` 2 years)
+
+- ##### `expired-session-retention-days` \{#tolgee-authentication-session-audit-_-expired-session-retention-days}
+
+  How long expired sessions are kept before being purged. (default: `30` 30 days)
+
+- ##### `geo-ip-database-path` \{#tolgee-authentication-session-audit-_-geo-ip-database-path}
+
+  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work.
+
+- ##### `purge-delay-ms` \{#tolgee-authentication-session-audit-_-purge-delay-ms}
+
+  Delay between purge runs in milliseconds. (default: `21600000` 6 hours)
+
+- ##### `purge-enabled` \{#tolgee-authentication-session-audit-_-purge-enabled}
+
+  Enable scheduled purging of old authentication audit events and expired sessions. (default: `true`)
+
+- ##### `session-cache-max-size` \{#tolgee-authentication-session-audit-_-session-cache-max-size}
+
+  Maximum number of sessions kept in the in-memory revocation cache per instance. (default: `100000`)
+
+- ##### `session-cache-ttl-ms` \{#tolgee-authentication-session-audit-_-session-cache-ttl-ms}
+
+  How long a session's revocation state is cached in memory before it is re-read from the database. This bounds how long a session revoked on one instance can stay usable on the others when Redis is not configured; with Redis, revocations are broadcast immediately. (default: `60000` 1 minute)
+
+- ##### `session-last-used-update-interval-ms` \{#tolgee-authentication-session-audit-_-session-last-used-update-interval-ms}
+
+  Minimum interval between database writes of a session's last-used timestamp. Higher values reduce write load on the authentication path at the cost of a less precise timestamp. (default: `300000` 5 minutes)
+
+- ##### `trusted-proxy-count` \{#tolgee-authentication-session-audit-_-trusted-proxy-count}
+
+  How many reverse proxies sit in front of Tolgee. Addresses recorded as evidence - the session list and the authentication audit log - are read this many entries from the end of `X-Forwarded-For`, because a proxy appends the address it actually saw while a client can only prepend entries of its own. Leave at 0 when nothing proxies Tolgee, which uses the connection's address instead; set it to the number of trusted hops otherwise. Getting this too high lets clients forge their own address. (default: `0` 0, no proxy)
 
 #### Server wide Single Sign-On \{#tolgee-authentication-_-sso-global}
 
@@ -1536,6 +1610,7 @@ tolgee:
   max-translation-text-length: 10000
   max-upload-file-size: 51200
   translations-view-languages-limit: -1
+  trusted-proxies: []
   async:
     background:
       keep-alive-seconds: 60
@@ -1563,6 +1638,9 @@ tolgee:
     secured-image-retrieval: false
     secured-image-timestamp-max-age: 7200000
     user-can-create-organizations: true
+    admin-access:
+      allowed-ips: []
+      blocked-message:
     github:
       authorization-url: https://github.com/login/oauth/access_token
       client-id:
@@ -1581,6 +1659,16 @@ tolgee:
       scopes: []
       token-url:
       user-url:
+    session-audit:
+      audit-event-retention-days: 730
+      expired-session-retention-days: 30
+      geo-ip-database-path:
+      purge-delay-ms: 21600000
+      purge-enabled: true
+      session-cache-max-size: 100000
+      session-cache-ttl-ms: 60000
+      session-last-used-update-interval-ms: 300000
+      trusted-proxy-count: 0
     sso-global:
       authorization-uri:
       client-id:
@@ -1899,6 +1987,16 @@ Configuration specific to Tolgee.
 
   Maximum amount of languages that can be selected in the Translations view. Set to -1 for no limit. (default: `-1`)
 
+- ##### `TRUSTED_PROXIES` \{#tolgee-_-trusted-proxies}
+
+  IP addresses or CIDR ranges of the reverse proxies in front of Tolgee. Currently used only by `tolgee.authentication.admin-access.allowed-ips`, which ignores the `X-Forwarded-For` header unless the request comes from one of these proxies. The address of the user is the last one in the header which is not a trusted proxy.
+  
+  :::warning
+  List only addresses of your proxies. Anyone who can connect to Tolgee from a trusted address can pretend to have any IP address.
+  :::
+  
+   (default: `[]`)
+
 ### Asynchronous execution \{#tolgee-_-async}
 
 Prefix: `TOLGEE_ASYNC`
@@ -2083,6 +2181,30 @@ Configuration of Tolgee's authentication.
 
   Whether regular users are allowed to create projects. When disabled, only administrators can create projects (default: `true`)
 
+#### Admin access restriction \{#tolgee-authentication-_-admin-access}
+
+Prefix: `TOLGEE_AUTHENTICATION_ADMIN_ACCESS`
+
+Restricts the privileges of server administrators and supporters to selected networks, for example your company VPN.
+
+From any other address, the server administration is not available, accounts cannot be impersonated, and administrators and supporters can only access what a regular user with the same memberships could. The restriction applies to the UI as well as the API, including personal access tokens. Slack commands never use these privileges when the restriction is on.
+
+Refused requests to the server administration and refused impersonation are logged as warnings starting with `Admin access blocked`.
+
+- ##### `ALLOWED_IPS` \{#tolgee-authentication-admin-access-_-allowed-ips}
+
+  IP addresses or CIDR ranges (IPv4 or IPv6) from which server administrators and supporters can use their privileges, e.g. `203.0.113.7` or `10.8.0.0/16`. When empty, access is not restricted.
+  
+  :::warning
+  When Tolgee runs behind a reverse proxy, also set `tolgee.trusted-proxies`. Otherwise, Tolgee sees the address of the proxy instead of the address of the user.
+  :::
+  
+   (default: `[]`)
+
+- ##### `BLOCKED_MESSAGE` \{#tolgee-authentication-admin-access-_-blocked-message}
+
+  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN.
+
 #### GitHub \{#tolgee-authentication-_-github}
 
 Prefix: `TOLGEE_AUTHENTICATION_GITHUB`
@@ -2167,6 +2289,46 @@ This enables the integration of a wide range of authorization providers into tol
 - ##### `USER_URL` \{#tolgee-authentication-oauth2-_-user-url}
 
   URL to OAuth2 userinfo API endpoint.
+
+#### Session audit \{#tolgee-authentication-_-session-audit}
+
+Configuration of session tracking and the authentication audit log.
+
+- ##### `AUDIT_EVENT_RETENTION_DAYS` \{#tolgee-authentication-session-audit-_-audit-event-retention-days}
+
+  How long authentication audit events (logins, failed logins, token operations) are kept before being purged. They contain IP addresses, so tune this to your compliance requirements. (default: `730` 2 years)
+
+- ##### `EXPIRED_SESSION_RETENTION_DAYS` \{#tolgee-authentication-session-audit-_-expired-session-retention-days}
+
+  How long expired sessions are kept before being purged. (default: `30` 30 days)
+
+- ##### `GEO_IP_DATABASE_PATH` \{#tolgee-authentication-session-audit-_-geo-ip-database-path}
+
+  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work.
+
+- ##### `PURGE_DELAY_MS` \{#tolgee-authentication-session-audit-_-purge-delay-ms}
+
+  Delay between purge runs in milliseconds. (default: `21600000` 6 hours)
+
+- ##### `PURGE_ENABLED` \{#tolgee-authentication-session-audit-_-purge-enabled}
+
+  Enable scheduled purging of old authentication audit events and expired sessions. (default: `true`)
+
+- ##### `SESSION_CACHE_MAX_SIZE` \{#tolgee-authentication-session-audit-_-session-cache-max-size}
+
+  Maximum number of sessions kept in the in-memory revocation cache per instance. (default: `100000`)
+
+- ##### `SESSION_CACHE_TTL_MS` \{#tolgee-authentication-session-audit-_-session-cache-ttl-ms}
+
+  How long a session's revocation state is cached in memory before it is re-read from the database. This bounds how long a session revoked on one instance can stay usable on the others when Redis is not configured; with Redis, revocations are broadcast immediately. (default: `60000` 1 minute)
+
+- ##### `SESSION_LAST_USED_UPDATE_INTERVAL_MS` \{#tolgee-authentication-session-audit-_-session-last-used-update-interval-ms}
+
+  Minimum interval between database writes of a session's last-used timestamp. Higher values reduce write load on the authentication path at the cost of a less precise timestamp. (default: `300000` 5 minutes)
+
+- ##### `TRUSTED_PROXY_COUNT` \{#tolgee-authentication-session-audit-_-trusted-proxy-count}
+
+  How many reverse proxies sit in front of Tolgee. Addresses recorded as evidence - the session list and the authentication audit log - are read this many entries from the end of `X-Forwarded-For`, because a proxy appends the address it actually saw while a client can only prepend entries of its own. Leave at 0 when nothing proxies Tolgee, which uses the connection's address instead; set it to the number of trusted hops otherwise. Getting this too high lets clients forge their own address. (default: `0` 0, no proxy)
 
 #### Server wide Single Sign-On \{#tolgee-authentication-_-sso-global}
 
@@ -3337,6 +3499,7 @@ TOLGEE_MAX_SCREENSHOTS_PER_KEY=20
 TOLGEE_MAX_TRANSLATION_TEXT_LENGTH=10000
 TOLGEE_MAX_UPLOAD_FILE_SIZE=51200
 TOLGEE_TRANSLATIONS_VIEW_LANGUAGES_LIMIT=-1
+TOLGEE_TRUSTED_PROXIES=[]
 TOLGEE_ASYNC_BACKGROUND_KEEP_ALIVE_SECONDS=60
 TOLGEE_ASYNC_BACKGROUND_MAX_THREADS=-1
 TOLGEE_ASYNC_STREAMING_KEEP_ALIVE_SECONDS=60
@@ -3360,6 +3523,8 @@ TOLGEE_AUTHENTICATION_REGISTRATIONS_ALLOWED=false
 TOLGEE_AUTHENTICATION_SECURED_IMAGE_RETRIEVAL=false
 TOLGEE_AUTHENTICATION_SECURED_IMAGE_TIMESTAMP_MAX_AGE=7200000
 TOLGEE_AUTHENTICATION_USER_CAN_CREATE_ORGANIZATIONS=true
+TOLGEE_AUTHENTICATION_ADMIN_ACCESS_ALLOWED_IPS=[]
+TOLGEE_AUTHENTICATION_ADMIN_ACCESS_BLOCKED_MESSAGE=
 TOLGEE_AUTHENTICATION_GITHUB_AUTHORIZATION_URL=https://github.com/login/oauth/access_token
 TOLGEE_AUTHENTICATION_GITHUB_CLIENT_ID=
 TOLGEE_AUTHENTICATION_GITHUB_CLIENT_SECRET=
@@ -3375,6 +3540,15 @@ TOLGEE_AUTHENTICATION_OAUTH2_CLIENT_SECRET=
 TOLGEE_AUTHENTICATION_OAUTH2_SCOPES=[]
 TOLGEE_AUTHENTICATION_OAUTH2_TOKEN_URL=
 TOLGEE_AUTHENTICATION_OAUTH2_USER_URL=
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_AUDIT_EVENT_RETENTION_DAYS=730
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_EXPIRED_SESSION_RETENTION_DAYS=30
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_GEO_IP_DATABASE_PATH=
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_PURGE_DELAY_MS=21600000
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_PURGE_ENABLED=true
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_SESSION_CACHE_MAX_SIZE=100000
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_SESSION_CACHE_TTL_MS=60000
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_SESSION_LAST_USED_UPDATE_INTERVAL_MS=300000
+TOLGEE_AUTHENTICATION_SESSION_AUDIT_TRUSTED_PROXY_COUNT=0
 TOLGEE_AUTHENTICATION_SSO_GLOBAL_AUTHORIZATION_URI=
 TOLGEE_AUTHENTICATION_SSO_GLOBAL_CLIENT_ID=
 TOLGEE_AUTHENTICATION_SSO_GLOBAL_CLIENT_SECRET=
@@ -3654,6 +3828,16 @@ Configuration specific to Tolgee.
 
   Maximum amount of languages that can be selected in the Translations view. Set to -1 for no limit. (default: `-1`)
 
+- ##### `trusted-proxies` \{#tolgee-_-trusted-proxies}
+
+  IP addresses or CIDR ranges of the reverse proxies in front of Tolgee. Currently used only by `tolgee.authentication.admin-access.allowed-ips`, which ignores the `X-Forwarded-For` header unless the request comes from one of these proxies. The address of the user is the last one in the header which is not a trusted proxy.
+  
+  :::warning
+  List only addresses of your proxies. Anyone who can connect to Tolgee from a trusted address can pretend to have any IP address.
+  :::
+  
+   (default: `[]`)
+
 ### Asynchronous execution \{#tolgee-_-async}
 
 Prefix: `tolgee.async`
@@ -3838,6 +4022,30 @@ Configuration of Tolgee's authentication.
 
   Whether regular users are allowed to create projects. When disabled, only administrators can create projects (default: `true`)
 
+#### Admin access restriction \{#tolgee-authentication-_-admin-access}
+
+Prefix: `tolgee.authentication.admin-access`
+
+Restricts the privileges of server administrators and supporters to selected networks, for example your company VPN.
+
+From any other address, the server administration is not available, accounts cannot be impersonated, and administrators and supporters can only access what a regular user with the same memberships could. The restriction applies to the UI as well as the API, including personal access tokens. Slack commands never use these privileges when the restriction is on.
+
+Refused requests to the server administration and refused impersonation are logged as warnings starting with `Admin access blocked`.
+
+- ##### `allowed-ips` \{#tolgee-authentication-admin-access-_-allowed-ips}
+
+  IP addresses or CIDR ranges (IPv4 or IPv6) from which server administrators and supporters can use their privileges, e.g. `203.0.113.7` or `10.8.0.0/16`. When empty, access is not restricted.
+  
+  :::warning
+  When Tolgee runs behind a reverse proxy, also set `tolgee.trusted-proxies`. Otherwise, Tolgee sees the address of the proxy instead of the address of the user.
+  :::
+  
+   (default: `[]`)
+
+- ##### `blocked-message` \{#tolgee-authentication-admin-access-_-blocked-message}
+
+  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN.
+
 #### GitHub \{#tolgee-authentication-_-github}
 
 Prefix: `tolgee.authentication.github`
@@ -3922,6 +4130,46 @@ This enables the integration of a wide range of authorization providers into tol
 - ##### `user-url` \{#tolgee-authentication-oauth2-_-user-url}
 
   URL to OAuth2 userinfo API endpoint.
+
+#### Session audit \{#tolgee-authentication-_-session-audit}
+
+Configuration of session tracking and the authentication audit log.
+
+- ##### `audit-event-retention-days` \{#tolgee-authentication-session-audit-_-audit-event-retention-days}
+
+  How long authentication audit events (logins, failed logins, token operations) are kept before being purged. They contain IP addresses, so tune this to your compliance requirements. (default: `730` 2 years)
+
+- ##### `expired-session-retention-days` \{#tolgee-authentication-session-audit-_-expired-session-retention-days}
+
+  How long expired sessions are kept before being purged. (default: `30` 30 days)
+
+- ##### `geo-ip-database-path` \{#tolgee-authentication-session-audit-_-geo-ip-database-path}
+
+  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work.
+
+- ##### `purge-delay-ms` \{#tolgee-authentication-session-audit-_-purge-delay-ms}
+
+  Delay between purge runs in milliseconds. (default: `21600000` 6 hours)
+
+- ##### `purge-enabled` \{#tolgee-authentication-session-audit-_-purge-enabled}
+
+  Enable scheduled purging of old authentication audit events and expired sessions. (default: `true`)
+
+- ##### `session-cache-max-size` \{#tolgee-authentication-session-audit-_-session-cache-max-size}
+
+  Maximum number of sessions kept in the in-memory revocation cache per instance. (default: `100000`)
+
+- ##### `session-cache-ttl-ms` \{#tolgee-authentication-session-audit-_-session-cache-ttl-ms}
+
+  How long a session's revocation state is cached in memory before it is re-read from the database. This bounds how long a session revoked on one instance can stay usable on the others when Redis is not configured; with Redis, revocations are broadcast immediately. (default: `60000` 1 minute)
+
+- ##### `session-last-used-update-interval-ms` \{#tolgee-authentication-session-audit-_-session-last-used-update-interval-ms}
+
+  Minimum interval between database writes of a session's last-used timestamp. Higher values reduce write load on the authentication path at the cost of a less precise timestamp. (default: `300000` 5 minutes)
+
+- ##### `trusted-proxy-count` \{#tolgee-authentication-session-audit-_-trusted-proxy-count}
+
+  How many reverse proxies sit in front of Tolgee. Addresses recorded as evidence - the session list and the authentication audit log - are read this many entries from the end of `X-Forwarded-For`, because a proxy appends the address it actually saw while a client can only prepend entries of its own. Leave at 0 when nothing proxies Tolgee, which uses the connection's address instead; set it to the number of trusted hops otherwise. Getting this too high lets clients forge their own address. (default: `0` 0, no proxy)
 
 #### Server wide Single Sign-On \{#tolgee-authentication-_-sso-global}
 
@@ -5092,6 +5340,7 @@ tolgee.max-screenshots-per-key = 20
 tolgee.max-translation-text-length = 10000
 tolgee.max-upload-file-size = 51200
 tolgee.translations-view-languages-limit = -1
+tolgee.trusted-proxies = []
 tolgee.async.background.keep-alive-seconds = 60
 tolgee.async.background.max-threads = -1
 tolgee.async.streaming.keep-alive-seconds = 60
@@ -5115,6 +5364,8 @@ tolgee.authentication.registrations-allowed = false
 tolgee.authentication.secured-image-retrieval = false
 tolgee.authentication.secured-image-timestamp-max-age = 7200000
 tolgee.authentication.user-can-create-organizations = true
+tolgee.authentication.admin-access.allowed-ips = []
+tolgee.authentication.admin-access.blocked-message =
 tolgee.authentication.github.authorization-url = https://github.com/login/oauth/access_token
 tolgee.authentication.github.client-id =
 tolgee.authentication.github.client-secret =
@@ -5130,6 +5381,15 @@ tolgee.authentication.oauth2.client-secret =
 tolgee.authentication.oauth2.scopes = []
 tolgee.authentication.oauth2.token-url =
 tolgee.authentication.oauth2.user-url =
+tolgee.authentication.session-audit.audit-event-retention-days = 730
+tolgee.authentication.session-audit.expired-session-retention-days = 30
+tolgee.authentication.session-audit.geo-ip-database-path =
+tolgee.authentication.session-audit.purge-delay-ms = 21600000
+tolgee.authentication.session-audit.purge-enabled = true
+tolgee.authentication.session-audit.session-cache-max-size = 100000
+tolgee.authentication.session-audit.session-cache-ttl-ms = 60000
+tolgee.authentication.session-audit.session-last-used-update-interval-ms = 300000
+tolgee.authentication.session-audit.trusted-proxy-count = 0
 tolgee.authentication.sso-global.authorization-uri =
 tolgee.authentication.sso-global.client-id =
 tolgee.authentication.sso-global.client-secret =

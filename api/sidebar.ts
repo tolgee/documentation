@@ -1320,7 +1320,7 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
-          id: "get-all-16",
+          id: "get-all-18",
           label: "Get tags",
           className: "api-method get",
         },
@@ -1556,54 +1556,6 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
-      label: "Llm providers",
-      link: {
-        type: "doc",
-        id: "tag_llm-providers",
-      },
-      collapsible: false,
-      collapsed: false,
-      items: [
-        {
-          type: "doc",
-          id: "get-all-12",
-          label: "Get all organization-specific providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "create-provider",
-          label: "Create organization-specific provider",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
-          id: "get-available-providers",
-          label: "Get all available llm providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "get-server-providers",
-          label: "Get all server-configured providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "update-provider",
-          label: "Update organization-specific provider",
-          className: "api-method put",
-        },
-        {
-          type: "doc",
-          id: "delete-provider",
-          label: "Delete organization-specific provider",
-          className: "api-method delete",
-        },
-      ],
-    },
-    {
-      type: "category",
       label: "Ai prompt controller",
       link: {
         type: "doc",
@@ -1677,6 +1629,54 @@ const sidebar: SidebarsConfig = {
           id: "get-ai-playground-result",
           label: "Get ai playground result",
           className: "api-method post",
+        },
+      ],
+    },
+    {
+      type: "category",
+      label: "Llm providers",
+      link: {
+        type: "doc",
+        id: "tag_llm-providers",
+      },
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-all-12",
+          label: "Get all organization-specific providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "create-provider",
+          label: "Create organization-specific provider",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "get-available-providers",
+          label: "Get all available llm providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "get-server-providers",
+          label: "Get all server-configured providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "update-provider",
+          label: "Update organization-specific provider",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-provider",
+          label: "Delete organization-specific provider",
+          className: "api-method delete",
         },
       ],
     },
@@ -3428,6 +3428,26 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
+      label: "Connected apps",
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-all-17",
+          label: "Get apps connected to the current user's account",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "revoke-1",
+          label: "Disconnect an app",
+          className: "api-method delete",
+        },
+      ],
+    },
+    {
+      type: "category",
       label: "User Multi-Factor Authentication",
       collapsible: false,
       collapsed: false,
@@ -3504,6 +3524,38 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "delete-passkey",
           label: "Delete passkey",
+          className: "api-method delete",
+        },
+      ],
+    },
+    {
+      type: "category",
+      label: "User sessions",
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-all-16",
+          label: "Get active sessions of the current user",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "revoke-current",
+          label: "Revoke the session of the current token",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "revoke-other-sessions-and-disconnect-apps",
+          label: "Revoke all sessions except the current one and disconnect all apps",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "revoke",
+          label: "Revoke a session",
           className: "api-method delete",
         },
       ],
