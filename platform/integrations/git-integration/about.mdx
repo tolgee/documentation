@@ -1,7 +1,7 @@
 ---
 id: about
 title: Git Integration
-sidebar_label: Git Integration
+sidebar_label: About
 description: Git Integration pushes the translations of a Tolgee project to a GitHub or GitLab repository as a pull request or a commit.
 image: /img/og-images/platform.png
 ---
@@ -22,7 +22,7 @@ Git Integration keeps the translation files of a repository up to date with a To
 
 With Git Integration you can do the following
 
-- [Connect a repository](/platform/integrations/git-integration/connecting-a-repository) on GitHub.com, GitLab.com or a self-managed GitLab.
+- [Connect a repository](/platform/integrations/git-integration/connecting-a-repository) on GitHub.com, GitLab.com or a self-managed GitLab. Azure DevOps and Bitbucket are coming soon.
 - Get the changes as a pull request, or as a commit to a branch. See [Choosing the Push Method](/platform/integrations/git-integration/pushing-translations-to-git#choosing-the-push-method).
 - Let Tolgee push by itself after translations change, or push only when you click a button. See [Choosing When Changes Are Pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-when-changes-are-pushed).
 - [See what a push would change](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand) before it happens.
@@ -32,13 +32,13 @@ On GitLab a pull request is called a merge request. Tolgee uses the name of the 
 
 ## Which Translations Are Pushed?
 
-A push writes the translations in the `Translated` and `Reviewed` states, for all languages and all keys of the project. You can narrow this down in the settings of the repository. See [Choosing Which Keys Are Pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-which-keys-are-pushed).
+By default, a push writes the translations in the `Translated` and `Reviewed` states, for all languages and all keys of the project. You can change this in the settings of the repository. See [Choosing Which Keys Are Pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-which-keys-are-pushed).
 
 A push compares the translations in Tolgee with the file in the repository and changes only what differs. The following rules apply to a file that is already in the repository
 
 - A translation that differs gets the text from Tolgee. This also replaces a text that someone edited in the repository file.
 - A key that is new in Tolgee is added to the file.
-- A key that is only in the repository file stays there. This also means that a key deleted in Tolgee is not removed from the file. The pull request lists these keys, so you can remove them.
+- A key that is only in the repository file stays there, also when it was deleted in Tolgee. Tolgee cannot tell such a key from one that a developer has just added to the code. The pull request lists the keys deleted in Tolgee, so you can remove them when the code no longer uses them.
 
 ## Which File Formats Does Git Integration Support?
 
@@ -56,7 +56,9 @@ Git Integration can push the formats in the following table. The names are the o
 | `Apple .strings & .stringsdict` | `.strings` and `.stringsdict` in `.lproj` folders |
 | `Apple .xcstrings` | `.xcstrings` |
 
-For the Android, Compose Multiplatform and Apple `.strings` formats, the first push can rewrite much of a file that is already in the repository, because Tolgee writes the whole file. Entries that are only in the repository are kept at the end of the file.
+More formats are coming soon.
+
+For the Android, Compose Multiplatform and Apple `.strings` formats, the first push can rewrite much of a file that is already in the repository, because Tolgee writes the whole file. Entries that are only in the repository stay where they were.
 
 ## Where Do the Pushed Changes Go?
 
