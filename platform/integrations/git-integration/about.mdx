@@ -20,7 +20,11 @@ If you use the self-hosted version, you need to [set up the license](/platform/s
 
 ## What Does Git Integration Do?
 
-Git Integration keeps the translation files of a repository up to date with a Tolgee project. It works in one direction, from Tolgee to the repository. A change made to a translation file in the repository is not read back into Tolgee. To bring keys and translations from your code to Tolgee, use the [Tolgee CLI](/tolgee-cli/push-pull-strings).
+Git Integration keeps the translation files of a repository up to date with a Tolgee project. It works in one direction, from Tolgee to the repository.
+
+:::info
+A change made to a translation file in the repository is not read back into Tolgee. To bring keys and translations from your code to Tolgee, use the [Tolgee CLI](/tolgee-cli/push-pull-strings).
+:::
 
 With Git Integration you can do the following
 
@@ -66,6 +70,10 @@ For the Android, Compose Multiplatform and Apple `.strings` formats, the first p
 
 ## Where Do the Pushed Changes Go?
 
-With the pull request method, Tolgee commits to a branch of its own and opens a pull request from it to the Git branch you chose. The branch is named `tolgee/<project id>/<Git branch>`, for example `tolgee/42/main`. When a project connects the same repository more than once, the later connections add a number, as in `tolgee/42-1/main`. Do not use branches that start with `tolgee/` for your own work.
+With the pull request method, Tolgee commits to a branch of its own and opens a pull request from it to the Git branch you chose. The branch is named `tolgee/<project id>/<Git branch>`, for example `tolgee/42/main`. When a project connects the same repository more than once, the later connections add a number, as in `tolgee/42-1/main`.
+
+:::caution
+Do not use branches that start with `tolgee/` for your own work. Tolgee writes to them when it pushes.
+:::
 
 With the commit method, Tolgee commits to the Git branch you chose and opens no pull request.

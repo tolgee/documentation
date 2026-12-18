@@ -28,7 +28,11 @@ Before you connect a repository, make sure you have the following
 
 ## Connecting a GitHub Repository
 
-Tolgee reaches GitHub.com through a GitHub App. A person who can push to the repository on GitHub signs in once. After that, the repository is offered in every project of the same Tolgee organization. Every member with the `Manage repositories` permission in one of those projects can then connect it. This includes members who have no access to the repository on GitHub.
+Tolgee reaches GitHub.com through a GitHub App. A person who can push to the repository on GitHub signs in once. After that, the repository is offered in every project of the same Tolgee organization. Every member with the `Manage repositories` permission in one of those projects can then connect it.
+
+:::caution
+This includes members who have no access to the repository on GitHub. Give the `Manage repositories` permission only to people who may push translations to every repository of the organization.
+:::
 
 To connect a GitHub repository
 
@@ -53,11 +57,14 @@ To install the app
 1. On GitHub, select your account or organization.
 2. Select the repositories the app can reach and confirm. GitHub then sends you back to Tolgee.
 
-When you left GitHub without installing the app, click `Install the app on GitHub` in the `Connect repository` dialog.
+When the repository is not offered in the `Repository` field
 
-When the `Repository` field offers repositories but not the one you need, click `Change access on GitHub` under the field and add the repository there.
+- You left GitHub without installing the app: click `Install the app on GitHub` in the `Connect repository` dialog.
+- The field offers other repositories: click `Change access on GitHub` under the field and add the repository there.
 
+:::info
 When you are not an owner of the GitHub organization, GitHub asks an owner to approve the app. After the owner approves it, click `Check again` in the `Connect repository` dialog to see the repository.
+:::
 
 ## Creating a GitLab Access Token
 
@@ -106,7 +113,9 @@ To finish connecting the repository
 
 The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. With the `Commit` method, the first commit goes out about 15 minutes later. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes` in step 5. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
 
+:::note
 The Git branch cannot be changed after connecting. To push to another branch, disconnect the repository and connect it again.
+:::
 
 ## Reconnecting a GitHub Repository
 
