@@ -168,7 +168,7 @@ function App() {
   const ssrTolgee = useTolgeeSSR(tolgee, locale, staticData);
 
   return (
-    <TolgeePrivider tolgee={ssrTolgee}>
+    <TolgeeProvider tolgee={ssrTolgee}>
       ...
     </TolgeeProvider>
   )

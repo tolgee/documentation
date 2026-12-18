@@ -26,7 +26,7 @@ TolgeeProvider's configuration property.
   ...
 >
   ...
-</TolgeePrivider>
+</TolgeeProvider>
 ```
 
 Using this approach data will be fetched just when it's needed, so you will save some network traffic.
@@ -47,7 +47,7 @@ import * as localeDe from 'i18n/de.json';
   ...
 >
   ...
-</TolgeePrivider>
+</TolgeeProvider>
 ```
 
 Using this approach, all localization data are bundled with your application, so it will be downloaded with your application code.
@@ -61,7 +61,7 @@ This approach could be very useful for SSR, when you need your localization data
   ...
 >
   ...
-</TolgeePrivider>
+</TolgeeProvider>
 ```
 
 This option tells Tolgee, that localization data (en.json, de.json) can be found on `https://<your url>/i18n`,
