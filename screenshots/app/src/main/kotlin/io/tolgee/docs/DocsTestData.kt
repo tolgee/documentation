@@ -5,6 +5,7 @@ import io.tolgee.development.testDataBuilder.builders.OrganizationBuilder
 import io.tolgee.development.testDataBuilder.builders.ProjectBuilder
 import io.tolgee.development.testDataBuilder.builders.TestDataBuilder
 import io.tolgee.development.testDataBuilder.builders.UserAccountBuilder
+import io.tolgee.formats.ExportFormat
 import io.tolgee.model.enums.OrganizationRoleType
 import io.tolgee.model.enums.ProjectPermissionType
 import io.tolgee.model.enums.SuggestionsMode
@@ -13,6 +14,10 @@ import io.tolgee.model.enums.TranslationSuggestionState
 import io.tolgee.model.enums.TranslationSuggestionState.ACCEPTED
 import io.tolgee.model.enums.TranslationSuggestionState.ACTIVE
 import io.tolgee.model.enums.TranslationSuggestionState.DECLINED
+import io.tolgee.model.gitIntegration.GitPullRequestState
+import io.tolgee.model.gitIntegration.GitPushSchedule
+import java.time.Instant
+import java.util.Date
 
 class DocsTestData {
   val root = TestDataBuilder()
@@ -52,6 +57,15 @@ class DocsTestData {
           addLlmProvider {
             name = LLM_PROVIDER_NAME
             apiUrl = "https://mock.test"
+          }
+          GIT_REPOSITORIES.forEachIndexed { index, repository ->
+            addGitAvailableRepository {
+              installationId = GIT_INSTALLATION_ID
+              repositoryId = GIT_REPOSITORY_IDS[index]
+              fullName = repository
+              defaultBranch = "main"
+              addedBy = owner.self
+            }
           }
         }
 
@@ -126,8 +140,52 @@ class DocsTestData {
           template = promptTemplate
         }
       }
+
+      addGitRepositories()
     }
   }
+
+  /** The web app waits for its open pull request to be updated, the mobile app has a pull request someone committed to. */
+  private fun ProjectBuilder.addGitRepositories() {
+    addGitRepositoryConnection {
+      installationId = GIT_INSTALLATION_ID
+      repositoryId = GIT_REPOSITORY_IDS[0]
+      repositoryFullName = GIT_REPOSITORIES[0]
+      commitMessage = "i18n: update translations"
+      format = ExportFormat.JSON
+      fileStructureTemplate = APP_TRANSLATION_FILES
+      pushSchedule = GitPushSchedule.QUIET
+    }.addBranch {
+      gitBranch = "main"
+      lastPushedAt = at("2026-01-15T08:00:00Z")
+      pullRequestNumber = 24
+      pullRequestUrl = "https://github.com/${GIT_REPOSITORIES[0]}/pull/24"
+      pullRequestState = GitPullRequestState.OPEN
+      pullRequestChanges = 6
+      pendingSince = at("2026-01-15T09:52:00Z")
+      lastChangeAt = at("2026-01-15T09:52:00Z")
+      nextPushAt = at("2026-01-15T10:07:00Z")
+    }
+    addGitRepositoryConnection {
+      installationId = GIT_INSTALLATION_ID
+      repositoryId = GIT_REPOSITORY_IDS[1]
+      repositoryFullName = GIT_REPOSITORIES[1]
+      commitMessage = "i18n: update translations"
+      format = ExportFormat.ANDROID_XML
+      structureDelimiter = null
+      fileStructureTemplate = "app/src/main/res/values-{androidLanguageTag}/strings.xml"
+      pushSchedule = GitPushSchedule.DAILY
+    }.addBranch {
+      gitBranch = "main"
+      lastPushedAt = at("2026-01-14T16:00:00Z")
+      pullRequestNumber = 7
+      pullRequestUrl = "https://github.com/${GIT_REPOSITORIES[1]}/pull/7"
+      pullRequestState = GitPullRequestState.PAUSED
+      pullRequestChanges = 3
+    }
+  }
+
+  private fun at(instant: String) = Date.from(Instant.parse(instant))
 
   private fun addUser(
     name: String,
@@ -186,6 +244,12 @@ class DocsTestData {
     const val PROJECT_NAME = "Demo project"
     const val OWNER_USERNAME = "alice@whattopack.test"
     const val LLM_PROVIDER_NAME = "gpt-4o"
+    const val GIT_INSTALLATION_ID = 4200L
+    const val APP_TRANSLATION_FILES = "src/i18n/{languageTag}.json"
+
+    /** The web app and the mobile app are connected. The website is offered when another repository is connected. */
+    val GIT_REPOSITORIES = listOf("what-to-pack/web-app", "what-to-pack/mobile-app", "what-to-pack/website")
+    private val GIT_REPOSITORY_IDS = listOf(4201L, 4202L, 4203L)
 
     private val COMMUNITY_SUGGESTIONS =
       listOf(
