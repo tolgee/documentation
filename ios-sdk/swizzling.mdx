@@ -25,6 +25,9 @@ let welcomeMessage = String(format: NSLocalizedString("welcome_user", comment: "
 > **NOTE:**
 > Plural strings are currently not supported and will fall back to using the string bundled with the app.
 
+> **TIP:**
+> Swizzling is meant for existing code that already uses `NSLocalizedString`. For new code, consider using the SDK directly with [typed keys](./typed_keys.mdx), which support plurals and are checked at build time.
+
 :::warning
 
 Method swizzling is a powerful technique, but it can lead to unexpected behavior if not used carefully, especially if there is multiple SDKs swizzling the same APIs. Make sure to test your application thoroughly after enabling swizzling.

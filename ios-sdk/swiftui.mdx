@@ -9,14 +9,16 @@ image: /img/og-images/ios-sdk.png
 
 Tolgee works great with SwiftUI, including previewing views in different localizations using SwiftUI previews.
 
-You can use the `TolgeeText` component which will automatically use the injected locale on iOS 18.4+
+The examples below use [typed keys](./typed_keys.mdx) generated from your String Catalogs. If you don't generate them, pass the key as a string instead, for example `TolgeeText("welcome_title")`.
+
+You can use the `TolgeeText` component which will automatically use the injected locale
 ```swift
 import SwiftUI
 import Tolgee
 
 struct ContentView: View {
     var body: some View {
-        TolgeeText("welcome_title")
+        TolgeeText(.welcomeTitle)
     }
 }
 
@@ -31,18 +33,14 @@ struct ContentView: View {
 }
 ```
 
-or use a version of the `translate` method that accepts `locale` param on iOS 18.4 and newer. The older implementation will fall back to the system language.
+or use a version of the `translate` method that accepts `locale` param.
 
 ```swift
 struct ContentView: View {
     @Environment(\.locale) var locale
     
     var body: some View {
-        if #available(iOS 18.4, *) {
-            Text(Tolgee.shared.translate("welcome_title", locale: locale))
-        } else {
-            Text(Tolgee.shared.translate("welcome_title"))
-        }
+        Text(Tolgee.shared.translate(.welcomeTitle, locale: locale))
     }
 }
 
@@ -57,9 +55,27 @@ struct ContentView: View {
 }
 ```
 
+> **NOTE:**
+> The `locale` parameter of the `translate` method is primarily intended for SwiftUI previews. When set to a non-current locale, translations from the CDN are ignored and only the localizations bundled with your app are used. A custom locale set on the SDK level via `initialize(...)` or `setCustomLocale(...)` takes precedence and the `locale` parameter is ignored. Learn more in [Language Overwrite](./advanced.mdx#language-overwrite).
+
+## Parameters
+
+Keys with parameters are generated as functions, so the arguments are checked by the compiler. Plurals work the same way, the right plural form is selected by the number you pass in.
+
+```swift
+TolgeeText(.welcomeUser("John"))
+TolgeeText(.itemsCount(5))
+
+// or with string keys
+TolgeeText("welcome_user", "John")
+TolgeeText("items_count", 5)
+```
+
 ## Reactive updates
 
-Tolgee offers a convenience utility that automatically triggers a redraw of a view when the translations cache has been updated.
+`TolgeeText` automatically updates when the translations cache has been updated from the CDN.
+
+For views that call the `translate` method directly, Tolgee offers a convenience utility that automatically triggers a redraw of a view when the translations cache has been updated.
 
 ```swift
 struct ContentView: View {
@@ -70,7 +86,7 @@ struct ContentView: View {
     
     var body: some View {
         VStack {
-            TolgeeText("My name is %@ and I have %lld apples", "John", 3)
+            Text(Tolgee.shared.translate(.myNameIsAndIHaveApples("John", 3)))
         }
     }
 }

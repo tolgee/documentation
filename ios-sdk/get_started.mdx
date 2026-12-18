@@ -25,7 +25,7 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/tolgee/tolgee-mobile-swift-sdk", from: "1.0.0")
+    .package(url: "https://github.com/tolgee/tolgee-mobile-swift-sdk", from: "1.2.0")
 ]
 ```
 
@@ -60,46 +60,75 @@ You can customize the initialization with additional parameters:
 // Initialize with specific language and namespaces
 Tolgee.shared.initialize(
     cdn: URL(string: "https://cdn.tolgee.io/your-project-id")!,
-    language: "es", // Force Spanish instead of auto-detection
+    locale: Locale(identifier: "pt_BR"), // Override the system locale
+    language: "pt-BR", // Override the language name on Tolgee CDN
     namespaces: ["buttons", "errors", "onboarding"], // Organize translations
     enableDebugLogs: true // Enable detailed logging for development
 )
 ```
 
 ## Fetching remote translations
-You have to explicitly call the `fetch` method to fetch translations from the CDN.
+You have to explicitly call the `remoteFetch` method to fetch translations from the CDN.
 ```swift
 await Tolgee.shared.remoteFetch()
 ```
 
+## Generating typed keys
+
+The SDK can generate a typed key for every key in your String Catalogs (`.xcstrings`), so a typo in a key or a wrong argument fails the build. The examples in this documentation use the generated keys.
+
+To generate them, add the `TolgeeKeysPlugin` build tool plugin to your target in Xcode under `Build Phases` → `Run Build Tool Plug-ins`, or in your `Package.swift`:
+
+```swift
+.target(
+    name: "MyFeature",
+    dependencies: [.product(name: "Tolgee", package: "tolgee-mobile-swift-sdk")],
+    plugins: [.plugin(name: "TolgeeKeysPlugin", package: "tolgee-mobile-swift-sdk")]
+)
+```
+
+Learn how the keys are named and how they work with tables and Swift packages in [Typed keys](./typed_keys.mdx).
+
 ## Basic Translation
+
+Key names are converted to camel case and format specifiers become parameters. For example `app_title` becomes `.appTitle` and `welcome_user` with the text `Welcome, %@` becomes `.welcomeUser(_:)`.
 
 ```swift
 // Simple string translation
-let title = Tolgee.shared.translate("app_title")
+let title = Tolgee.shared.translate(.appTitle)
 
 // Translation with arguments
+let welcomeMessage = Tolgee.shared.translate(.welcomeUser("John"))
+let itemCount = Tolgee.shared.translate(.itemsCount(5))
+let nameAndAge = Tolgee.shared.translate(.myNameIsAndImYearsOld("John", 30))
+```
+
+String keys work as well. Use them if you don't want to add the plugin or if the key is not known at build time:
+
+```swift
+let title = Tolgee.shared.translate("app_title")
 let welcomeMessage = Tolgee.shared.translate("welcome_user", "John")
-let itemCount = Tolgee.shared.translate("items_count", 5)
 let nameAndAge = Tolgee.shared.translate("My name is %@ and I'm %lld years old", "John", 30)
 ```
+
 > **NOTE:**
-> Strings with multiple pluralized parameters are currently **not supported**, 
+> Strings with multiple pluralized parameters are currently **not supported** by the Over-the-Air updates and are always loaded from the app bundle,
 > for example `Tolgee.shared.translate("I have %lld apples and %lld oranges", 2, 3)`
 
 ## Thread-safety
 
-Tolgee SDK is designed to be used synchronously on the main actor (except the `fetch` method). Access to the SDK from other actors generally has to be awaited.
+Tolgee SDK is designed to be used synchronously on the main actor (except the `remoteFetch` method). Access to the SDK from other actors generally has to be awaited.
 
 ```swift
-Task.deattached {
+Task.detached {
     // notice that the call has to be awaited outside of the main actor
-    let str = await Tolgee.shared.translate("key")
+    let str = await Tolgee.shared.translate(.appTitle)
 }
 ```
 
 ## Next steps
 
+- __Typed keys__: Learn how the generated keys are named and how to use them — [Typed keys](./typed_keys.mdx)
 - __SwiftUI compatibility__: Learn how Tolgee iOS SDK works with your SwiftUI code — [SwiftUI](./swiftui.mdx)
 - __NSLocalizedString swizzling__: Learn how to achieve zero config integration by enabling method swizzling — [Swizzling](swizzling.mdx)
 - __Advanced usage__: Tips and tricks for debugging and using the SDK with advanced codebases — [Advanced usage](./advanced.mdx)
