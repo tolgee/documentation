@@ -6,6 +6,8 @@ description: Git Integration pushes the translations of a Tolgee project to a Gi
 image: /img/og-images/platform.png
 ---
 
+import { ScreenshotWrapper } from '../../shared/_ScreenshotWrapper';
+
 Git Integration is a Tolgee feature that pushes the translations of a project to a Git repository on GitHub or GitLab. It is for teams that keep their translation files in the code repository. You connect a repository once. After that, Tolgee opens a pull request with the changed translations, or commits them to a branch. Nobody has to export the files by hand.
 
 :::info Feature availability
@@ -29,6 +31,8 @@ With Git Integration you can do the following
 - Push each Tolgee branch to its own Git branch. See [Connecting More Branches](/platform/integrations/git-integration/pushing-translations-to-git#connecting-more-branches).
 
 On GitLab a pull request is called a merge request. Tolgee uses the name of the provider of each repository.
+
+<ScreenshotWrapper src="/img/docs/platform/git-integration/repositories.webp" alt="The Git tab with two connected repositories, one with an open pull request and one with paused pushes" />
 
 ## Which Translations Are Pushed?
 

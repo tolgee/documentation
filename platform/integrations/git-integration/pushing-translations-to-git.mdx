@@ -6,6 +6,8 @@ description: Choose how and when Tolgee pushes translations to a connected Git r
 image: /img/og-images/platform.png
 ---
 
+import { ScreenshotWrapper } from '../../shared/_ScreenshotWrapper';
+
 Pushing translations to Git is how Git Integration brings the translations of a Tolgee project into a connected GitHub or GitLab repository. You choose whether a push opens a pull request or commits to the branch, and whether Tolgee pushes by itself or waits for you. Each branch of a connected repository shows its state on the `Git` tab of the project, where you can also preview a push and start one.
 
 :::info Feature availability
@@ -88,6 +90,8 @@ To preview and push the changes of a branch
 2. Click `Preview` on the branch. The button shows when changes wait to be pushed. The `Preview changes` dialog lists the files and the changed lines.
 3. Click `Push now` in the dialog, or on the branch.
 
+<ScreenshotWrapper src="/img/docs/platform/git-integration/preview.webp" alt="The Preview changes dialog with the changed lines of a translation file" />
+
 When a pull request is open for the branch, the button is `Update PR`, or `Update MR` on GitLab. It is hidden while the pull request has nothing to update.
 
 A branch that is `Up to date` has no push button. It has `Refresh`, which checks whether someone changed the translation files in Git. Tolgee runs the same check when you open the `Git` tab.
@@ -112,11 +116,13 @@ The states mean the following
 
 - `PR open`, with the number of changes the pull request holds. The next push updates the pull request.
 - `PR approved`. Someone approved the pull request. Tolgee does not update it by itself, because a new commit can dismiss the approval and runs the checks of the repository again. Click `Update PR` and confirm to push anyway.
-- `Pushes paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Tolgee also adds a comment to the pull request, so the person who committed learns why the pushes stopped. Click `Resume pushes` and confirm to replace the commits of other people with the current translations.
+- `Pushes paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Tolgee also adds a comment to the pull request, so the person who committed learns why the pushes stopped. When the pushes resume, Tolgee changes the same comment. Click `Resume pushes` and confirm to replace the commits of other people with the current translations.
 - `PR closed without merging`. Tolgee opens a new pull request when translations change again.
 - `Up to date`. The pull request was merged, or nothing waits to be pushed. The next change opens a new pull request.
 
 On GitLab the states say `MR` in place of `PR`.
+
+<ScreenshotWrapper src="/img/docs/platform/git-integration/paused.webp" alt="A repository whose pushes are paused, with the Resume pushes button" />
 
 ## Why Did the Pushes Stop?
 

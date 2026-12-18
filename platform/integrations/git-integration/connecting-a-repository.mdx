@@ -6,6 +6,8 @@ description: Connect a GitHub or GitLab repository to a Tolgee project, so that 
 image: /img/og-images/platform.png
 ---
 
+import { ScreenshotWrapper } from '../../shared/_ScreenshotWrapper';
+
 Connecting a repository tells Tolgee where the translation files of a project are in Git. You choose the repository on GitHub or GitLab, the Git branch and the path of the files. Tolgee then pushes the translations of the project there with Git Integration.
 
 :::info Feature availability
@@ -37,6 +39,8 @@ To connect a GitHub repository
 5. Sign in on GitHub and authorize the app. GitHub then sends you back to Tolgee.
 6. Select the repository in the `Repository` field.
 7. Continue with [Choosing the Branch and the Translation Files](#choosing-the-branch-and-the-translation-files).
+
+<ScreenshotWrapper src="/img/docs/platform/git-integration/choose-provider.webp" alt="The Connect repository dialog with the choice of GitHub and GitLab" />
 
 When GitHub already shows `Installed` in step 4, your Tolgee organization has repositories from GitHub and Tolgee skips step 5.
 
@@ -97,6 +101,8 @@ To finish connecting the repository
 4. Choose the [push method](/platform/integrations/git-integration/pushing-translations-to-git#choosing-the-push-method) in `Push method`.
 5. Choose [when changes are pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-when-changes-are-pushed) in `Push changes`.
 6. Click `Connect`.
+
+<ScreenshotWrapper src="/img/docs/platform/git-integration/connect-repository.webp" alt="The Connect repository dialog with the branch, the push method and the translation files Tolgee found" />
 
 The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. With the `Commit` method, the first commit goes out about 15 minutes later. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes` in step 5. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
 
