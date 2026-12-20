@@ -313,7 +313,7 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "get-notifications",
-          label: "Gets notifications of the currently logged in user, newest is first.",
+          label: "Gets notifications of the currently logged in user, the last changed is first.",
           className: "api-method get",
         },
         {
@@ -330,8 +330,56 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "reset-notification-settings",
+          label: "Reset notification settings",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "get-project-settings",
+          label: "Get project notification settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "put-project-settings",
+          label: "Save project notification settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-project-settings",
+          label: "Reset project notification settings",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "put-summary-frequency",
+          label: "Set the summary email frequency",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "get-notification",
+          label: "Gets one notification of the currently logged in user",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "mark-notifications-as-seen",
           label: "Marks notifications of the currently logged in user with given IDs as seen.",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "activity-ping",
+          label: "Records activity in the web app. After a time away, it ends the user's open work notifications.",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "close-notification",
+          label: "Ends a work notification of the currently logged in user. The next work starts a new one.",
           className: "api-method put",
         },
       ],
@@ -1386,6 +1434,12 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
+          id: "get-mentionable-users",
+          label: "Get people who can be mentioned",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "create-3",
           label: "Create translation comment",
           className: "api-method post",
@@ -1556,54 +1610,6 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
-      label: "Llm providers",
-      link: {
-        type: "doc",
-        id: "tag_llm-providers",
-      },
-      collapsible: false,
-      collapsed: false,
-      items: [
-        {
-          type: "doc",
-          id: "get-all-12",
-          label: "Get all organization-specific providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "create-provider",
-          label: "Create organization-specific provider",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
-          id: "get-available-providers",
-          label: "Get all available llm providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "get-server-providers",
-          label: "Get all server-configured providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "update-provider",
-          label: "Update organization-specific provider",
-          className: "api-method put",
-        },
-        {
-          type: "doc",
-          id: "delete-provider",
-          label: "Delete organization-specific provider",
-          className: "api-method delete",
-        },
-      ],
-    },
-    {
-      type: "category",
       label: "Ai prompt controller",
       link: {
         type: "doc",
@@ -1664,6 +1670,24 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
+      label: "Ai Playground result controller",
+      link: {
+        type: "doc",
+        id: "tag_ai-playground-result-controller",
+      },
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-ai-playground-result",
+          label: "Get ai playground result",
+          className: "api-method post",
+        },
+      ],
+    },
+    {
+      type: "category",
       label: "Export",
       link: {
         type: "doc",
@@ -1694,19 +1718,49 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
-      label: "Ai Playground result controller",
+      label: "Llm providers",
       link: {
         type: "doc",
-        id: "tag_ai-playground-result-controller",
+        id: "tag_llm-providers",
       },
       collapsible: false,
       collapsed: false,
       items: [
         {
           type: "doc",
-          id: "get-ai-playground-result",
-          label: "Get ai playground result",
+          id: "get-all-12",
+          label: "Get all organization-specific providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "create-provider",
+          label: "Create organization-specific provider",
           className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "get-available-providers",
+          label: "Get all available llm providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "get-server-providers",
+          label: "Get all server-configured providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "update-provider",
+          label: "Update organization-specific provider",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-provider",
+          label: "Delete organization-specific provider",
+          className: "api-method delete",
         },
       ],
     },
@@ -3396,6 +3450,12 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "set-preferred-organization",
           label: "Set user preferred organization",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "set-time-zone",
+          label: "Set user's time zone",
           className: "api-method put",
         },
         {

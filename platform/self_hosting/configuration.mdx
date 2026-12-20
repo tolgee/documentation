@@ -1164,6 +1164,76 @@ Configuration of Tolgee MCP server.
 
   How many images one user can upload through MCP image-upload URLs within one URL lifetime (`image-upload-url-expiration-ms`). Not applied when endpoint rate limits are disabled. (default: `20`)
 
+### Notifications \{#tolgee-_-notifications}
+
+Prefix: `tolgee.notifications`
+
+Configuration of work notifications.
+
+- ##### `away-time-in-ms` \{#tolgee-notifications-_-away-time-in-ms}
+
+  How long a person must be away from the web app before their open work notifications end. The next activity in the web app ends them. (default: `1800000`)
+
+- ##### `cleanup-enabled` \{#tolgee-notifications-_-cleanup-enabled}
+
+  Whether the daily cleanup of old notification data runs on this instance. (default: `true`)
+
+- ##### `cleanup-interval-in-ms` \{#tolgee-notifications-_-cleanup-interval-in-ms}
+
+  How often the cleanup of old notification data runs. (default: `86400000`)
+
+- ##### `failure-backoff-in-ms` \{#tolgee-notifications-_-failure-backoff-in-ms}
+
+  How long the sweeper waits before it starts a project's work again after a failed run. (default: `600000`)
+
+- ##### `flag-wait-limit-in-ms` \{#tolgee-notifications-_-flag-wait-limit-in-ms}
+
+  How long a change waits for a QA or AI review flag to clear when no job works on it. After this time it is notified anyway. The same time also ends a wait for any unfinished batch job on the change, counted from when the change was collected. (default: `14400000`)
+
+- ##### `max-wait-in-ms` \{#tolgee-notifications-_-max-wait-in-ms}
+
+  The longest time a change waits before it is processed, even when changes keep coming. (default: `60000`)
+
+- ##### `mention-emails-per-author-per-hour` \{#tolgee-notifications-_-mention-emails-per-author-per-hour}
+
+  How many mention and reply emails one comment author can cause in an hour. Over the limit, the people still get the notification in the app, but no email. 0 sends no email. (default: `50`)
+
+- ##### `mention-emails-per-recipient-per-hour` \{#tolgee-notifications-_-mention-emails-per-recipient-per-hour}
+
+  How many mention and reply emails one person can get in an hour. Over the limit, the person still gets the notification in the app, but no email. 0 sends no email. (default: `20`)
+
+- ##### `page-size` \{#tolgee-notifications-_-page-size}
+
+  How many pending changes one run reads at once. (default: `500`)
+
+- ##### `quiet-time-in-ms` \{#tolgee-notifications-_-quiet-time-in-ms}
+
+  How long a project must have no new changes before its changes are processed. (default: `30000`)
+
+- ##### `run-budget-in-ms` \{#tolgee-notifications-_-run-budget-in-ms}
+
+  How long one notification work run may take. (default: `10000`)
+
+- ##### `run-budget-single-slot-in-ms` \{#tolgee-notifications-_-run-budget-single-slot-in-ms}
+
+  How long one notification work run may take when tolgee.batch.concurrency is 1. (default: `2000`)
+
+- ##### `summary-check-interval-in-ms` \{#tolgee-notifications-_-summary-check-interval-in-ms}
+
+  How often the summary email check runs. (default: `60000`)
+
+- ##### `summary-enabled` \{#tolgee-notifications-_-summary-enabled}
+
+  Whether the check that starts summary emails runs on this instance. (default: `true`)
+
+- ##### `sweeper-enabled` \{#tolgee-notifications-_-sweeper-enabled}
+
+  Whether the sweeper that starts notification work runs on this instance. (default: `true`)
+
+- ##### `sweeper-interval-in-ms` \{#tolgee-notifications-_-sweeper-interval-in-ms}
+
+  How often the sweeper looks for projects with new changes. (default: `20000`)
+
 ### OAuth2 authorization server \{#tolgee-_-oauth2}
 
 Prefix: `tolgee.oauth2`
@@ -1818,6 +1888,23 @@ tolgee:
   mcp:
     image-upload-url-expiration-ms: 300000
     image-upload-url-max-uploads: 20
+  notifications:
+    away-time-in-ms: 1800000
+    cleanup-enabled: true
+    cleanup-interval-in-ms: 86400000
+    failure-backoff-in-ms: 600000
+    flag-wait-limit-in-ms: 14400000
+    max-wait-in-ms: 60000
+    mention-emails-per-author-per-hour: 50
+    mention-emails-per-recipient-per-hour: 20
+    page-size: 500
+    quiet-time-in-ms: 30000
+    run-budget-in-ms: 10000
+    run-budget-single-slot-in-ms: 2000
+    summary-check-interval-in-ms: 60000
+    summary-enabled: true
+    sweeper-enabled: true
+    sweeper-interval-in-ms: 20000
   oauth2:
     access-token-validity-minutes: 30
     authorization-code-validity-seconds: 300
@@ -3057,6 +3144,76 @@ Configuration of Tolgee MCP server.
 
   How many images one user can upload through MCP image-upload URLs within one URL lifetime (`image-upload-url-expiration-ms`). Not applied when endpoint rate limits are disabled. (default: `20`)
 
+### Notifications \{#tolgee-_-notifications}
+
+Prefix: `TOLGEE_NOTIFICATIONS`
+
+Configuration of work notifications.
+
+- ##### `AWAY_TIME_IN_MS` \{#tolgee-notifications-_-away-time-in-ms}
+
+  How long a person must be away from the web app before their open work notifications end. The next activity in the web app ends them. (default: `1800000`)
+
+- ##### `CLEANUP_ENABLED` \{#tolgee-notifications-_-cleanup-enabled}
+
+  Whether the daily cleanup of old notification data runs on this instance. (default: `true`)
+
+- ##### `CLEANUP_INTERVAL_IN_MS` \{#tolgee-notifications-_-cleanup-interval-in-ms}
+
+  How often the cleanup of old notification data runs. (default: `86400000`)
+
+- ##### `FAILURE_BACKOFF_IN_MS` \{#tolgee-notifications-_-failure-backoff-in-ms}
+
+  How long the sweeper waits before it starts a project's work again after a failed run. (default: `600000`)
+
+- ##### `FLAG_WAIT_LIMIT_IN_MS` \{#tolgee-notifications-_-flag-wait-limit-in-ms}
+
+  How long a change waits for a QA or AI review flag to clear when no job works on it. After this time it is notified anyway. The same time also ends a wait for any unfinished batch job on the change, counted from when the change was collected. (default: `14400000`)
+
+- ##### `MAX_WAIT_IN_MS` \{#tolgee-notifications-_-max-wait-in-ms}
+
+  The longest time a change waits before it is processed, even when changes keep coming. (default: `60000`)
+
+- ##### `MENTION_EMAILS_PER_AUTHOR_PER_HOUR` \{#tolgee-notifications-_-mention-emails-per-author-per-hour}
+
+  How many mention and reply emails one comment author can cause in an hour. Over the limit, the people still get the notification in the app, but no email. 0 sends no email. (default: `50`)
+
+- ##### `MENTION_EMAILS_PER_RECIPIENT_PER_HOUR` \{#tolgee-notifications-_-mention-emails-per-recipient-per-hour}
+
+  How many mention and reply emails one person can get in an hour. Over the limit, the person still gets the notification in the app, but no email. 0 sends no email. (default: `20`)
+
+- ##### `PAGE_SIZE` \{#tolgee-notifications-_-page-size}
+
+  How many pending changes one run reads at once. (default: `500`)
+
+- ##### `QUIET_TIME_IN_MS` \{#tolgee-notifications-_-quiet-time-in-ms}
+
+  How long a project must have no new changes before its changes are processed. (default: `30000`)
+
+- ##### `RUN_BUDGET_IN_MS` \{#tolgee-notifications-_-run-budget-in-ms}
+
+  How long one notification work run may take. (default: `10000`)
+
+- ##### `RUN_BUDGET_SINGLE_SLOT_IN_MS` \{#tolgee-notifications-_-run-budget-single-slot-in-ms}
+
+  How long one notification work run may take when tolgee.batch.concurrency is 1. (default: `2000`)
+
+- ##### `SUMMARY_CHECK_INTERVAL_IN_MS` \{#tolgee-notifications-_-summary-check-interval-in-ms}
+
+  How often the summary email check runs. (default: `60000`)
+
+- ##### `SUMMARY_ENABLED` \{#tolgee-notifications-_-summary-enabled}
+
+  Whether the check that starts summary emails runs on this instance. (default: `true`)
+
+- ##### `SWEEPER_ENABLED` \{#tolgee-notifications-_-sweeper-enabled}
+
+  Whether the sweeper that starts notification work runs on this instance. (default: `true`)
+
+- ##### `SWEEPER_INTERVAL_IN_MS` \{#tolgee-notifications-_-sweeper-interval-in-ms}
+
+  How often the sweeper looks for projects with new changes. (default: `20000`)
+
 ### OAuth2 authorization server \{#tolgee-_-oauth2}
 
 Prefix: `TOLGEE_OAUTH2`
@@ -3670,6 +3827,22 @@ TOLGEE_MACHINE_TRANSLATION_GOOGLE_DEFAULT_ENABLED=true
 TOLGEE_MACHINE_TRANSLATION_GOOGLE_DEFAULT_PRIMARY=true
 TOLGEE_MCP_IMAGE_UPLOAD_URL_EXPIRATION_MS=300000
 TOLGEE_MCP_IMAGE_UPLOAD_URL_MAX_UPLOADS=20
+TOLGEE_NOTIFICATIONS_AWAY_TIME_IN_MS=1800000
+TOLGEE_NOTIFICATIONS_CLEANUP_ENABLED=true
+TOLGEE_NOTIFICATIONS_CLEANUP_INTERVAL_IN_MS=86400000
+TOLGEE_NOTIFICATIONS_FAILURE_BACKOFF_IN_MS=600000
+TOLGEE_NOTIFICATIONS_FLAG_WAIT_LIMIT_IN_MS=14400000
+TOLGEE_NOTIFICATIONS_MAX_WAIT_IN_MS=60000
+TOLGEE_NOTIFICATIONS_MENTION_EMAILS_PER_AUTHOR_PER_HOUR=50
+TOLGEE_NOTIFICATIONS_MENTION_EMAILS_PER_RECIPIENT_PER_HOUR=20
+TOLGEE_NOTIFICATIONS_PAGE_SIZE=500
+TOLGEE_NOTIFICATIONS_QUIET_TIME_IN_MS=30000
+TOLGEE_NOTIFICATIONS_RUN_BUDGET_IN_MS=10000
+TOLGEE_NOTIFICATIONS_RUN_BUDGET_SINGLE_SLOT_IN_MS=2000
+TOLGEE_NOTIFICATIONS_SUMMARY_CHECK_INTERVAL_IN_MS=60000
+TOLGEE_NOTIFICATIONS_SUMMARY_ENABLED=true
+TOLGEE_NOTIFICATIONS_SWEEPER_ENABLED=true
+TOLGEE_NOTIFICATIONS_SWEEPER_INTERVAL_IN_MS=20000
 TOLGEE_OAUTH2_ACCESS_TOKEN_VALIDITY_MINUTES=30
 TOLGEE_OAUTH2_AUTHORIZATION_CODE_VALIDITY_SECONDS=300
 TOLGEE_OAUTH2_BROWSER_EXTENSION_ENABLED=false
@@ -4898,6 +5071,76 @@ Configuration of Tolgee MCP server.
 
   How many images one user can upload through MCP image-upload URLs within one URL lifetime (`image-upload-url-expiration-ms`). Not applied when endpoint rate limits are disabled. (default: `20`)
 
+### Notifications \{#tolgee-_-notifications}
+
+Prefix: `tolgee.notifications`
+
+Configuration of work notifications.
+
+- ##### `away-time-in-ms` \{#tolgee-notifications-_-away-time-in-ms}
+
+  How long a person must be away from the web app before their open work notifications end. The next activity in the web app ends them. (default: `1800000`)
+
+- ##### `cleanup-enabled` \{#tolgee-notifications-_-cleanup-enabled}
+
+  Whether the daily cleanup of old notification data runs on this instance. (default: `true`)
+
+- ##### `cleanup-interval-in-ms` \{#tolgee-notifications-_-cleanup-interval-in-ms}
+
+  How often the cleanup of old notification data runs. (default: `86400000`)
+
+- ##### `failure-backoff-in-ms` \{#tolgee-notifications-_-failure-backoff-in-ms}
+
+  How long the sweeper waits before it starts a project's work again after a failed run. (default: `600000`)
+
+- ##### `flag-wait-limit-in-ms` \{#tolgee-notifications-_-flag-wait-limit-in-ms}
+
+  How long a change waits for a QA or AI review flag to clear when no job works on it. After this time it is notified anyway. The same time also ends a wait for any unfinished batch job on the change, counted from when the change was collected. (default: `14400000`)
+
+- ##### `max-wait-in-ms` \{#tolgee-notifications-_-max-wait-in-ms}
+
+  The longest time a change waits before it is processed, even when changes keep coming. (default: `60000`)
+
+- ##### `mention-emails-per-author-per-hour` \{#tolgee-notifications-_-mention-emails-per-author-per-hour}
+
+  How many mention and reply emails one comment author can cause in an hour. Over the limit, the people still get the notification in the app, but no email. 0 sends no email. (default: `50`)
+
+- ##### `mention-emails-per-recipient-per-hour` \{#tolgee-notifications-_-mention-emails-per-recipient-per-hour}
+
+  How many mention and reply emails one person can get in an hour. Over the limit, the person still gets the notification in the app, but no email. 0 sends no email. (default: `20`)
+
+- ##### `page-size` \{#tolgee-notifications-_-page-size}
+
+  How many pending changes one run reads at once. (default: `500`)
+
+- ##### `quiet-time-in-ms` \{#tolgee-notifications-_-quiet-time-in-ms}
+
+  How long a project must have no new changes before its changes are processed. (default: `30000`)
+
+- ##### `run-budget-in-ms` \{#tolgee-notifications-_-run-budget-in-ms}
+
+  How long one notification work run may take. (default: `10000`)
+
+- ##### `run-budget-single-slot-in-ms` \{#tolgee-notifications-_-run-budget-single-slot-in-ms}
+
+  How long one notification work run may take when tolgee.batch.concurrency is 1. (default: `2000`)
+
+- ##### `summary-check-interval-in-ms` \{#tolgee-notifications-_-summary-check-interval-in-ms}
+
+  How often the summary email check runs. (default: `60000`)
+
+- ##### `summary-enabled` \{#tolgee-notifications-_-summary-enabled}
+
+  Whether the check that starts summary emails runs on this instance. (default: `true`)
+
+- ##### `sweeper-enabled` \{#tolgee-notifications-_-sweeper-enabled}
+
+  Whether the sweeper that starts notification work runs on this instance. (default: `true`)
+
+- ##### `sweeper-interval-in-ms` \{#tolgee-notifications-_-sweeper-interval-in-ms}
+
+  How often the sweeper looks for projects with new changes. (default: `20000`)
+
 ### OAuth2 authorization server \{#tolgee-_-oauth2}
 
 Prefix: `tolgee.oauth2`
@@ -5511,6 +5754,22 @@ tolgee.machine-translation.google.default-enabled = true
 tolgee.machine-translation.google.default-primary = true
 tolgee.mcp.image-upload-url-expiration-ms = 300000
 tolgee.mcp.image-upload-url-max-uploads = 20
+tolgee.notifications.away-time-in-ms = 1800000
+tolgee.notifications.cleanup-enabled = true
+tolgee.notifications.cleanup-interval-in-ms = 86400000
+tolgee.notifications.failure-backoff-in-ms = 600000
+tolgee.notifications.flag-wait-limit-in-ms = 14400000
+tolgee.notifications.max-wait-in-ms = 60000
+tolgee.notifications.mention-emails-per-author-per-hour = 50
+tolgee.notifications.mention-emails-per-recipient-per-hour = 20
+tolgee.notifications.page-size = 500
+tolgee.notifications.quiet-time-in-ms = 30000
+tolgee.notifications.run-budget-in-ms = 10000
+tolgee.notifications.run-budget-single-slot-in-ms = 2000
+tolgee.notifications.summary-check-interval-in-ms = 60000
+tolgee.notifications.summary-enabled = true
+tolgee.notifications.sweeper-enabled = true
+tolgee.notifications.sweeper-interval-in-ms = 20000
 tolgee.oauth2.access-token-validity-minutes = 30
 tolgee.oauth2.authorization-code-validity-seconds = 300
 tolgee.oauth2.browser-extension-enabled = false
