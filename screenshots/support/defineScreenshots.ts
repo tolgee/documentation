@@ -17,7 +17,6 @@ export { HOST };
 
 const PINNED_DATE = new Date('2026-01-15T10:00:00Z');
 const OWNER = 'alice@whattopack.test';
-const docsData = generateTestDataObject('docs');
 
 export const demoProjectUrl = (data: TestDataStandardResponse, path: string) =>
   `${HOST}/projects/${getProjectByNameFromTestData(data, 'Demo project').id}/${path}`;
@@ -32,7 +31,11 @@ export type ScreenshotConfig = {
   prepare: (data: TestDataStandardResponse) => void;
 };
 
-export function defineScreenshots(configs: ScreenshotConfig[]) {
+export function defineScreenshots(
+  configs: ScreenshotConfig[],
+  { dataset = 'docs' } = {}
+) {
+  const docsData = generateTestDataObject(dataset);
   describe(Cypress.spec.relative, () => {
     let data: TestDataStandardResponse;
 

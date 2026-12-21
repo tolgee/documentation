@@ -3,59 +3,158 @@ id: notifications
 title: Notifications
 sidebar_label: Notifications
 image: /img/og-images/platform.png
+description: Tolgee notifications tell you about new keys, strings to check, suggestions, comments, mentions and tasks, in the app and by email.
 ---
 
 import { ScreenshotWrapper } from "../shared/_ScreenshotWrapper";
 
-Notifications keep you up to date with everything important that you should not miss.
+Notifications in Tolgee tell you about the work that waits for you in your projects. Tolgee shows
+them in the bell in the web app or sends them by email. You get notifications about new keys,
+strings to check, suggestions, comments, mentions, tasks and the security of your account. Tolgee
+does not notify you about the changes that you make.
 
-A notification is created when:
+:::info Feature availability
+On a self-hosted instance, Tolgee sends emails only if you
+[configure an SMTP server](/platform/self_hosting/configuration#tolgee-_-smtp). Work notifications,
+mentions and the summary email are available on self-hosted instances from version 3.267.0.
+:::
 
-* Your password is changed.
-* Multi-factor authentication is enabled or disabled for your account.
-* A task is assigned to you (if tasks are enabled).
-* A task you created is closed or completed (if tasks are enabled).
+## What Does Tolgee Notify You About?
 
-There are two types of notifications:
+Tolgee has these types of notifications.
 
-* In-app notifications
-* Email notifications
+- `New keys`: keys that another person added or restored, and translations that became empty.
+- `Strings to check`: translations that are outdated, have a QA issue, have a low AI score, or are
+  not reviewed.
+- `Suggestions to decide`: suggestions that you can accept or decline.
+- `Comments`: new comments on translations in the languages that you can translate or review.
+- `Mentions`: a person mentioned you in a comment, or replied in a thread where you wrote or were
+  mentioned.
+- `Tasks`: a person assigned a task to you, or a task that you created is finished or closed.
+- `Account security`: your password, your multi-factor authentication or your passkeys changed.
+  You cannot turn off these notifications.
 
-Notifications can be disabled in the settings.
-By default, all notifications are enabled.
+You get notifications about work only in the languages that you can translate or review. To get
+notifications for fewer languages in a project,
+[change the settings of that project](#changing-the-settings-of-one-project).
 
-## In-app Notifications
+You get notifications about work only in the
+[default branch](/platform/branching/overview#key-concepts) of a project. When a person
+[merges a branch](/platform/branching/merging_branches), you get notifications about the changes
+from that branch.
 
-<ScreenshotWrapper src="/img/docs/platform/notifications/notifications.webp"
-                   alt="Notifications bell"/>
+## In-App Notifications
 
-In-app notifications can be viewed by clicking the bell icon in the top right corner of the screen.
+The bell icon in the top right corner of Tolgee shows your in-app notifications. The number on the
+bell shows how many notifications you did not see.
 
-The number on the bell icon indicates the count of unseen notifications.
+Tolgee keeps one work notification for each project and type of work, for example `8 strings to
+check`. When more work comes, the number increases and the notification moves to the top of the
+list. The number does not decrease when a person does the work. Each mention and each reply has
+its own notification.
+
+This list has a mention and five work notifications from two projects. Each project has its own
+notification about new keys. The text under `8 strings to check` shows why each string needs a check.
 
 <ScreenshotWrapper src="/img/docs/platform/notifications/notifications_popup.webp"
-                   alt="Notifications pop-up"/>
+                   alt="Notification list with a mention by Bob Johnson, 8 strings to check, 12 new keys, 3 suggestions to decide and 2 new comments in the Demo project, and 5 new keys in My React project"/>
 
-Clicking a notification redirects you to the relevant page, such as the associated task.
+When you click a work notification, Tolgee opens the translations of the project. A filter shows
+only the keys that the notification refers to.
 
-In-app notifications can be disabled in the settings.
+Tolgee adds new work to the same notification until you click it, or until you come back to the
+Tolgee web app after 30 minutes or more. After that, Tolgee creates a new notification for new work.
+The old notification stays in the list.
 
-## Email Notifications
+## Summary Email
 
-If enabled, email notifications are sent to the user's registered email address.
+The summary email lists the work that waits for you in all your projects. Its subject is "Work
+waiting for you". Each line in the email opens that work in Tolgee. Tolgee sends this email only when
+there is new work.
 
-<ScreenshotWrapper src="/img/docs/platform/notifications/notifications_email.webp"
-                   alt="Notifications email"/>
+You can turn on the summary email in the `Work for you` section of your
+[notification settings](#changing-notification-settings).
 
-Email notifications can be disabled in the settings.
+You can get the summary email at one of these times. Tolgee uses the time zone from your
+user profile.
 
-## Notification Settings
+- `Every hour`
+- `3 times a day`: at 8:00, 12:00 and 16:00
+- `Every day`: at 8:00
+- `Every Monday`: at 8:00
+- `Never`
 
-Notifications can be enabled or disabled per type and channel.
+The email contains only the types of work that have the `Email` switch on in the `Work for you`
+section of the settings. Tolgee sends emails about mentions and tasks immediately. These
+emails are not part of the summary email.
 
-The settings page can be found in the account settings.
+## Default Notification Settings
 
-Security notifications are always enabled.
+A new account gets the summary email `Every Monday`. The email contains `New keys`,
+`Strings to check` and `Suggestions to decide`. All in-app notifications are on.
+
+:::caution Accounts created before Tolgee 3.267.0
+When Tolgee was updated to 3.267.0, it set the summary email one time for each account that
+existed:
+
+- If you did one of these actions in the 6 months before the update, your summary email is
+  `Every Monday`:
+  - If you translated or changed the state of translations, the email contains `Strings to check`.
+  - If you accepted or declined suggestions, the email contains `Suggestions to decide`.
+  - If you created or imported keys, the email contains `New keys`.
+- If you did none of these actions, your summary email is `Never`. You do not get
+  this email.
+
+To get a different summary email,
+[change your notification settings](#changing-notification-settings).
+:::
+
+## Changing Notification Settings
+
+Your notification settings apply to all your projects. Tolgee saves each change immediately.
+
+To change your notification settings
+
+1. Click the bell icon in the top right corner.
+2. Click the gear icon with the tooltip `Notification settings`. The `Notifications` page opens.
+3. For each type of notification, set the `In-App` switch and the `Email` switch.
+4. In the `Work for you` section, select how often Tolgee sends the summary email.
 
 <ScreenshotWrapper src="/img/docs/platform/notifications/notifications_settings.webp"
-                   alt="Notification settings"/>
+                   alt="Notifications settings page with In-App and Email switches, the summary email set to Every Monday at 8:00, and the Demo project and My React project in the Projects section"/>
+
+If you select `Never`, Tolgee turns off all the `Email` switches in the `Work for you` section. If
+you select a different time later, turn on the emails that you want again.
+
+To go back to the default settings, click `Reset to defaults`. Tolgee also removes your settings
+for each project. The button shows only if your settings are different from the
+[default settings](#default-notification-settings).
+
+## Changing the Settings of One Project
+
+Change the settings of each project to match exactly what you want to be notified of.
+
+To stop all notifications from a project, turn on the `Mute` switch next to the project in the
+`Projects` section of the `Notifications` page.
+
+To change the settings of one project
+
+1. On the `Notifications` page, find the project in the `Projects` section.
+2. Click the gear icon next to the project. The `Project notifications` dialog opens.
+3. Select the languages for which you want work notifications.
+4. Set the `In-App` switch and the `Email` switch for each type of notification.
+5. Click `Save`.
+
+The `Project notifications` dialog has a language list at the top and a switch for each type of
+notification.
+
+<ScreenshotWrapper src="/img/docs/platform/notifications/project_notifications_dialog.webp"
+                   alt="Project notifications dialog for the Demo project with the language list and the In-App and Email switches for each type of notification"/>
+
+A switch that is off on the `Notifications` page is disabled in the dialog, with the tooltip
+`Off in global settings`. There is one exception:
+a project can turn on an `Email` switch in the `Work for you` section. Use this to get the
+summary email for only one project. First, select how often Tolgee sends the summary email
+on the `Notifications` page.
+
+To use the settings from the `Notifications` page again, click `Reset to Global` in the dialog.
