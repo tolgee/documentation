@@ -13,12 +13,6 @@ them in the bell in the web app or sends them by email. You get notifications ab
 strings to check, suggestions, comments, mentions, tasks and the security of your account. Tolgee
 does not notify you about the changes that you make.
 
-:::info Feature availability
-On a self-hosted instance, Tolgee sends emails only if you
-[configure an SMTP server](/platform/self_hosting/configuration#tolgee-_-smtp). Work notifications,
-mentions and the summary email are available on self-hosted instances from version 3.267.0.
-:::
-
 ## What Does Tolgee Notify You About?
 
 Tolgee has these types of notifications.
@@ -71,6 +65,12 @@ The old notification stays in the list.
 The summary email lists the work that waits for you in all your projects. Its subject is "Work
 waiting for you". Each line in the email opens that work in Tolgee. Tolgee sends this email only when
 there is new work.
+
+:::info Feature availability
+On a self-hosted instance, Tolgee sends emails only if you
+[configure an SMTP server](/platform/self_hosting/configuration#tolgee-_-smtp). Work notifications,
+mentions and the summary email are available on self-hosted instances from version 3.267.0.
+:::
 
 You can turn on the summary email in the `Work for you` section of your
 [notification settings](#changing-notification-settings).
