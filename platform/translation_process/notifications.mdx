@@ -16,7 +16,7 @@ does not notify you about the changes that you make.
 :::info Feature availability
 On a self-hosted instance, Tolgee sends emails only if you
 [configure an SMTP server](/platform/self_hosting/configuration#tolgee-_-smtp). Work notifications,
-mentions and the `Work for you` email are available on self-hosted instances from version 3.267.0.
+mentions and the summary email are available on self-hosted instances from version 3.267.0.
 :::
 
 ## What Does Tolgee Notify You About?
@@ -66,12 +66,16 @@ Tolgee adds new work to the same notification until you click it, or until you c
 Tolgee web app after 30 minutes or more. After that, Tolgee creates a new notification for new work.
 The old notification stays in the list.
 
-## `Work for you` Email
+## Summary Email
 
-The `Work for you` email lists the work that waits for you in all your projects. Each line in the
-email opens that work in Tolgee. Tolgee sends this email only when there is new work.
+The summary email lists the work that waits for you in all your projects. Its subject is "Work
+waiting for you". Each line in the email opens that work in Tolgee. Tolgee sends this email only when
+there is new work.
 
-You can get the `Work for you` email at one of these times. Tolgee uses the time zone from your
+You can turn on the summary email in the `Work for you` section of your
+[notification settings](#changing-notification-settings).
+
+You can get the summary email at one of these times. Tolgee uses the time zone from your
 user profile.
 
 - `Every hour`
@@ -82,26 +86,26 @@ user profile.
 
 The email contains only the types of work that have the `Email` switch on in the `Work for you`
 section of the settings. Tolgee sends emails about mentions and tasks immediately. These
-emails are not part of the `Work for you` email.
+emails are not part of the summary email.
 
 ## Default Notification Settings
 
-A new account gets the `Work for you` email `Every Monday`. The email contains `New keys`,
+A new account gets the summary email `Every Monday`. The email contains `New keys`,
 `Strings to check` and `Suggestions to decide`. All in-app notifications are on.
 
 :::caution Accounts created before Tolgee 3.267.0
-When Tolgee was updated to 3.267.0, it set the `Work for you` email one time for each account that
+When Tolgee was updated to 3.267.0, it set the summary email one time for each account that
 existed:
 
-- If you did one of these actions in the 6 months before the update, your `Work for you` email is
+- If you did one of these actions in the 6 months before the update, your summary email is
   `Every Monday`:
   - If you translated or changed the state of translations, the email contains `Strings to check`.
   - If you accepted or declined suggestions, the email contains `Suggestions to decide`.
   - If you created or imported keys, the email contains `New keys`.
-- If you did none of these actions, your `Work for you` email is `Never`. You do not get
+- If you did none of these actions, your summary email is `Never`. You do not get
   this email.
 
-To get a different `Work for you` email,
+To get a different summary email,
 [change your notification settings](#changing-notification-settings).
 :::
 
@@ -114,10 +118,10 @@ To change your notification settings
 1. Click the bell icon in the top right corner.
 2. Click the gear icon with the tooltip `Notification settings`. The `Notifications` page opens.
 3. For each type of notification, set the `In-App` switch and the `Email` switch.
-4. In the `Work for you` section, select how often Tolgee sends the `Work for you` email.
+4. In the `Work for you` section, select how often Tolgee sends the summary email.
 
 <ScreenshotWrapper src="/img/docs/platform/notifications/notifications_settings.webp"
-                   alt="Notifications settings page with In-App and Email switches, the Work for you email set to Every Monday at 8:00, and the Demo project and My React project in the Projects section"/>
+                   alt="Notifications settings page with In-App and Email switches, the summary email set to Every Monday at 8:00, and the Demo project and My React project in the Projects section"/>
 
 If you select `Never`, Tolgee turns off all the `Email` switches in the `Work for you` section. If
 you select a different time later, turn on the emails that you want again.
@@ -150,7 +154,7 @@ notification.
 A switch that is off on the `Notifications` page is disabled in the dialog, with the tooltip
 `Off in global settings`. There is one exception:
 a project can turn on an `Email` switch in the `Work for you` section. Use this to get the
-`Work for you` email for only one project. First, select how often Tolgee sends the `Work for you`
-email on the `Notifications` page.
+summary email for only one project. First, select how often Tolgee sends the summary email
+on the `Notifications` page.
 
 To use the settings from the `Notifications` page again, click `Reset to Global` in the dialog.
