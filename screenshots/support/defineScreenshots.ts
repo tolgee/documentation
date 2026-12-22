@@ -57,7 +57,7 @@ export function defineScreenshots(
           cy.viewport(config.viewport.width, config.viewport.height);
         }
         cy.clock(PINNED_DATE, ['Date']);
-        hideTestClockWidget();
+        hideTestControls();
         logInOrOut(config.loginAs);
         config.prepare(data);
         config.highlight?.forEach(highlight);
@@ -75,10 +75,15 @@ function logInOrOut(loginAs: string | null | undefined) {
   login(loginAs ?? OWNER).then(dismissAnnouncements);
 }
 
-function hideTestClockWidget() {
+function hideTestControls() {
   cy.intercept({ url: '**', middleware: true }, (req) => {
     req.on('response', (res) => {
       delete res.headers['x-tolgee-test-clock'];
+    });
+  });
+  cy.intercept('GET', '**/v2/public/initial-data', (req) => {
+    req.on('response', (res) => {
+      res.body.serverConfiguration.internalControllerEnabled = false;
     });
   });
 }
