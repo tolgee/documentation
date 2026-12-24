@@ -33,7 +33,7 @@ You can also use plugins for loading namespaces check [Providing static data](./
 
 ## Active namespaces
 
-To download new namespaces dynamically you can change active namespaces with [`addActiveNs`](./api/core_package/tolgee.mdx#addactivens) method. Active namespaces are automatically fetched and also when you change the languge (when tolgee is running).
+To download new namespaces dynamically you can change active namespaces with [`addActiveNs`](./api/core_package/tolgee.mdx#addactivens) method. Active namespaces are automatically fetched and also when you change the language (when tolgee is running).
 
 ```ts
 tolgee.addActiveNs('newNamespace');
@@ -45,4 +45,4 @@ Removing active namespace:
 tolgee.removeActiveNs('newNamespace');
 ```
 
-Tolgee internally rembers how many times is each namespace used and removed, so it will only remove namespace if [`removeActiveNs`](./api/core_package/tolgee.mdx#removeactivens) was called the same time as [`addActiveNs`](./api/core_package/tolgee.mdx#addactivens).
+Tolgee internally remembers how many times is each namespace used and removed, so it will only remove namespace if [`removeActiveNs`](./api/core_package/tolgee.mdx#removeactivens) was called the same time as [`addActiveNs`](./api/core_package/tolgee.mdx#addactivens).

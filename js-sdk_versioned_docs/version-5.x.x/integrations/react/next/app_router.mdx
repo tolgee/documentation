@@ -112,7 +112,7 @@ export async function getStaticData(
 export function TolgeeBase() {
   return Tolgee()
     .use(FormatSimple())
-    // replace with .use(FormatIcu()) for rendering plurals, foramatted numbers, etc.
+    // replace with .use(FormatIcu()) for rendering plurals, formatted numbers, etc.
     .use(DevTools())
     .updateDefaults({
       apiKey,
@@ -121,7 +121,7 @@ export function TolgeeBase() {
 }
 ```
 
-### Client configutation
+### Client configuration
 
 The client configuration is very similar to the [Pages Router set up](./pages-router). It serves the purpose of translating client components and also enables the in-context functionality for server-rendered components.
 

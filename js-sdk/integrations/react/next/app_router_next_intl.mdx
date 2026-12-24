@@ -1,7 +1,7 @@
 ---
 id: app-router-next-intl
 sidebar_label: App router with next-intl
-title: Next.js with App Router & router-based localizaton
+title: Next.js with App Router & router-based localization
 description: "Get started with Tolgee's integration for Next.js. Learn how to add localization to your Next.js applications that uses next-intl package with router-based localization."
 image: /img/og-images/next.png
 ---
@@ -101,7 +101,7 @@ export function TolgeeBase() {
   return Tolgee()
     .use(FormatSimple())
     .use(DevTools())
-    // replace with .use(FormatIcu()) for rendering plurals, foramatted numbers, etc.
+    // replace with .use(FormatIcu()) for rendering plurals, formatted numbers, etc.
     .updateDefaults({
       apiKey,
       apiUrl,
@@ -114,7 +114,7 @@ export function TolgeeBase() {
 
 ```
 
-### Client configutation
+### Client configuration
 
 The client configuration is very similar to the [Pages Router set up](./pages-router). It serves the purpose of translating client components and also enables the in-context functionality for server-rendered components.
 
