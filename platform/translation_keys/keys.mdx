@@ -85,6 +85,26 @@ You can see the description in the editor directly under the key name.
 
 To modify the description, you can do so in the key editing dialog by clicking the key name or description.
 
+## Describing Where a Key Is Used
+
+`Used in` is a list of the components of your app that show the text of a key, each with a note on what the text is for there. The [Tolgee AI translator](/platform/translation_process/ai_translator) reads the list as context. An AI coding assistant connected through the [Tolgee MCP server](/platform/integrations/mcp_server/usage#how-do-i-create-keys-with-context) can fill it in when it creates the key. You can also edit it yourself.
+
+To edit the list
+
+1. On the project's Translations view, click the key name to open the `Edit key` dialog.
+2. Open the `Advanced` tab.
+3. Under `Used in`, click `Add component`.
+4. In `Component`, enter the name of the component, for example `CheckoutSummary`.
+5. In `What it is about`, say what the text is for in that component, for example `Order total box on the last checkout step`.
+6. Click `Save`.
+
+To remove a component, click the X icon at the end of its row. Its tooltip is `Remove component`.
+
+The AI translator gets the list when the `Where the key is used` option is on in the prompt. The option is on in the default prompt and in every new prompt. An older saved prompt does not include the list until you change it in the [AI Playground](/platform/translation_process/ai-playground)
+
+- In a prompt in Basic mode, turn the `Where the key is used` option on.
+- In a prompt in Advanced mode, insert the `keyUsageContext` fragment into the prompt text.
+
 ## Character Limit
 
 You can set a maximum character limit on a translation key to restrict how long translations can be.

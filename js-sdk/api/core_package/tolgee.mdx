@@ -300,6 +300,22 @@ tolgee.highlight(key?: string, ns?: FallbackNsTranslation): Highlighter
 
 Returns object with `unhighlight` method.
 
+### findPositions
+
+Returns where the elements showing a key are on the page, in CSS pixels relative to the viewport. Without arguments it returns every key on the page. Needs the `Observer plugin`, so it returns an empty list without it.
+
+```ts
+tolgee.findPositions(key?: string, ns?: NsFallback): KeyPosition[]
+```
+
+```ts
+type KeyPosition = {
+  keyName: string;
+  keyNamespace: string;
+  position: { x: number; y: number; width: number; height: number };
+};
+```
+
 ### wrap
 
 Wraps translation if there is `Observer plugin`.
