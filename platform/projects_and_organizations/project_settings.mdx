@@ -45,6 +45,19 @@ This option protects reviewed translations from being switched back to an unrevi
  - Reviewers can edit reviewed translations, but they are not reverted to an unreviewed state (it counts as the reviewer also made a review right away)
 
 To see a use case for this option [read more about suggestions](./suggestions.mdx#protecting-reviewed-translations).
+
+### When the source text changes
+
+This setting chooses what happens to existing translations when someone edits the source text. To change it, you need the `Manage` permission. Choose `Translate again` or `Keep, mark as outdated` for each kind of translation.
+
+By default, translations that a person edited or reviewed are kept and marked as outdated.
+
+If [AI review](/platform/translation_process/ai-review) is on for the project, the setting has one more row for machine translations that the AI marked as reviewed. By default, they are translated again. AI review skips outdated translations.
+
+A translation is translated again only when [automatic translation](/platform/projects_and_organizations/machine-translation-settings) is on for its language. Otherwise it is kept and marked as outdated.
+
+If the project uses [translation protection](#translation-protection), reviewed translations stay reviewed after a source change, so some of these options are locked.
+
 ### Tolgee ICU placeholders
 
 By default, Tolgee visualizes ICU placeholders in the translation editor and interprets the strings as ICU messages.
