@@ -167,6 +167,13 @@ const IMAGE_CONFIGS: OgImageConfig[] = [
     category: 'AI POWERED',
   },
   {
+    filename: 'ai-review',
+    title: 'AI Review',
+    subtitle: 'Let AI Score and Review Your Translations',
+    gradient: true,
+    category: 'AI POWERED',
+  },
+  {
     filename: 'figma-plugin',
     title: 'Figma Plugin',
     subtitle: 'Extract Strings from Figma Designs',
