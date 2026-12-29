@@ -58,6 +58,60 @@ Tolgee supports importing of the following fields:
 
 No other fields are supported.
 
+### Import FormatJS messages with their descriptions
+
+In a React app, `Open` could be a button label or the status of a ticket. The
+`simple` formatter in FormatJS drops the description that tells translators which one you mean.
+
+Use a custom formatter with the [npm CLI](https://formatjs.github.io/docs/tooling/cli/)
+(`@formatjs/cli`). The standalone Rust CLI only supports built-in formatters.
+Save this example as `tolgee.cjs` next to your `package.json`. It uses English as the
+source language and expects string descriptions. Change the language in the header
+and the output filename if your source language differs.
+
+```js title="tolgee.cjs"
+exports.format = (messages) => messages;
+
+exports.serialize = (messages) => {
+  const header = 'msgid ""\nmsgstr ""\n"Language: en\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"';
+  const entries = Object.entries(messages).map(([id, { defaultMessage, description }]) => {
+    if (!id.trim() || typeof defaultMessage !== 'string' ||
+        (description != null && typeof description !== 'string')) {
+      throw new Error('Expected an id, a string message and optional string description: ' + id);
+    }
+    return [
+      ...(description ? ['#. ' + description.replace(/[\r\n]+/g, ' ')] : []),
+      '#, icu-format',
+      'msgid ' + JSON.stringify(id),
+      'msgstr ' + JSON.stringify(defaultMessage),
+    ].join('\n');
+  });
+  return [header, ...entries].join('\n\n') + '\n';
+};
+```
+
+```sh
+npx formatjs extract 'src/**/*.{ts,tsx}' --format ./tolgee.cjs --out-file en.po
+```
+
+For a message with `id: 'ticket.open'`, `defaultMessage: 'Open'` and
+`description: 'Ticket status'`, the file contains this entry.
+
+```po
+#. Ticket status
+#, icu-format
+msgid "ticket.open"
+msgstr "Open"
+```
+
+Import `en.po` into Tolgee. The ID becomes the key, the default message becomes the
+English text and the extracted comment becomes the key description. The `icu-format`
+flag keeps FormatJS placeholders such as `{name}` in ICU format. Line breaks in a
+description become spaces.
+
+When [pushing with the Tolgee CLI](/tolgee-cli/push-pull-strings#pushing-strings),
+use `--override-key-descriptions` only if you want to replace existing descriptions.
+
 ## The message format and placeholder conversion
 import {
   GenericMessageAndPlaceholderConversion
