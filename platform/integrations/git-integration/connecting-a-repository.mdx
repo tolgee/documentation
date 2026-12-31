@@ -68,16 +68,38 @@ When you are not an owner of the GitHub organization, GitHub asks an owner to ap
 
 ## Creating a GitLab Access Token
 
-Tolgee reaches GitLab with an access token that you create in GitLab. A project access token is the best choice. It reaches only that project, and merge requests come from its bot user and not from a person. A group access token reaches every project of the group. A personal access token works too, but it reaches everything its owner can reach on that GitLab.
+Tolgee reaches GitLab with an access token that you create in GitLab. You can use one of the following types
 
-On GitLab.com, project and group access tokens need a paid GitLab plan. When you can only use a personal access token, create it for a separate GitLab user that is a member of only the projects Tolgee should reach.
+- A project access token reaches only that project, and merge requests come from its bot user and not from a person. This is the best choice.
+- A group access token reaches every project of the group.
+- A personal access token reaches everything its owner can reach on that GitLab.
 
-The token needs the following
+On GitLab.com, project and group access tokens need a paid GitLab plan. With a free plan, [create a personal access token](#creating-a-personal-access-token).
 
-- The `api` scope.
-- The `Developer` role, or a higher one. For a project or group access token, you select the role when you create it. A personal access token has no role of its own, so its owner needs the role in the GitLab project. To [commit to a protected branch](/platform/integrations/git-integration/git-troubleshooting#pushing-to-a-protected-branch), the role must be allowed to push to that branch.
+To [commit to a protected branch](/platform/integrations/git-integration/git-troubleshooting#pushing-to-a-protected-branch), the role of the token or of its owner must be allowed to push to that branch.
 
-To create the token, follow [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) or [Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/) in the GitLab documentation. For a personal access token, select `Legacy token`. Tolgee does not support fine-grained tokens.
+### Creating a Project or Group Access Token
+
+To create the token, follow [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) or [Group access tokens](https://docs.gitlab.com/user/group/settings/group_access_tokens/) in the GitLab documentation. Select the `Developer` role, or a higher one, and the `api` scope.
+
+### Creating a Personal Access Token
+
+A personal access token has no role of its own. Its owner needs the `Developer` role, or a higher one, in the GitLab project.
+
+:::tip
+To limit what Tolgee can reach, create the token for a separate GitLab user that is a member of only the projects Tolgee should reach.
+:::
+
+To create a personal access token
+
+1. In GitLab, click your avatar in the upper right corner and select `Edit profile`.
+2. In the left sidebar, select `Access`, then `Personal access tokens`.
+3. Click `Generate token` and select `Legacy token`. Tolgee does not support fine-grained tokens.
+4. Enter a name in `Token name` and choose the `Expiration date`.
+5. Select the `api` scope.
+6. Click `Generate token` and copy the token. You enter it in Tolgee when you connect the repository.
+
+For more details, see [Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/) in the GitLab documentation.
 
 ## Connecting a GitLab Repository
 
@@ -100,6 +122,10 @@ When GitLab already shows `Connected` in step 4, the project has a token and Tol
 
 After you select a repository, the `Connect repository` dialog shows the rest of the settings. The steps are the same for GitHub and GitLab.
 
+:::caution
+The first push replaces texts in the repository files that are different in Tolgee, without asking. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes`. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
+:::
+
 To finish connecting the repository
 
 1. Select the branch that gets the translations in `Git branch`. In a project that uses branching, the field is `Default branch`.
@@ -111,7 +137,7 @@ To finish connecting the repository
 
 <ScreenshotWrapper src="/img/docs/platform/git-integration/connect-repository.webp" alt="The Connect repository dialog with the branch, the push method and the translation files Tolgee found" />
 
-The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. With the `Commit` method, the first commit goes out about 15 minutes later. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes` in step 5. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
+The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. With the `Commit` method, the first commit goes out about 15 minutes later.
 
 :::note
 The Git branch cannot be changed after connecting. To push to another branch, disconnect the repository and connect it again.

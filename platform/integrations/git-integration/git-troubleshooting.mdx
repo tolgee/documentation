@@ -32,7 +32,7 @@ The most common reasons are the following
 
 ## Translation Files Edited in Git
 
-Tolgee does not replace what a person changed in the translation files in Git without asking. Before every push it compares the files on the Git branch with what it pushed last. When someone changed or deleted an entry that Tolgee pushes, nothing is pushed and the branch shows `Pushes paused` with the line `Someone changed the translation files in Git.`
+After the first push, Tolgee does not replace what a person changed in the translation files in Git without asking. Before every later push it compares the files on the Git branch with what it pushed last. When someone changed or deleted an entry that Tolgee pushes, nothing is pushed and the branch shows `Pushes paused` with the line `Someone changed the translation files in Git.`
 
 Keys that were only added in Git do not pause the branch. A push leaves them as they are. Commits that do not touch the translation files do not matter either.
 

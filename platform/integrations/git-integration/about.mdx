@@ -54,7 +54,7 @@ By default, a push writes the translations in the `Translated` and `Reviewed` st
 
 A push compares the translations in Tolgee with the file in the repository and changes only what differs. The following rules apply to a file that is already in the repository
 
-- A translation that differs gets the text from Tolgee. This also replaces a text that someone edited in the repository file.
+- A translation that differs gets the text from Tolgee. The first push replaces it without asking. When someone edits a pushed text in Git later, Tolgee pauses the pushes until you confirm. See [Translation Files Edited in Git](/platform/integrations/git-integration/git-troubleshooting#translation-files-edited-in-git).
 - A key that is new in Tolgee is added to the file.
 - A key that is only in the repository file stays there, also when it was deleted in Tolgee. Tolgee cannot tell such a key from one that a developer has just added to the code. The pull request lists the keys deleted in Tolgee, so you can remove them when the code no longer uses them.
 
