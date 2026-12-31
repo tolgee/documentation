@@ -1,0 +1,55 @@
+---
+id: pull-requests
+title: Pull Requests
+sidebar_label: Pull Requests
+description: See what the states of a Git Integration pull request mean in Tolgee, and when Tolgee merges a pull request by itself.
+image: /img/og-images/platform.png
+---
+
+import { ScreenshotWrapper } from '../../shared/_ScreenshotWrapper';
+
+With the pull request method, Git Integration opens a pull request with the changed translations on GitHub or GitLab. Tolgee shows the state of the pull request on the `Git` tab of the project. The state tells you whether the next push updates the pull request or waits for your decision. With auto-merge, Tolgee also merges the pull request.
+
+:::info Feature availability
+
+Git Integration is available in advanced plans. [Upgrade your plan](https://tolgee.io/pricing) to use this feature.
+
+If you use the self-hosted version, you need to [set up the license](/platform/self_hosting/licensing) and [set up the Git Integration](/platform/self_hosting/setting-up-git-integration) on your instance.
+
+:::
+
+## Pull Request States
+
+Tolgee checks the pull request of each branch about every five minutes and shows its state on the branch. Some states stop automatic pushes until you decide.
+
+The states mean the following
+
+- `PR open`, with the number of changes the pull request holds. The next push updates the pull request.
+- `PR approved`. Someone approved the pull request. Tolgee does not update it by itself, because a new commit can dismiss the approval and runs the checks of the repository again. Click `Update PR` and confirm to push anyway.
+- `Pushes paused`. Someone added a commit to the branch of the pull request. Tolgee does not update it by itself, because a push replaces that commit. Tolgee also adds a comment to the pull request, so the person who committed learns why the pushes stopped. When the pushes resume, Tolgee changes the same comment. Click `Resume pushes` and confirm to replace the commits of other people with the current translations.
+- `PR closed without merging`. Tolgee opens a new pull request when translations change again.
+- `Up to date`. The pull request was merged, or nothing waits to be pushed. The next change opens a new pull request.
+
+On GitLab the states say `MR` in place of `PR`.
+
+<ScreenshotWrapper src="/img/docs/platform/git-integration/paused.webp" alt="A repository whose pushes are paused, with the Resume pushes button" />
+
+## Merging Pull Requests Automatically
+
+With `Pull request with auto-merge`, Tolgee merges the pull request when it has no conflict, all its checks passed and the approvals the repository requires are given. Tolgee looks at the pull request about every five minutes and whenever someone opens the `Git` tab, so the merge can come a few minutes after the checks pass. It never merges in the first two minutes after a push, so that the checks have time to start. The repository needs no setting for it.
+
+Until then the pull request stays open, and the line under the branch says what it waits for
+
+| Line under the branch | Meaning |
+|-----------------------|---------|
+| `merges once checks and approvals pass` | Checks still run, or nothing has been looked at yet. |
+| `not merged: checks failed` | A check failed. This also holds for a check the repository does not require. |
+| `waits for an approval` | The repository requires an approval that is not given yet. |
+| `not merged: conflict with` and the Git branch | Click `Update PR` to rebuild the pull request on top of the Git branch. The next push also rebuilds it. |
+| `not merged: behind` and the Git branch | The repository requires an up-to-date branch. Click `Update PR` to bring the pull request up to date. |
+| `not merged: its branch has other changes` | Someone updated the branch of the pull request and it now holds changes that Tolgee did not push. Click `Update PR` and confirm to rebuild the pull request from the current translations. |
+| `not merged: blocked on GitHub` or `not merged: blocked on GitLab` | Another rule of the repository blocks the merge, or the provider refused it. Open the pull request to see why. |
+
+:::info
+Tolgee never merges a pull request that someone else committed to. Such a pull request shows [`Pushes paused`](#pull-request-states).
+:::

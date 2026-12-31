@@ -162,7 +162,9 @@ module.exports = {
           items: [
             'integrations/git-integration/about',
             'integrations/git-integration/connecting-a-repository',
-            'integrations/git-integration/pushing-translations-to-git',
+            'integrations/git-integration/pushing-translations',
+            'integrations/git-integration/pull-requests',
+            'integrations/git-integration/git-troubleshooting',
           ],
         },
 

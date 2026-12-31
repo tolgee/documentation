@@ -1,7 +1,7 @@
 ---
 id: connecting-a-repository
-title: Connecting a Git Repository
-sidebar_label: Connecting a Git Repository
+title: Connecting a Repository
+sidebar_label: Connecting a Repository
 description: Connect a GitHub or GitLab repository to a Tolgee project, so that Tolgee pushes its translations to the translation files in the repository.
 image: /img/og-images/platform.png
 ---
@@ -75,7 +75,7 @@ On GitLab.com, project and group access tokens need a paid GitLab plan. When you
 The token needs the following
 
 - The `api` scope.
-- The `Developer` role, or a higher one. For a project or group access token, you select the role when you create it. A personal access token has no role of its own, so its owner needs the role in the GitLab project. To [commit to a protected branch](/platform/integrations/git-integration/pushing-translations-to-git#pushing-to-a-protected-branch), the role must be allowed to push to that branch.
+- The `Developer` role, or a higher one. For a project or group access token, you select the role when you create it. A personal access token has no role of its own, so its owner needs the role in the GitLab project. To [commit to a protected branch](/platform/integrations/git-integration/git-troubleshooting#pushing-to-a-protected-branch), the role must be allowed to push to that branch.
 
 To create the token, follow [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) or [Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/) in the GitLab documentation. For a personal access token, select `Legacy token`. Tolgee does not support fine-grained tokens.
 
@@ -105,13 +105,13 @@ To finish connecting the repository
 1. Select the branch that gets the translations in `Git branch`. In a project that uses branching, the field is `Default branch`.
 2. Under `Translation files`, choose where the files are. When Tolgee found translation files in the repository, select the place in `Location`. When your files are somewhere else, select `Enter a different path` there.
 3. When the repository has no translation files yet, or you selected `Enter a different path`, enter the file of one language in `Path`, for example `i18n/en.json`, or a folder for new files. Then select the `Format`. The line under the `Path` field tells how many files Tolgee found and how many the first push creates.
-4. Choose the [push method](/platform/integrations/git-integration/pushing-translations-to-git#choosing-the-push-method) in `Push method`.
-5. Choose [when changes are pushed](/platform/integrations/git-integration/pushing-translations-to-git#choosing-when-changes-are-pushed) in `Push changes`.
+4. Choose the [push method](/platform/integrations/git-integration/pushing-translations#choosing-the-push-method) in `Push method`.
+5. Choose [when changes are pushed](/platform/integrations/git-integration/pushing-translations#choosing-when-changes-are-pushed) in `Push changes`.
 6. Click `Connect`.
 
 <ScreenshotWrapper src="/img/docs/platform/git-integration/connect-repository.webp" alt="The Connect repository dialog with the branch, the push method and the translation files Tolgee found" />
 
-The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. With the `Commit` method, the first commit goes out about 15 minutes later. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes` in step 5. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations-to-git#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
+The repository now shows on the `Git` tab with its branch. With the `Pull request` method and an automatic rhythm, the first pull request opens within a minute. With the `Commit` method, the first commit goes out about 15 minutes later. To look at the changes before anything reaches the repository, select `Only manually` in `Push changes` in step 5. Then [preview the first push and start it by hand](/platform/integrations/git-integration/pushing-translations#previewing-and-pushing-by-hand). You can choose an automatic rhythm after that first push.
 
 :::note
 The Git branch cannot be changed after connecting. To push to another branch, disconnect the repository and connect it again.
@@ -119,7 +119,7 @@ The Git branch cannot be changed after connecting. To push to another branch, di
 
 ## Reconnecting a GitHub Repository
 
-Tolgee loses access to a GitHub repository when the GitHub App is uninstalled or the repository is taken out of the app's selection. Pushes then stop, and everyone who can manage Git in the project [gets a notification](/platform/integrations/git-integration/pushing-translations-to-git#why-did-the-pushes-stop). The branch of the repository shows `Push failed` and the `Reconnect` button.
+Tolgee loses access to a GitHub repository when the GitHub App is uninstalled or the repository is taken out of the app's selection. Pushes then stop, and everyone who can manage Git in the project [gets a notification](/platform/integrations/git-integration/git-troubleshooting#why-did-the-pushes-stop). The branch of the repository shows `Push failed` and the `Reconnect` button.
 
 When the app was uninstalled, a person who can push to the repository on GitHub has to give the access back from Tolgee. Installing the app again directly on GitHub does not bring the connection back. When the repository was only taken out of the app's selection, you can also add it back directly on GitHub, and Tolgee pushes again at its next try.
 
@@ -133,7 +133,7 @@ With an automatic rhythm, Tolgee then tries the failing branches again right awa
 
 ## Changing a GitLab Access Token
 
-A GitLab access token expires, and it can be revoked. Pushes then stop, and everyone who can manage Git in the project [gets a notification](/platform/integrations/git-integration/pushing-translations-to-git#why-did-the-pushes-stop). The branch of the repository shows `Push failed` and the `Change token` button. The `Edit repository` dialog shows the expiry date of the token under the `Repository` field, so you can replace the token in time. The new token replaces the old one for every repository connected with it.
+A GitLab access token expires, and it can be revoked. Pushes then stop, and everyone who can manage Git in the project [gets a notification](/platform/integrations/git-integration/git-troubleshooting#why-did-the-pushes-stop). The branch of the repository shows `Push failed` and the `Change token` button. The `Edit repository` dialog shows the expiry date of the token under the `Repository` field, so you can replace the token in time. The new token replaces the old one for every repository connected with it.
 
 To change the token
 
