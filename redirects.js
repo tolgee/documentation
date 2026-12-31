@@ -494,6 +494,11 @@ module.exports.redirects = {
       to: '/platform/translation_process/using_translation_memory',
     },
     {
+      // "Learn more" links in released Tolgee versions use the old address.
+      from: '/platform/translation_process/ai_review',
+      to: '/platform/translation_process/ai-review',
+    },
+    {
       from: '/platform/api-keys-and-pat-tokens',
       to: '/platform/account_settings/api_keys_and_pat_tokens',
     },

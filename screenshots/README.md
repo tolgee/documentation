@@ -79,7 +79,9 @@ and keep it about the packing list app: no new company, product or person names.
 users and the existing keys before adding more, and prefer names the product itself would suggest
 (`Prompt for German`, not `My prompt 1`).
 
-Every spec uses the same `docs` dataset; there is no way to add page-specific data yet. When a page
-needs it, add a controller at `internal/e2e-data/docs-<name>` that extends `DocsE2eDataController`
-(so it keeps the forced features and the slug cleanup) with `DocsTestData` plus the additions as
-`testData`, and give `defineScreenshots` a parameter for the dataset name it generates.
+Specs use the `docs` dataset by default. When a page needs data that would change other
+screenshots (for example, notifications change the bell count on every page), add a controller at
+`internal/e2e-data/docs-<name>` that extends `DocsE2eDataController` (so it keeps the forced
+features and the slug cleanup) with `DocsTestData` plus the additions as `testData`, and pass
+`{ dataset: 'docs-<name>' }` to `defineScreenshots`. `DocsNotificationsE2eDataController` is an
+example.

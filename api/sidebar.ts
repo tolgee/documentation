@@ -313,7 +313,7 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "get-notifications",
-          label: "Gets notifications of the currently logged in user, newest is first.",
+          label: "Gets notifications of the currently logged in user, the last changed is first.",
           className: "api-method get",
         },
         {
@@ -330,8 +330,56 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "reset-notification-settings",
+          label: "Reset notification settings",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "get-project-settings",
+          label: "Get project notification settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "put-project-settings",
+          label: "Save project notification settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-project-settings",
+          label: "Reset project notification settings",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "put-summary-frequency",
+          label: "Set the summary email frequency",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "get-notification",
+          label: "Gets one notification of the currently logged in user",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "mark-notifications-as-seen",
           label: "Marks notifications of the currently logged in user with given IDs as seen.",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "activity-ping",
+          label: "Records activity in the web app. After a time away, it ends the user's open work notifications.",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "close-notification",
+          label: "Ends a work notification of the currently logged in user. The next work starts a new one.",
           className: "api-method put",
         },
       ],
@@ -1182,6 +1230,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "cancel-email-change",
+          label: "Cancel email change",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
           id: "get-super-token",
           label: "Get super JWT",
           className: "api-method post",
@@ -1320,7 +1374,7 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
-          id: "get-all-16",
+          id: "get-all-18",
           label: "Get tags",
           className: "api-method get",
         },
@@ -1386,6 +1440,12 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
+          id: "get-mentionable-users",
+          label: "Get people who can be mentioned",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "create-3",
           label: "Create translation comment",
           className: "api-method post",
@@ -1449,36 +1509,6 @@ const sidebar: SidebarsConfig = {
           id: "set-project-public",
           label: "Set project publishing state",
           className: "api-method put",
-        },
-      ],
-    },
-    {
-      type: "category",
-      label: "Export",
-      link: {
-        type: "doc",
-        id: "tag_export",
-      },
-      collapsible: false,
-      collapsed: false,
-      items: [
-        {
-          type: "doc",
-          id: "do-export-json-zip",
-          label: "Export to ZIP of jsons",
-          className: "menu__list-item--deprecated api-method get",
-        },
-        {
-          type: "doc",
-          id: "export-data",
-          label: "Export data",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "export-post",
-          label: "Export data (post)",
-          className: "api-method post",
         },
       ],
     },
@@ -1586,6 +1616,54 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
+      label: "Llm providers",
+      link: {
+        type: "doc",
+        id: "tag_llm-providers",
+      },
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-all-12",
+          label: "Get all organization-specific providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "create-provider",
+          label: "Create organization-specific provider",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "get-available-providers",
+          label: "Get all available llm providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "get-server-providers",
+          label: "Get all server-configured providers",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "update-provider",
+          label: "Update organization-specific provider",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "delete-provider",
+          label: "Delete organization-specific provider",
+          className: "api-method delete",
+        },
+      ],
+    },
+    {
+      type: "category",
       label: "Ai prompt controller",
       link: {
         type: "doc",
@@ -1646,49 +1724,31 @@ const sidebar: SidebarsConfig = {
     },
     {
       type: "category",
-      label: "Llm providers",
+      label: "Export",
       link: {
         type: "doc",
-        id: "tag_llm-providers",
+        id: "tag_export",
       },
       collapsible: false,
       collapsed: false,
       items: [
         {
           type: "doc",
-          id: "get-all-12",
-          label: "Get all organization-specific providers",
+          id: "do-export-json-zip",
+          label: "Export to ZIP of jsons",
+          className: "menu__list-item--deprecated api-method get",
+        },
+        {
+          type: "doc",
+          id: "export-data",
+          label: "Export data",
           className: "api-method get",
         },
         {
           type: "doc",
-          id: "create-provider",
-          label: "Create organization-specific provider",
+          id: "export-post",
+          label: "Export data (post)",
           className: "api-method post",
-        },
-        {
-          type: "doc",
-          id: "get-available-providers",
-          label: "Get all available llm providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "get-server-providers",
-          label: "Get all server-configured providers",
-          className: "api-method get",
-        },
-        {
-          type: "doc",
-          id: "update-provider",
-          label: "Update organization-specific provider",
-          className: "api-method put",
-        },
-        {
-          type: "doc",
-          id: "delete-provider",
-          label: "Delete organization-specific provider",
-          className: "api-method delete",
         },
       ],
     },
@@ -2182,6 +2242,18 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "get-assigned-projects-1",
           label: "Get all projects assigned to glossary",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "get-glossary-activity",
+          label: "Get glossary activity",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "get-glossary-activity-modified-entities",
+          label: "Get the entities modified in a glossary activity revision",
           className: "api-method get",
         },
         {
@@ -3388,6 +3460,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "set-time-zone",
+          label: "Set user's time zone",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
           id: "get-storage-field",
           label: "Get specific field from user's storage",
           className: "api-method get",
@@ -3411,6 +3489,26 @@ const sidebar: SidebarsConfig = {
           id: "get-tasks-2",
           label: "Get user tasks",
           className: "api-method get",
+        },
+      ],
+    },
+    {
+      type: "category",
+      label: "Connected apps",
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-all-17",
+          label: "Get apps connected to the current user's account",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "revoke-1",
+          label: "Disconnect an app",
+          className: "api-method delete",
         },
       ],
     },
@@ -3492,6 +3590,38 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "delete-passkey",
           label: "Delete passkey",
+          className: "api-method delete",
+        },
+      ],
+    },
+    {
+      type: "category",
+      label: "User sessions",
+      collapsible: false,
+      collapsed: false,
+      items: [
+        {
+          type: "doc",
+          id: "get-all-16",
+          label: "Get active sessions of the current user",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "revoke-current",
+          label: "Revoke the session of the current token",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "revoke-other-sessions-and-disconnect-apps",
+          label: "Revoke all sessions except the current one and disconnect all apps",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
+          id: "revoke",
+          label: "Revoke a session",
           className: "api-method delete",
         },
       ],

@@ -6,6 +6,7 @@ import io.tolgee.development.testDataBuilder.builders.ProjectBuilder
 import io.tolgee.development.testDataBuilder.builders.TestDataBuilder
 import io.tolgee.development.testDataBuilder.builders.UserAccountBuilder
 import io.tolgee.formats.ExportFormat
+import io.tolgee.model.aiReview.AiReviewIssue
 import io.tolgee.model.enums.OrganizationRoleType
 import io.tolgee.model.enums.ProjectPermissionType
 import io.tolgee.model.enums.SuggestionsMode
@@ -14,6 +15,8 @@ import io.tolgee.model.enums.TranslationSuggestionState
 import io.tolgee.model.enums.TranslationSuggestionState.ACCEPTED
 import io.tolgee.model.enums.TranslationSuggestionState.ACTIVE
 import io.tolgee.model.enums.TranslationSuggestionState.DECLINED
+import io.tolgee.model.enums.aiReview.AiReviewRuleMode
+import io.tolgee.model.enums.aiReview.AiReviewStatus
 import io.tolgee.model.gitIntegration.GitPullRequestState
 import io.tolgee.model.gitIntegration.GitPushSchedule
 import java.time.Instant
@@ -82,6 +85,7 @@ class DocsTestData {
           "Help us bring it to your language. Source code: [whattopack.example](https://whattopack.example)"
         communityInContext = true
         communityAppUrl = "https://whattopack.example"
+        useAiReview = true
       }
 
     demo.build {
@@ -132,6 +136,7 @@ class DocsTestData {
       }
 
       addCommunitySuggestions()
+      addAiReviewData()
 
       PROMPTS.forEach { (promptName, promptTemplate) ->
         addPrompt {
@@ -217,6 +222,36 @@ class DocsTestData {
     }
   }
 
+  private fun ProjectBuilder.addAiReviewData() {
+    addAiReviewRule { name = "Default rule" }
+    val uiTexts =
+      addAiReviewRule {
+        name = "UI texts"
+        mode = AiReviewRuleMode.ACTIVE
+        threshold = 90
+        tagIn = mutableListOf("web")
+      }.self
+
+    val reviewed =
+      data.translations.single {
+        it.self.key.name == "send-via-email" && it.self.language.tag == "de"
+      }
+    reviewed.self.state = TranslationState.TRANSLATED
+    reviewed.addAiReview {
+      status = AiReviewStatus.BELOW_THRESHOLD
+      score = 65
+      rule = uiTexts
+      ruleMode = AiReviewRuleMode.ACTIVE
+      threshold = 90
+      reviewedAt = AI_REVIEWED_AT
+      issues =
+        mutableListOf(
+          AiReviewIssue("major", "spelling", "The German word is written with a hyphen: \"E-Mail\".", 25),
+          AiReviewIssue("minor", "style", "\"Senden\" is more common on buttons than \"abschicken\".", 10),
+        )
+    }
+  }
+
   private class CommunitySuggestion(
     val author: String,
     val languageTag: String,
@@ -250,6 +285,9 @@ class DocsTestData {
     /** The web app and the mobile app are connected. The website is offered when another repository is connected. */
     val GIT_REPOSITORIES = listOf("what-to-pack/web-app", "what-to-pack/mobile-app", "what-to-pack/website")
     private val GIT_REPOSITORY_IDS = listOf(4201L, 4202L, 4203L)
+
+    // A few minutes before PINNED_DATE in support/defineScreenshots.ts
+    private val AI_REVIEWED_AT = Date.from(Instant.parse("2026-01-15T09:54:00Z"))
 
     private val COMMUNITY_SUGGESTIONS =
       listOf(
