@@ -256,8 +256,8 @@ Configuration of Tolgee's authentication.
 
 - ##### `secured-image-retrieval` \{#tolgee-authentication-_-secured-image-retrieval}
 
-  Whether image assets should be protected by Tolgee. When enabled, all images are served with an access token valid for
-  a set period of time to prevent unauthorized access to images. (default: `false`)
+  Whether screenshots and uploaded images should be protected by Tolgee. When enabled, they are served with an access token valid for
+  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL.
 
 - ##### `secured-image-timestamp-max-age` \{#tolgee-authentication-_-secured-image-timestamp-max-age}
 
@@ -1705,7 +1705,7 @@ tolgee:
     native-enabled: true
     needs-email-verification: false
     registrations-allowed: false
-    secured-image-retrieval: false
+    secured-image-retrieval:
     secured-image-timestamp-max-age: 7200000
     user-can-create-organizations: true
     admin-access:
@@ -2236,8 +2236,8 @@ Configuration of Tolgee's authentication.
 
 - ##### `SECURED_IMAGE_RETRIEVAL` \{#tolgee-authentication-_-secured-image-retrieval}
 
-  Whether image assets should be protected by Tolgee. When enabled, all images are served with an access token valid for
-  a set period of time to prevent unauthorized access to images. (default: `false`)
+  Whether screenshots and uploaded images should be protected by Tolgee. When enabled, they are served with an access token valid for
+  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL.
 
 - ##### `SECURED_IMAGE_TIMESTAMP_MAX_AGE` \{#tolgee-authentication-_-secured-image-timestamp-max-age}
 
@@ -3677,7 +3677,7 @@ TOLGEE_AUTHENTICATION_JWT_SUPER_EXPIRATION=28800000
 TOLGEE_AUTHENTICATION_NATIVE_ENABLED=true
 TOLGEE_AUTHENTICATION_NEEDS_EMAIL_VERIFICATION=false
 TOLGEE_AUTHENTICATION_REGISTRATIONS_ALLOWED=false
-TOLGEE_AUTHENTICATION_SECURED_IMAGE_RETRIEVAL=false
+TOLGEE_AUTHENTICATION_SECURED_IMAGE_RETRIEVAL=
 TOLGEE_AUTHENTICATION_SECURED_IMAGE_TIMESTAMP_MAX_AGE=7200000
 TOLGEE_AUTHENTICATION_USER_CAN_CREATE_ORGANIZATIONS=true
 TOLGEE_AUTHENTICATION_ADMIN_ACCESS_ALLOWED_IPS=[]
@@ -4163,8 +4163,8 @@ Configuration of Tolgee's authentication.
 
 - ##### `secured-image-retrieval` \{#tolgee-authentication-_-secured-image-retrieval}
 
-  Whether image assets should be protected by Tolgee. When enabled, all images are served with an access token valid for
-  a set period of time to prevent unauthorized access to images. (default: `false`)
+  Whether screenshots and uploaded images should be protected by Tolgee. When enabled, they are served with an access token valid for
+  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL.
 
 - ##### `secured-image-timestamp-max-age` \{#tolgee-authentication-_-secured-image-timestamp-max-age}
 
@@ -5604,7 +5604,7 @@ tolgee.authentication.jwt-super-expiration = 28800000
 tolgee.authentication.native-enabled = true
 tolgee.authentication.needs-email-verification = false
 tolgee.authentication.registrations-allowed = false
-tolgee.authentication.secured-image-retrieval = false
+tolgee.authentication.secured-image-retrieval =
 tolgee.authentication.secured-image-timestamp-max-age = 7200000
 tolgee.authentication.user-can-create-organizations = true
 tolgee.authentication.admin-access.allowed-ips = []
