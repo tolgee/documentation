@@ -576,7 +576,9 @@ data it needs faster. Cache is also used to track certain states, such as rate l
 
 - ##### `default-ttl` \{#tolgee-cache-_-default-ttl}
 
-  TTL of cache data, in milliseconds. (default: `7200000` ≈ 2 hours)
+  TTL of cache data, in milliseconds.
+  Rate limit counters are kept in the cache, so a value below 15 minutes weakens the per-endpoint
+  rate limits, whose longest window is 15 minutes. (default: `7200000` ≈ 2 hours)
 
 - ##### `enabled` \{#tolgee-cache-_-enabled}
 
@@ -1401,7 +1403,8 @@ Per-endpoint and auth-related rate limits are fixed and cannot be configured.
   Control whether per-endpoint limits on authentication-related endpoints are enabled or not.
   :::warning
   It is **strongly** recommended to keep these limits enabled. They act as a protection layer against
-  brute-force attacks on the login (and register) prompt.
+  brute-force attacks on the login and sign-up prompts and on the endpoints that check or change
+  the credentials of a signed-in user (password, two-factor authentication, passkeys).
   :::
   
    (default: `true`)
@@ -2556,7 +2559,9 @@ data it needs faster. Cache is also used to track certain states, such as rate l
 
 - ##### `DEFAULT_TTL` \{#tolgee-cache-_-default-ttl}
 
-  TTL of cache data, in milliseconds. (default: `7200000` ≈ 2 hours)
+  TTL of cache data, in milliseconds.
+  Rate limit counters are kept in the cache, so a value below 15 minutes weakens the per-endpoint
+  rate limits, whose longest window is 15 minutes. (default: `7200000` ≈ 2 hours)
 
 - ##### `ENABLED` \{#tolgee-cache-_-enabled}
 
@@ -3381,7 +3386,8 @@ Per-endpoint and auth-related rate limits are fixed and cannot be configured.
   Control whether per-endpoint limits on authentication-related endpoints are enabled or not.
   :::warning
   It is **strongly** recommended to keep these limits enabled. They act as a protection layer against
-  brute-force attacks on the login (and register) prompt.
+  brute-force attacks on the login and sign-up prompts and on the endpoints that check or change
+  the credentials of a signed-in user (password, two-factor authentication, passkeys).
   :::
   
    (default: `true`)
@@ -4483,7 +4489,9 @@ data it needs faster. Cache is also used to track certain states, such as rate l
 
 - ##### `default-ttl` \{#tolgee-cache-_-default-ttl}
 
-  TTL of cache data, in milliseconds. (default: `7200000` ≈ 2 hours)
+  TTL of cache data, in milliseconds.
+  Rate limit counters are kept in the cache, so a value below 15 minutes weakens the per-endpoint
+  rate limits, whose longest window is 15 minutes. (default: `7200000` ≈ 2 hours)
 
 - ##### `enabled` \{#tolgee-cache-_-enabled}
 
@@ -5308,7 +5316,8 @@ Per-endpoint and auth-related rate limits are fixed and cannot be configured.
   Control whether per-endpoint limits on authentication-related endpoints are enabled or not.
   :::warning
   It is **strongly** recommended to keep these limits enabled. They act as a protection layer against
-  brute-force attacks on the login (and register) prompt.
+  brute-force attacks on the login and sign-up prompts and on the endpoints that check or change
+  the credentials of a signed-in user (password, two-factor authentication, passkeys).
   :::
   
    (default: `true`)
