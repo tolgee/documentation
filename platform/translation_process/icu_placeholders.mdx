@@ -31,7 +31,7 @@ provide convenient translation experience also for right-to-left languages.
 ## Order and positioning
 Usually, you can pass arguments into ICU message format as an array or named object/map. Sometimes, you need to swap the
 order of the arguments as rendered in the result. That's why the ICU parameters are named by the zero-based index. e.g. `{0}`.
-A similar concept exists also in "sprinf-like" formats like
+A similar concept exists also in "sprintf-like" formats like
 [PHP's `sprintf`](https://www.php.net/manual/en/function.sprintf.php) or
 [`Java Formatter class`](https://docs.oracle.com/javase/8/docs/api/java/util/Formatter.html).
 
@@ -84,7 +84,7 @@ to be escaped. e.g. `Once you '{ start escaping { this is } all esaped`. Also, t
 you to escape the apostrophe character itself. e.g. `It's fine to not escape the ' apostrophe character.`
 
 However, once you're in the escaping sequence, you have to escape the apostrophe character to get it into the
-formatted message. e.g., `Now '{ we are escaping. It''s beatiful. { } And we are still escaping.`.
+formatted message. e.g., `Now '{ we are escaping. It''s beautiful. { } And we are still escaping.`.
 
 You can read the full documentation about the escaping in the ICU message syntax
 [here](https://unicode-org.github.io/icu/userguide/format_parse/messages/#quotingescaping)
