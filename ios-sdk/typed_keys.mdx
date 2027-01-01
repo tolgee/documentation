@@ -1,0 +1,207 @@
+---
+id: typed_keys
+title: Typed keys
+description: Generate a typed Swift member for every key in your String Catalogs, so a typo in a key or a wrong argument fails the build.
+image: /img/og-images/ios-sdk.png
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+The SDK ships with `TolgeeKeysPlugin`, a build tool plugin that reads the String Catalogs (`.xcstrings`) of your target and generates a static `TolgeeKey` member for every key. You then refer to your translations with these members instead of strings:
+
+```swift
+TolgeeText(.welcomeTitle)
+TolgeeText(.welcomeUser("John"))
+
+let itemCount = Tolgee.shared.translate(.itemsCount(5))
+```
+
+A typo in a key name, a missing argument or an argument of a wrong type fails the build instead of showing a raw key to your users. Xcode also autocompletes the keys and shows the comment from the catalog as their documentation.
+
+Typed keys behave exactly like string keys, including plurals and Over-the-Air updates. String keys keep working next to them, so you can adopt typed keys gradually.
+
+:::info
+
+Typed keys are available since version `1.2.0` of the SDK and need your translations to be stored in String Catalogs (`.xcstrings`).
+
+:::
+
+## Adding the plugin
+
+The plugin is a part of the same Swift package as the SDK, there is nothing extra to install.
+
+<Tabs>
+<TabItem value="xcode" label="Xcode project">
+
+1. Select your target and open the `Build Phases` tab
+2. Expand `Run Build Tool Plug-ins` and click `+`
+3. Select `TolgeeKeysPlugin`
+
+On the first build Xcode asks you to trust and enable the plugin.
+
+</TabItem>
+<TabItem value="spm" label="Swift package">
+
+Add the plugin to the target in your `Package.swift`:
+
+```swift
+.target(
+    name: "MyFeature",
+    dependencies: [.product(name: "Tolgee", package: "tolgee-mobile-swift-sdk")],
+    plugins: [.plugin(name: "TolgeeKeysPlugin", package: "tolgee-mobile-swift-sdk")]
+)
+```
+
+</TabItem>
+</Tabs>
+
+The keys are generated on every build when a String Catalog changes. The generated code lives in the build folder, so there is nothing to commit to your repository.
+
+Generated members are visible only inside the target they were generated for. If your String Catalogs are spread across several targets, add the plugin to each of them.
+
+:::tip
+
+Nobody can confirm the trust prompt on a CI machine. Pass `-skipPackagePluginValidation` to `xcodebuild` to enable the plugin without the prompt.
+
+:::
+
+## Using the keys
+
+A generated key can be passed to `TolgeeText` and to `Tolgee.shared.translate`:
+
+```swift
+// SwiftUI
+TolgeeText(.welcomeTitle)
+TolgeeText(.welcomeUser("John"))
+
+// Anywhere else
+let title = Tolgee.shared.translate(.appTitle)
+let itemCount = Tolgee.shared.translate(.itemsCount(5))
+
+// With a locale injected by a SwiftUI preview
+Text(Tolgee.shared.translate(.welcomeTitle, locale: locale))
+```
+
+## How the members are named
+
+Key names are converted to camel case. Format specifiers and punctuation are left out, and an apostrophe joins the letters around it:
+
+| Key in the String Catalog              | Generated member                       |
+|----------------------------------------|----------------------------------------|
+| `home.send_money`                      | `.homeSendMoney`                       |
+| `HOME_TITLE`                           | `.homeTitle`                           |
+| `URLPath`                              | `.urlPath`                             |
+| `What's new`                           | `.whatsNew`                            |
+| `My name is %@ and I have %lld apples` | `.myNameIsAndIHaveApples("John", 3)`   |
+| `3d_secure`                            | `._3dSecure`                           |
+
+Keys that differ only in their parameters become overloads: `Delete` and `Delete %@?` generate `.delete` and `.delete("photo.jpg")`.
+
+A comment of the key in the String Catalog becomes the documentation comment of the member, together with the original key name.
+
+## Parameters
+
+A key with format specifiers becomes a function. Its parameter types follow the specifiers:
+
+| Format specifier                 | Swift type |
+|----------------------------------|------------|
+| `%@`                             | `String`   |
+| `%d`, `%i`, `%ld`, `%lld`        | `Int`      |
+| `%u`, `%x`, `%o`, `%lu`, `%llu`  | `UInt`     |
+| `%f`, `%e`, `%g`, `%a`           | `Double`   |
+| `%c`                             | `Int32`    |
+| `%C`                             | `UInt16`   |
+
+The types are collected from all texts of the key: every language, plural form and device or width variation. A key without any translation uses the key itself as its text.
+
+Positional specifiers keep their positions, so a text like `%2$lld files from %1$@` generates a member taking a `String` first and an `Int` second, whatever order a particular language uses.
+
+## Tables and namespaces
+
+Keys from the default `Localizable.xcstrings` are generated directly on `TolgeeKey`. Keys from other String Catalogs are nested under the name of the table, so you don't pass the `table` parameter:
+
+```swift
+// Keys from Payments.xcstrings
+TolgeeText(.Payments.confirm)
+
+// Keys from common.xcstrings
+let greeting = Tolgee.shared.translate(.Common.hello)
+```
+
+See [custom tables/namespaces](./advanced.mdx#custom-tablesnamespaces) to learn how tables match the namespaces of your Tolgee project.
+
+:::note
+
+`InfoPlist.xcstrings` and `AppShortcuts.xcstrings` are read by the system, not through Tolgee, so no keys are generated for them.
+
+A table that Swift can't use as a name of a nested type (`Type`, `Protocol`, `Self` and `Any`) gets a `Table` suffix, for example `.TypeTable.title`.
+
+:::
+
+## Swift packages and frameworks
+
+Each generated key remembers the bundle of its String Catalog. Keys generated in a Swift package or in a framework are loaded from that package or framework without passing the `bundle` parameter:
+
+```swift
+// Inside a Swift package with its own String Catalog
+let greeting = Tolgee.shared.translate(.hello)
+// or for SwiftUI
+TolgeeText(.hello)
+```
+
+## Keys without a generated member
+
+Some keys can't get a member. The plugin reports them during the build and they keep working as string keys.
+
+| Situation                                                                                             | Result                                                        |
+|-------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|
+| The key has `"generatesSymbol" : false` in the String Catalog                                         | Left out silently                                             |
+| The key has more than one pluralized parameter                                                        | Left out with a message in the build log                      |
+| The key uses a format specifier that can't be passed safely from Swift, such as `%s`, `%p` or `%*d`   | Left out with a warning                                       |
+| A parameter has a different type in different languages or plural forms                               | Left out with a warning                                       |
+| A text with parameters contains a `%` that is not written as `%%`                                     | Left out with a warning                                       |
+| A key extracted from code by Xcode would get the same member as another key, or has no letters or digits to make a name from | Left out with a warning              |
+| Keys added manually in the String Catalog editor would get the same member, for example `home.title` and `home_title` | The build fails                               |
+| A key added manually in the String Catalog editor has no letters or digits to make a name from        | The build fails                                               |
+
+Warnings and errors are shown in Xcode on the String Catalog they come from. All errors are reported in a single build.
+
+To fix a failing build, rename the key or opt it out of the generation by setting `"generatesSymbol" : false` on it in the String Catalog:
+
+```json
+"home_title" : {
+  "extractionState" : "manual",
+  "generatesSymbol" : false
+}
+```
+
+:::note
+
+Strings with multiple pluralized parameters are not supported by the Over-the-Air updates, they are always loaded from the app bundle. These keys get no member on purpose, so the limitation isn't hidden behind a typed key that never updates.
+
+:::
+
+## Using string keys
+
+You can always fall back to a string key. This is useful for keys that are not known at build time, for example the ones you receive from your backend:
+
+```swift
+let title = Tolgee.shared.translate("app_title")
+let welcomeMessage = Tolgee.shared.translate("welcome_user", "John")
+
+TolgeeText("welcome_title")
+TolgeeText("hello", tableName: "common")
+```
+
+:::warning
+
+If your app declares its own `String` constants for keys and uses them with the implicit member syntax, such as `Tolgee.shared.translate(.homeTitle)`, a generated key of the same name makes the call ambiguous or resolves it to the generated key. Write the type out (`Tolgee.shared.translate(String.homeTitle)`) or remove the constants in favour of the generated keys.
+
+:::
+
+## Next steps
+
+- __SwiftUI__: Use typed keys with `TolgeeText` and SwiftUI previews — [SwiftUI](./swiftui.mdx)
+- __Advanced usage__: Tables, namespaces and custom bundles — [Advanced usage](./advanced.mdx)
+- __Demo apps__: Both the [SwiftUI](https://github.com/tolgee/tolgee-mobile-swift-sdk/tree/main/Examples/TolgeeSwiftUIExample) and the [UIKit](https://github.com/tolgee/tolgee-mobile-swift-sdk/tree/main/Examples/TolgeeUIKitExample) demo use typed keys
