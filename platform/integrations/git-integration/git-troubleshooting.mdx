@@ -1,0 +1,54 @@
+---
+id: git-troubleshooting
+title: Git Troubleshooting
+sidebar_label: Git Troubleshooting
+description: Find out why Tolgee stopped pushing translations to GitHub or GitLab, and how to start the pushes again.
+image: /img/og-images/platform.png
+---
+
+Git Integration can stop pushing translations to a GitHub or GitLab repository. This happens for example when someone edits the translation files in Git, when an access token expires, or when the Git branch is protected. Find the reason that the branch shows on the `Git` tab of the Tolgee project, then follow the steps for it.
+
+:::info Feature availability
+
+Git Integration is available in advanced plans. [Upgrade your plan](https://tolgee.io/pricing) to use this feature.
+
+If you use the self-hosted version, you need to [set up the license](/platform/self_hosting/licensing) and [set up the Git Integration](/platform/self_hosting/setting-up-git-integration) on your instance.
+
+:::
+
+## Why Did the Pushes Stop?
+
+Pushes stop when a branch waits for your decision, when Tolgee lost access to the repository, or when the repository refuses the push. Everyone who can manage Git in the project gets a notification in Tolgee and an email, once for each time it happens. Both name the repository and the Git branch, and both can be switched off in the notification settings. The branch shows the reason on the `Git` tab of the project.
+
+The most common reasons are the following
+
+- The pull request is approved, or someone committed to its branch. See [Pull Request States](/platform/integrations/git-integration/pull-requests#pull-request-states).
+- Someone changed the translation files in Git. See [Translation Files Edited in Git](#translation-files-edited-in-git).
+- The branch shows `Push failed` and the `Reconnect` button. Tolgee lost access on GitHub. See [Reconnecting a GitHub Repository](/platform/integrations/git-integration/connecting-a-repository#reconnecting-a-github-repository).
+- The branch shows `Push failed` and the `Change token` button. The GitLab access token expired or was revoked. See [Changing a GitLab Access Token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
+- The Git branch is protected and refuses commits. See [Pushing to a Protected Branch](#pushing-to-a-protected-branch).
+- The Git branch was deleted. See [Connecting More Branches](/platform/integrations/git-integration/pushing-translations#connecting-more-branches).
+- The branch shows `The file in the repository cannot be read` or `The file in the repository has a different structure`. Correct the translation file in the repository.
+
+## Translation Files Edited in Git
+
+After the first push, Tolgee does not replace what a person changed in the translation files in Git without asking. Before every later push it compares the files on the Git branch with what it pushed last. When someone changed or deleted an entry that Tolgee pushes, nothing is pushed and the branch shows `Pushes paused` with the line `Someone changed the translation files in Git.`
+
+Keys that were only added in Git do not pause the branch. A push leaves them as they are. Commits that do not touch the translation files do not matter either.
+
+To continue, click `Preview` to see what a push would replace, then click `Resume pushes` and confirm.
+
+:::warning
+The push writes the translations from Tolgee over the changes made in Git. To keep a change from Git, make the same change in Tolgee first.
+:::
+
+## Pushing to a Protected Branch
+
+A protected branch can refuse commits. The `Pull request` method works with a protected branch, because the pull request is merged by a person. `Pull request with auto-merge` works too: Tolgee merges the pull request once the rules of the branch are met. The `Commit` method needs the right to push to the branch.
+
+When you select `Commit` for a protected branch, the dialog shows a warning. A push that the provider refuses fails, and the branch shows the reason. What to change depends on the provider
+
+- On GitHub, allow the GitHub App to bypass the branch protection.
+- On GitLab, use an access token whose role is allowed to push to the branch, then [change the token](/platform/integrations/git-integration/connecting-a-repository#changing-a-gitlab-access-token).
+
+You can also switch the branch to `Pull request` or to `Pull request with auto-merge`.

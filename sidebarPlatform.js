@@ -157,6 +157,18 @@ module.exports = {
         },
 
         {
+          label: 'Git Integration',
+          type: 'category',
+          items: [
+            'integrations/git-integration/about',
+            'integrations/git-integration/connecting-a-repository',
+            'integrations/git-integration/pushing-translations',
+            'integrations/git-integration/pull-requests',
+            'integrations/git-integration/git-troubleshooting',
+          ],
+        },
+
+        {
           label: 'Unreal plugin',
           type: 'category',
           items: [
@@ -216,6 +228,7 @@ module.exports = {
         'self_hosting/configuration',
         'self_hosting/oauth_sign_in',
         'self_hosting/slack_integration_self_hosted',
+        'self_hosting/setting-up-git-integration',
       ],
     },
     'faq',
