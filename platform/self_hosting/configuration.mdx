@@ -70,7 +70,7 @@ Configuration specific to Tolgee.
 
 - ##### `file-storage-url` \{#tolgee-_-file-storage-url}
 
-  Public base path where files are accessible. Used by the user interface.
+  Public base path where files are accessible. Used by the user interface. (default: The root of the same origin.)
 
 - ##### `front-end-url` \{#tolgee-_-front-end-url}
 
@@ -257,7 +257,7 @@ Configuration of Tolgee's authentication.
 - ##### `secured-image-retrieval` \{#tolgee-authentication-_-secured-image-retrieval}
 
   Whether screenshots and uploaded images should be protected by Tolgee. When enabled, they are served with an access token valid for
-  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL.
+  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL. (default: `true` when authentication is enabled, `false` otherwise.)
 
 - ##### `secured-image-timestamp-max-age` \{#tolgee-authentication-_-secured-image-timestamp-max-age}
 
@@ -310,7 +310,7 @@ Refused requests to the server administration and refused impersonation are logg
 
 - ##### `blocked-message` \{#tolgee-authentication-admin-access-_-blocked-message}
 
-  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN.
+  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN. (default: a generic message asking the user to connect to the VPN or an allowed network)
 
 #### GitHub \{#tolgee-authentication-_-github}
 
@@ -411,7 +411,7 @@ Configuration of session tracking and the authentication audit log.
 
 - ##### `geo-ip-database-path` \{#tolgee-authentication-session-audit-_-geo-ip-database-path}
 
-  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work.
+  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work. (default: not set, locations disabled)
 
 - ##### `purge-delay-ms` \{#tolgee-authentication-session-audit-_-purge-delay-ms}
 
@@ -2053,7 +2053,7 @@ Configuration specific to Tolgee.
 
 - ##### `FILE_STORAGE_URL` \{#tolgee-_-file-storage-url}
 
-  Public base path where files are accessible. Used by the user interface.
+  Public base path where files are accessible. Used by the user interface. (default: The root of the same origin.)
 
 - ##### `FRONT_END_URL` \{#tolgee-_-front-end-url}
 
@@ -2240,7 +2240,7 @@ Configuration of Tolgee's authentication.
 - ##### `SECURED_IMAGE_RETRIEVAL` \{#tolgee-authentication-_-secured-image-retrieval}
 
   Whether screenshots and uploaded images should be protected by Tolgee. When enabled, they are served with an access token valid for
-  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL.
+  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL. (default: `true` when authentication is enabled, `false` otherwise.)
 
 - ##### `SECURED_IMAGE_TIMESTAMP_MAX_AGE` \{#tolgee-authentication-_-secured-image-timestamp-max-age}
 
@@ -2293,7 +2293,7 @@ Refused requests to the server administration and refused impersonation are logg
 
 - ##### `BLOCKED_MESSAGE` \{#tolgee-authentication-admin-access-_-blocked-message}
 
-  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN.
+  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN. (default: a generic message asking the user to connect to the VPN or an allowed network)
 
 #### GitHub \{#tolgee-authentication-_-github}
 
@@ -2394,7 +2394,7 @@ Configuration of session tracking and the authentication audit log.
 
 - ##### `GEO_IP_DATABASE_PATH` \{#tolgee-authentication-session-audit-_-geo-ip-database-path}
 
-  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work.
+  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work. (default: not set, locations disabled)
 
 - ##### `PURGE_DELAY_MS` \{#tolgee-authentication-session-audit-_-purge-delay-ms}
 
@@ -3983,7 +3983,7 @@ Configuration specific to Tolgee.
 
 - ##### `file-storage-url` \{#tolgee-_-file-storage-url}
 
-  Public base path where files are accessible. Used by the user interface.
+  Public base path where files are accessible. Used by the user interface. (default: The root of the same origin.)
 
 - ##### `front-end-url` \{#tolgee-_-front-end-url}
 
@@ -4170,7 +4170,7 @@ Configuration of Tolgee's authentication.
 - ##### `secured-image-retrieval` \{#tolgee-authentication-_-secured-image-retrieval}
 
   Whether screenshots and uploaded images should be protected by Tolgee. When enabled, they are served with an access token valid for
-  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL.
+  a set period of time to prevent unauthorized access to images. When disabled, they can be opened without authentication by anyone who knows or guesses their URL. (default: `true` when authentication is enabled, `false` otherwise.)
 
 - ##### `secured-image-timestamp-max-age` \{#tolgee-authentication-_-secured-image-timestamp-max-age}
 
@@ -4223,7 +4223,7 @@ Refused requests to the server administration and refused impersonation are logg
 
 - ##### `blocked-message` \{#tolgee-authentication-admin-access-_-blocked-message}
 
-  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN.
+  Custom message displayed to administrators and supporters whose access is blocked, e.g. instructions on how to connect to your VPN. (default: a generic message asking the user to connect to the VPN or an allowed network)
 
 #### GitHub \{#tolgee-authentication-_-github}
 
@@ -4324,7 +4324,7 @@ Configuration of session tracking and the authentication audit log.
 
 - ##### `geo-ip-database-path` \{#tolgee-authentication-session-audit-_-geo-ip-database-path}
 
-  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work.
+  Absolute path to a MaxMind-format GeoIP city database (`.mmdb`), used to show an approximate location next to each session. No database is bundled with Tolgee; without this the session list shows the IP address only. Both MaxMind GeoLite2 and DB-IP Lite databases work. (default: not set, locations disabled)
 
 - ##### `purge-delay-ms` \{#tolgee-authentication-session-audit-_-purge-delay-ms}
 

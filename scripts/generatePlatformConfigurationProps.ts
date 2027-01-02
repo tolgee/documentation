@@ -213,13 +213,15 @@ function writeItemDescription(out: fs.WriteStream, item: Data) {
     out.write(item.description);
   }
 
-  if (item.defaultValue) {
-    out.write(` (default: \`${item.defaultValue}\``);
+  const defaultText = [
+    item.defaultValue && `\`${item.defaultValue}\``,
+    item.defaultExplanation,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-    if (item.defaultExplanation) {
-      out.write(` ${item.defaultExplanation}`);
-    }
-    out.write(')');
+  if (defaultText) {
+    out.write(` (default: ${defaultText})`);
   }
 
   out.write('\n\n');
